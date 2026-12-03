@@ -1,0 +1,25 @@
+{
+  "name": "TOP IN TOWN FONEFIXER",
+  "short_name": "FoneFixer",
+  "description": "Doorstep Mobile Repair PWA in Nabha, Punjab \u2014 Your Phone. Our Priority.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F1F5F9",
+  "theme_color": "#0F172A",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
