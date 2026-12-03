@@ -3,7 +3,7 @@
 ## Key Features
 - **Public Customer View (Zero Data Exposure):** 3-step booking flow with Android/iPhone service tiles, Luhn + TAC smart IMEI auto-lookup, Nabha area quick-chips, English/ਪੰਜਾਬੀ/हिंदी switcher, and WhatsApp handoff (`+918847383009`).
 - **Private 2-Factor Order Tracker:** Reveals order status and handover photos only when both `Order ID (TIT-XXXX)` and `Registered 10-Digit Mobile` match.
-- **PIN-Locked Admin Dashboard (Default PIN: `4821`):** Orders, phone numbers, estimates, part costs, and net profit stay hidden from the DOM until unlocked. Includes stage filters, 1-tap WhatsApp updates, and CSV backup export.
+- **PIN-Locked Admin Dashboard :** Orders, phone numbers, estimates, part costs, and net profit stay hidden from the DOM until unlocked. Includes stage filters, 1-tap WhatsApp updates, and CSV backup export.
 - **Mandatory Geotag Photo & Condition Proof:** Enforces live rear-camera capture with GPS + IST + Order ID + Nabha Landmark watermark and structured condition checklist at Pick-Up and Delivery.
 
 ## Deploy to `aravk412-art/topintown-fonefixer`
