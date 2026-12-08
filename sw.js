@@ -1,4 +1,4 @@
-const CACHE_NAME = "fonefixer-v10.7";
+const CACHE_NAME = "fonefixer-v10.10.04";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
