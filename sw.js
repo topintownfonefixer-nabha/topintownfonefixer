@@ -1,4 +1,4 @@
-const CACHE_NAME = "fonefixer-v10.10.04";
+const CACHE_NAME = "fonefixer-v10.11.12";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -13,19 +13,15 @@ self.addEventListener("activate", (e) => {
   self.clients.claim();
 });
 
+self.addEventListener("message", (e) => {
+  if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting();
+});
+
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.mode === "navigate" || req.url.endsWith("index.html")) {
-    e.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
-          return res;
-        })
-        .catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
-    );
+    e.respondWith(fetch(req).catch(() => caches.match("./index.html")));
     return;
   }
-  e.respondWith(caches.match(req).then((cached) => cached || fetch(req)));
+  e.respondWith(caches.match(req).then((r) => r || fetch(req)));
 });
