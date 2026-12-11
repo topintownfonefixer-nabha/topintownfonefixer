@@ -1,0 +1,2665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0A192F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>TOP IN TOWN FONEFIXER — Geotagged Partner Onboarding &amp; Admin KYC Vault</title>
+  <!-- SheetJS for Multi-Sheet Excel (.xlsx) Export -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <!-- jsPDF for 1-Click Mobile & Desktop PDF Dossier Download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --navy: #0A192F;
+      --navy-light: #13294B;
+      --blue: #007BFF;
+      --blue-dark: #0056B3;
+      --green: #22C55E;
+      --green-dark: #16A34A;
+      --green-soft: #DCFCE7;
+      --amber: #F59E0B;
+      --amber-soft: #FEF3C7;
+      --red: #EF4444;
+      --red-soft: #FEE2E2;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #CBD5E1;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 14px 16px;
+      border-bottom: 3px solid var(--green);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 14px rgba(10, 25, 47, 0.2);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--green);
+      background: #0A192F;
+      flex-shrink: 0;
+    }
+    .brand-text h1 { margin: 0; font-size: 1.05rem; letter-spacing: 0.4px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-text p { margin: 2px 0 0; font-size: 0.76rem; color: #CBD5E1; }
+    .brand-text span.tag { color: var(--green); font-weight: 700; }
+
+    .admin-lock-btn {
+      background: rgba(255,255,255,0.1);
+      color: #CBD5E1;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: 0.2s;
+    }
+    .admin-lock-btn:hover { background: rgba(255,255,255,0.2); color: #fff; }
+
+    /* Main Container */
+    .container { max-width: 820px; margin: 18px auto 48px; padding: 0 14px; }
+    .admin-container { max-width: 1120px; margin: 18px auto 48px; padding: 0 14px; }
+
+    /* Stepper */
+    .stepper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      background: var(--card);
+      padding: 12px 10px;
+      border-radius: var(--radius);
+      box-shadow: 0 2px 10px rgba(10, 25, 47, 0.06);
+      overflow-x: auto;
+      gap: 6px;
+    }
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      min-width: 58px;
+      position: relative;
+      text-align: center;
+      opacity: 0.5;
+      transition: 0.2s;
+      user-select: none;
+    }
+    .step-item.active, .step-item.done { opacity: 1; }
+    .step-item.done { cursor: pointer; }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #E2E8F0;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+    .step-item.active .step-num { background: var(--blue); color: #fff; box-shadow: 0 0 0 4px rgba(0,123,255,0.2); }
+    .step-item.done .step-num { background: var(--green); color: #fff; }
+    .step-label { font-size: 0.7rem; font-weight: 600; color: var(--text); }
+
+    /* Cards & Forms */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 4px 18px rgba(10, 25, 47, 0.07);
+      margin-bottom: 16px;
+      border: 1px solid #E2E8F0;
+    }
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-sub { margin: 0 0 16px; font-size: 0.84rem; color: var(--muted); }
+
+    .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    @media (max-width: 540px) { .role-grid { grid-template-columns: 1fr; } }
+    .role-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s;
+      background: #fff;
+    }
+    .role-card:hover { border-color: var(--blue); }
+    .role-card.selected {
+      border-color: var(--green);
+      background: var(--green-soft);
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.18);
+    }
+    .role-icon { font-size: 2.1rem; margin-bottom: 6px; }
+    .role-name { font-weight: 800; font-size: 1.02rem; color: var(--navy); }
+    .role-desc { font-size: 0.8rem; color: #334155; margin-top: 4px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .full-span { grid-column: 1 / -1; }
+
+    label.field-label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    .req { color: var(--red); }
+    .opt-tag { font-weight: 600; color: var(--muted); font-size: 0.76rem; }
+    input[type="text"], input[type="tel"], input[type="email"], input[type="number"], input[type="password"], select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,123,255,0.12); }
+
+    .alert-box {
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      margin: 12px 0;
+      border-left: 4px solid;
+    }
+    .alert-info { background: #EFF6FF; border-color: var(--blue); color: #1E3A8A; }
+    .alert-warn { background: var(--amber-soft); border-color: var(--amber); color: #78350F; }
+    .alert-danger { background: var(--red-soft); border-color: var(--red); color: #7F1D1D; font-weight: 600; }
+    .alert-success { background: var(--green-soft); border-color: var(--green); color: #14532D; }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .chip-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #fff;
+    }
+    .chip-check input { width: auto; margin: 0; accent-color: var(--blue); }
+
+    /* Upload Boxes */
+    .upload-section-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 16px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .upload-grid { grid-template-columns: 1fr; } }
+    .upload-slot {
+      border: 1.5px dashed #94A3B8;
+      border-radius: 12px;
+      padding: 12px;
+      background: #F8FAFC;
+      text-align: center;
+      position: relative;
+    }
+    .upload-slot.has-file { border-color: var(--green); background: #F0FDF4; border-style: solid; }
+    .upload-slot-title { font-size: 0.84rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .upload-actions { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
+    .upload-preview {
+      max-width: 100%;
+      max-height: 195px;
+      border-radius: 8px;
+      margin-top: 8px;
+      border: 1.5px solid #94A3B8;
+      object-fit: contain;
+      background: #fff;
+    }
+    .file-meta { font-size: 0.74rem; color: var(--green-dark); font-weight: 600; margin-top: 4px; }
+
+    /* T&C Tabs */
+    .tc-tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+    .tc-tab-btn {
+      flex: 1;
+      min-width: 95px;
+      padding: 9px 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: var(--navy);
+    }
+    .tc-tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .tc-container {
+      max-height: 360px;
+      overflow-y: auto;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #F8FAFC;
+      font-size: 0.85rem;
+    }
+    .tc-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 680px) { .tc-split { grid-template-columns: 1fr; } }
+    .tc-col h4 { margin: 0 0 8px; color: var(--navy); font-size: 0.92rem; border-bottom: 2px solid var(--blue); padding-bottom: 4px; }
+    .tc-clause { margin-bottom: 10px; }
+    .tc-clause strong { color: var(--navy); display: block; margin-bottom: 2px; }
+
+    .consent-box {
+      margin-top: 14px;
+      padding: 12px;
+      background: #EFF6FF;
+      border: 1.5px solid #BFDBFE;
+      border-radius: 10px;
+    }
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .consent-row:last-child { margin-bottom: 0; }
+    .consent-row input { width: 19px; height: 19px; margin-top: 2px; flex-shrink: 0; accent-color: var(--green-dark); }
+
+    /* Signature Pad */
+    .sig-wrapper {
+      border: 2px dashed #64748B;
+      border-radius: 12px;
+      background: #fff;
+      overflow: hidden;
+      position: relative;
+    }
+    .sig-wrapper.confirmed { border: 2px solid var(--green); }
+    canvas#sigCanvas {
+      width: 100%;
+      height: 180px;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .sig-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.18s;
+      text-decoration: none;
+    }
+    .btn-sm { padding: 7px 11px; font-size: 0.78rem; border-radius: 8px; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: var(--green-dark); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .step-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #E2E8F0;
+    }
+
+    /* Confirmation Card */
+    .confirm-card {
+      text-align: center;
+      border: 2px solid var(--green);
+      background: #F0FDF4;
+    }
+    .partner-id-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--green);
+      font-size: 1.25rem;
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 10px;
+      letter-spacing: 1px;
+      margin: 10px 0;
+    }
+
+    /* Admin Dashboard */
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 780px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 2px 8px rgba(10,25,47,0.05);
+    }
+    .kpi-label { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi-val { font-size: 1.5rem; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .admin-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+    .filter-bar input, .filter-bar select { width: auto; min-width: 140px; padding: 8px 10px; font-size: 0.85rem; }
+
+    .table-wrap { overflow-x: auto; background: #fff; border-radius: 12px; border: 1px solid #E2E8F0; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 0.84rem; }
+    th { background: var(--navy); color: #fff; text-align: left; padding: 11px 10px; font-weight: 700; font-size: 0.78rem; }
+    td { padding: 10px; border-bottom: 1px solid #E2E8F0; vertical-align: middle; }
+    tr:hover td { background: #F8FAFC; }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+    .pill-pending { background: var(--amber-soft); color: #92400E; }
+    .pill-approved { background: var(--green-soft); color: #166534; }
+    .pill-rejected { background: var(--red-soft); color: #991B1B; }
+    .pill-rider { background: #DBEAFE; color: #1E40AF; }
+    .pill-shop { background: #F3E8FF; color: #6B21A8; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 25, 47, 0.72);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+    .media-card {
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 10px;
+      background: #F8FAFC;
+      text-align: center;
+    }
+    .media-card img { width: 100%; height: 140px; object-fit: contain; background: #fff; border-radius: 6px; border: 1px solid #E2E8F0; }
+    .media-card-label { font-size: 0.78rem; font-weight: 700; margin: 6px 0; color: var(--navy); }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      padding: 18px 14px 32px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    /* Loading Overlay & Toast */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 25, 47, 0.65);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      gap: 12px;
+      font-weight: 700;
+    }
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid rgba(255,255,255,0.25);
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 250;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      border: 1px solid var(--green);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    /* Live GPS Verification Bar */
+    .gps-bar {
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .gps-bar.gps-fetching { border-color: var(--blue); background: #EFF6FF; }
+    .gps-bar.gps-locked { border-color: var(--green); background: #F0FDF4; }
+    .gps-bar.gps-error { border-color: var(--red); background: var(--red-soft); }
+    .gps-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .gps-status-text {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .gps-bar.gps-locked .gps-status-text { color: #14532D; }
+    .gps-bar.gps-error .gps-status-text { color: #7F1D1D; }
+    .gps-help-text {
+      font-size: 0.78rem;
+      color: #7F1D1D;
+      line-height: 1.45;
+      background: rgba(255,255,255,0.7);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+    .geo-verify-strip {
+      background: #0A192F;
+      color: #fff;
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      border-left: 4px solid var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="spinner"></div>
+    <div id="loadingText">Processing...</div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastBox" class="toast-box hidden"></div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAB/lBMVEWi2e9Xq9rf8dFVriqt25IfVSYimdlo0h1hz/YnaqKapsJnpFt1xUmW12diZ3CTm6YuW2gsxP/T8bwLEB4AWMA4lyJBXYhbor/8/f0FGkIEGD0JJU4ACjJWxwkzmQkMOGk4pgdKtwsKJjcSRXIADUEOMlrn6OsJWaoAAQ4oN1bS1tpKV3Fqd41EqBEziBcRNzKNl6cId9EKZLcEKmcYRy0JR5BXZHs2R2bFytEOVJUiVysGiOUHlvMoZyWapLKjqrbX3OIwdiOyucVXaIUEOYgNqPp4hJcpeBiCi5wIa8McViZhbYOrsr1d0Qq6w87b4edCmhgttvs0QVwjahxyh6Vh1goHSaYKgdoaZpcuWI1CTWkVUX1XdJQjLUs8sQRRd6g0U3I3hiIoPGGVqcWFjaLI6LIxZZIoh7Z3lbMiKDooaakDHmEbc61Px/tClSNlanq60+ceZSMkesQultQnl+ctp/FZiatRlcds1vuR0mnZ59QahLgYsfwniNJCSFqVs9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADu9N5SAAAAgHRSTlP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////xUHpOoAACqwSURBVHja1X0HYyPHkTXWyvbd+e6+hA5ExhADDAIJEAApIVMgl+CSFJdcaXOULOkUrWj7bP/1q9Dd0wOCmyzJ+sbyEmEweFP96lV1dUAq/f/hkfqpLxiM+9PDYau1D0erNTyc9sfBrxd0UD3cX9wKlZA6cUihwluL/VE1+JWBro6iniKwUkqxfEh+R/WiUfVXAno8XISSLIpHCQ5AKQt4SLwFeoWw40nhbDj+Z4Pu7/eEwYtgC82dwaSROanX83jU6/WTTGMy2GkWELxBLnrz/j8PdHWOJibAAuBOTur5tUuOfP1kAtBFidkiw3n1nwE6GN6SZGIA3BmcJOGSmcnYyZdPJh0DXMteK/iFQVcjRTYuyeYgk4/tmQEudJpN5jPSutnsAGMycRvkM4OmRNxaq6j/C4I+qpGRS6I5OHF4J4a5xu3cwa5J9LHITwZNtDdcpDb9hUBPATKCKeyceK0uL6AVy+B9Hp3sFNjcvekvAProFvICjDzhr883DhCweK6jVJKFnYb54ITMrfWt6c8MulojyLKTMYg7hecF7AHvGNyZjiTYterPCDqIJEHeqbsmfkHEFrel1gnDllHwc4EeKQ9yvkEiIFeBcvHxkkOS7DC/6h08VavhzwJ6XCPF6JCJ8oPCMmJKMOiR2h9Nqz2dfO/iXZQKgzxbW+MZL8CR5wbdEmjmQiOGvGQ9VYtaLUqXFJ4/80D3+/s1Lz+JYUuG3cDLadH6iUEHaGbzHRcgk4FlSAyihxgz5g40v+MyQbkCdn4AVANjH/+UoA+JzU0i8yQJGSLErZpES5MvjeChRg1rOdB6Ft97v7VQcokkE6J2E42tRj8d6DmaR9LFM82klWW4X00HxApOOcHWGp3qMLb0rUQanSA7wW6Sfk7wO3T0E4EGalgz53eW9YK/BYFIk0iMpN7HpFV6jSHuOjDHKwSntJN3xu4FPwXo/l3EvOMcZtn/8Ev24RR9aJVRL1BskvdWoxYDk0+1VRp9gSM7RJH+Pw56hE0vUTTyB6siCRG4ig+c87duYfskuEuMqQLOMJQAOZztt6KejBkEUorGbuB3ydE/CrqFqlFAamQKK6MfmRX5oefY+ERsslXog5ZV45tgAudu1ch1KKVkNa2T+O3/Y6AjpAYZYSBXRz9JqvxEs0hUQ6daNe27K77SpVd0GLN2GjcH2GaAzdkpWUd5WdAzS2e8lvRCn1zmhzS0lXctpK4HWned7Y002gRMyGWKDEr2/JcDjd+rJ7bVLGQIfd1QL+uHlD3miTVk5INuGeIbdgNVutxtGfrtwTycSGuBlwGNDQwumEf/sAbRirt2+7ETlVnKOXrXpDQMaflw+hYfE2UconqQ5576p7mvezrq1NPtTBeZxE2oZ4Hz0AQ/QJap3Wda6bvHLqL7vF/ohK7D4765e4n+ScKBISy/dgIXexrqy0Hjd8gMXGLgqJEIs87RHD+qhhTMkKpcUulHBBrVfMofJZVg3e6V7dXAHQn103ideppuJDFDQjNmpSJaTnVCGiDUH1kO6HDUimoySWmONvoo5haJJEVOWbUeKdnxCXX0oqBblhs7JSOmUnH0eCK1AeF43ifD6tZ4OmT7y2TA0yOXjBCXLOipuXc0ap/5IQl1fi2D3vjkxUAjITVjThKTWyBMhDw2yalWIgHVl/WwOzQqjffb54c948FCjhM+QKjJG0cvArqPNzyxmKUvtvgWoewnEuZRTS3XS5UnCi6PZqQRtoSqGvEmmni9BkmoJ1jI7D8/aDQiOcSgxG1GTWdSon3NkdvTYVlTF/tTSq3sH/JFDrs17suCfTncHOm4eaT58qVI9HTQoEilDt/sxYwuXSNuHyXyoRUR/hLQUo2XzBPrtbTXkdTMnZLihnke0BGws5lnWiWtFKvQkbisv63gKJez2WIxmy2Xy2oZvPRyzwCgun4axNoojrTgUPkmyHX0fKDRI2SdZEd6HW0pvJy5JeVKvAAWoCoGrix+fMUneGSyqkNM1dnboN+LL1eVE9ITzB68r3wqaOpaQJqYLwhKpTnbmM9CgG0IUr2lVyAmdCadApAxTkU3U1b8mC+4P2xFp2gIJgCI4IL8snrX6nUBsqeMXEnr1KqMg/ygYzzQZhvpUQghmjqpfb0KMWDTslybzR4APimVORxywo3PpR1LIu8+IpHvVpcCrSw1MeXTq+J5akVUgdNJOEjqdW/s3Y/i1molUStjRzmbHrb2560hmPFBGT6tDDdU3BbLbkKQRq4GOfWED03X9LtEl4HGOIeEtk6YdN9b0iqITkBWJMtqenhaoaPwty/3h8OzWQ/F25CDgFuWJLs03hF6XTAkaR0be/wM0EgOkBt0Af4k+cy0NTV8N1UMEmnCYSAj5uq/VSo6fPAglAZ51AKT10JCXibcZXygljvzdAxt+gouaSyGtJ6sIEjqgnKQQndKMk7EglvAv3BswELGYAp1KuusrMpKHn1ZqdRSqR9/fPPzK38AdiBw/Qn4cOvjOw/AQ8khvdsUvhwdnZLylcmHDqWJMR2gdediOE9dCIVIjj1tfTiwXNA2bsnwidAshqqYtcZWej6qVOapH9+j4z/+4733PqpoTSaXIZb5mCwsLNlyUrT7NUkO+QSMjJFyalFPmCBLCpJazkeR/pYczGjWChaOQFHtxZC5WETM2N5gxH6h0k1dYczvwvHf7wNoXWHciLwbnZ3dqT1CZRGGI0jYI6rUEwUCVzu18RYtiAoSXQ66KlEe82sHJemV4Uz6RVmeX80oF0HGpELI2ay8M6wUUp8z5v9G0O9ukKVVm9IlRv7Jrejs47PZI2i3YtbaeiZsfaobGhUZRyauIVchMMqkv6aWOliQj4JySB80W1oa0A4zqVcWbE2xT05rlSjlY373HVUxA/rtNpzgkWV+NjOfpy+xCUJgqBvM42SG8Sx1GVPJhNTemf3ILSPPwnzOpUmqWCZmFInQZVU+kpWjzz3I777z7vvKUAOY2hZAFL21pcg/P4k+LktfRqSnai3lRwFs+U6JOxqrQIPDQQeL81E/rwsggktOf20+qpDN4E+yuA0cAemYjSphKoEZj43NIqNE5LqiNjaubq4T8NPHZUkXIUHmjJqVL3QiYEMMZkEJU3ugj1juwAulKTy7aBSFIXnIMfAG7WMwK1HEZA4YoltfVu6k3mUXdJjxeHtjcysriRly8+omHFevrrdlJWwpcxlULBsRpz1t0jQbzQXWQqAvQupyETQa+sR0CvHWIlT5pNjgKaoILsjGpv+2KcGYflK58vm77y1BftscG5vbwCOAC5jX19c3b2RlpXs/ixeQZG7uxfRrPKhAWeqY+2fYjUHZ802d8hgtSgdgaMm5HZCoGi3ViyPSZ7VdhPhXzqIXgoJk8VlvWpGpC2YmwO9v2IMwI+j13d12Rba2wRVRNVFGFaSlXSOmAHke2Ao3Bw4wtdf1SvnS4QxtEpkxEiTs+8V1tMptsE8ZHAmdEL6xWCzKaL/y4M0lzG8nMF+9GmO+sbu7KyvzT7dBMAk02OhRRMpHkPeDuMIlnam7F0GPAWsnT4am5G5q7gOOxfQ4CI4i49TEiXIZZRoUBL5y+wMlh/9W+f7NBGYD+RLMWTB1dP8zAekTm1o4K991Uypm/PUSTQ15RawwqXhcRciGyUhNKKwKrlQB0cBbjFOj88jyB6h09HXlD8DaCgTvzfdWmNnDbCGTnbO72cri/vvkh8W44y512PL5ypjR1CfSkxgHGlIV6BeSdHiG5mfCm06FfgMK+0ERLQ522kbkXRC8Hy+YeSU1kNAAeisLlv4rZdqI2kIeLnk9l28w22vawosHGgelJvn8hFJ/IU8pqi/AvEomJoBhHMPsrrhNmG9vk2a1/q1y5813nkKNzSTm3fYNoMdb34LGw6fLWc5yZSLb72tjLkl500THyV4qvq1CnYMhGtoOMHQxoDrUqKzUnmDl4m0IiagjJHh3K1fee+fZHmgxA2gBjviNycmz3A2zXZRhLXZDNnUzj11Wp3op15st7eTzDfZCM8bqrG1knqIBizP+s13eLlJPUPQOK/JHH/KGr3NJzFngRja7e0PLs8/+KG1HTLDuUZv3uHRGA0rK8LqxRrI2ToBukRvmO8bQSK3gAmxgMFgXgnaRUjv1FttZyWheefCjh/mb4+Nx6ocV1FhHwHC0d7cqp9H727LcOfj6605BujGwVgj9DTa0DvepHCIpJSJXbCVA95wboqE5n3Md5OpCsaHLiDIrsAoDz4ydAfTwb5XvP/eosUFX/eqvVy/D3AY/XMy+zSLYwkEmt9fkQKIg8VDEzanRkZDZCaqH1O35oEGkSwNwQ80aPSQJ1HJR9Qq/CpUDMUM8APCyeFuYEoGa/q/KlXd9Nm9+RdHojwayw9wmyPDfDVU5+/R1/nipkMnlvjYjc7bcHZlhuaEx9YQSOZNWpxw7MsQOui3s8VBRRRhrh5TFoHKUDaFB65jPotzptirqzYQHXt2k/vA4AXl9C23cpn+A0q0/AqUFVkvE17lMrpMYJ/XHXikVavr8SFntAHacWHWDviXGGgwyZG24XUrp2NDUr4bwQh7fefhFEzK8jz5/26Ya5IObn5JL/LCewNxunz0G1G2i9Nn72+jagFo0APRecqKFgdxjSBQVgR+moJEy/VnUDiPSnJbiA+4Qzvqn+Lh4O4t5KXohwMU4CJBP8gPK8P7fd9bKRjfWf6Bsd91i3l7fardn4P2P0dQUD18neYZA3szBsXfR0KNTbQO55Qd1tBn0oacdZpSJHnCH0JYhbheL5SwpBwSV2xIhn38ByFHw3rQeeMUo3foV4oe18vY22JngnCn0Q1Tp1wUliPDVCPrAGLqX7A1wbRz+3+Fu18iBjiiymBBuD/Blr5wL7IOuxjYk/ZArUf2i+cX52g68QRne5yZvPk7/lZXOkHrbw/yAoAhgdHsLVHoTKP0BXEfu5TKZXCZRJksHLQPZNj32BQAg1/MJ9CkleA17lj01OQeGurCQc5A4SzlZeyNfpofD08r37xkPPE4f//EqYib5SH+1xZARcxZ9uq+Q0tndShhtgCejAcDOoB5NYWuTkAkH+0r7YOhhYw2pEFrQGA5B8HZKUvqGdqCV4qRflKEjW9zG/lbz5BypQZo3rVSuvGM8EOx7DDTeNKHr71sEGTALqmMelZEcbchLu7MN8opm5h5wIwOYJQdz3Q3mygZhGUPHVM+KXiqmdFMkQTt2UJAtkqcXse8tBM4XmHDRX9ZalfLnBvNV7Mh99cPfbTT9eGvbYL6JdaNHWE1ot9UuUPqjDfLkXJ4x4/cVTY2NrEwm81Bj/pExpE5xKg2UzhR80N7oFNcZi6jTOCABbz08h7sWJhy2upWP3ttgpbv6Q7Lo9vddhAyY79AkOYLcVu1dpPSncCFo31zuXqYMiEFJt8v+UJ4SDi+1uySvo1pTyqm0TZaWQXNSU6ZiY5FKYHXGnGXUIHg/vGPTo/WlquynW4T5DL1dIJ3b8Ik2UPrs6lap2cjXc/l7A0zEqK+YTQzNCJFoeiS1UeoU5/8H+fxgidLUtZfW0nTNMvS8ZQEwn0+ELKLMcoZ35W0L2gSVeCxkewu6ry3sYIpsmzEDrSuzj670DnDRQL7R4QpmVpneQGyrhDBQAQTcTjForODt2Rge+ysXwSlRInaocvZ2UUosQ5w/BLycepDgXYmT/fWbR8mZyxC7oRc07gljZjiA0tFvq1/gJPz6DqkpRtky94qwmwvdTykcqS3oDo4RkiemaMQA/LDeFB49+I5l9rOstNpBbihx0GmtjrlHVtgM7w/feVno9tadx/3x2NHkcQm40S8jZjsKs1uR4w/fAMxrD5vszdivz2Io4KEkZdALB0kkPDFF2VIhA35ohM4JHlobbplAEzsggIkG8Bn6a2Bog2AqNbPDZXRbNIbopj3ORf8IKeEwq3at+ifoJa3VO0aWMJ/h6qs3aHqR1Bxe9gk0xMNm3fqhEAmVloZjCBqLs4NzEjtFERgpjYJ3xUv2KdUA59uKUc+Ixg6yyE7/8417AHlAOk9Xwo7FSlJ7YiZxIkeTCrkpEo9OPb8nfdTGD+w1MBktY2pDc3oLgjM+ZMcZCN53F5J9FLr2HTdq7WEWIvrNv+JakokJTdxmWRxMcqTmok3CEwXlTOh4PQIdylIsHjYQudASCx6IzMm1tbVr6IXK9LTUsFD55u2rScwYT3Y/PhMfWwkpOzPLR0f/+Qb0Ul/5d6p40G0waOKHITV8oRDOEz35yO9QIE9RXgoifyBslBdWPIjXRGksf4EhOtfQ0gceO3rDivxu44KZt7cgo7sjfm8lxJn57M9/Asgnv7u/RczA5IVcGiyN/KAyG9xa9i9Z6YUXtjzOSAX5UAGAPoZX9/L1jpuPE4eWz14n8RCS/JCVA3lFPVwWvKhS/G5z2cxbW1jr+VgoK39D4wD9D8H/Mr/77f2bRR4wEjGpjVITaKBMAjQvDoOkbiKxS57C+r9RPJukGNBS/OX1bUwIytSOZUxpETRrFJsOMry33tlMYIYYuI1g76hhNnvsJASY8Vtg81pmMP9yfvPTrLCXMTEgm/BEmQzkDI3CNqaBKSPTuUICNIkHlqKxU6iy23BNVXpI7Kh7lC5Ptf5mYxnzzTFpRj89FS6lfyCe/Bkg51/rtsLK2dZbfNNF92+WBkVjgV7SPDuSkaGKXYpKCxlKl3xfNV5gxQPBC14oUlcONAnedwk6A+aPIJIHPTLyx2aWenA8rr4KknH931tPFCQeWze5oTzQZRqAToJWS6Dr+ROKLinqpHNsEV5e5SmeKYax3pHikZpYwft2PYF59z72WMpk4qNeVsxx2W2Q/vANgNx8Mq0JUanNtsxN82A/WxqLKZeClgZ0nXrkKRsQXXl0CXTZgTaUxnHfLIMWjz+p/HVjPXbBra3d70ktZjxnF7DIVgCQ/wV6eM3FNJI6C4nHTZMgUlEevZroobIXQMs4jiM2Tk590F5uIoUtsoGL2MqSODCgIfu3GR4I3rd+QNna+pjAnpFkICatIoCcz+01b/WHkN6rLOTSW1umNlX2QFMXgMv0yoGO6YrYTvIcx1M4qaWQS2bTkCl9AKmSS1AVKd8BAKaFkU0WWCXvgOB960He3vqekn3udmMx9NGTKlg5v1d49Fsaj5SqDZRe3xJJ0IKKNlnscsVxLfvBB9m4F4BanCHQcwCN/ZZcveFl0vD/D/7wh89MA+I/RQyyHYYMqiVM4RGE4K33PTNvbfUxptD42h2tsrPpn199JZfbK2BdbjwOejjfpjKbbVp6lMkTi9DDx7G9IpobacJvAoYPEtXxZdC5RiKfikGXCfRtBF3gBaiYURrUQ135ZtN4IB3FcTp4gCJ9/EDNHlc//FP+Xu66fATZ5Pi4Ok6PlWzLyvzmpgvrMWhW6iJ9Hb+3aUHbOO2BJnrcS4KW3DR2opQqSvSSyZpF3aAZECB46lvPzJDaUa0tCILW8M8f/ukVrMHIcBRU4X9DebcPBmpX5Nn2us2VDD2oRohThYgeNqjE9LAUiEGTI+YySdBOPZSVvCxFJHtQn39eq2z/dcvDDHYaAuJ0+s+vEuJGU/amwbCMA7IhTpyEcF4J7zhKCwuarYvJh3KOKBOOSObOOEe0oK2wiNU6XYYXnKnh2GuK6Zfys/VdRLvLheetm/cfI+Lf1TO5e/VJQdb6WN0SIgxwGcdheh9Ad2+ut11q7alHtrxa8oRNmIQneRRcclRAEF5mugRaIGiR8VDnG69CpEs9vvL9fTjOfvv4aBz85sNXf4cmvpebdCQOu7bKOJxHs5D60LkLgdLR1rpLrosUXLa5eKo4uKhkcHEDL9IPLiMPNBf7XK3EVmowJShjwFKA2rgj/LlXf+VfX/3wN3R8+OGrf/qXV+qZTCaXz/+fA6l7o/TxXElDBN0F0oxvaVLpbZnwQ7VdpIMioukrua61w8SgbRinhCnnEiaxqiZWNLYAZ8TySr1ez9Vz+F98ZBAvAM7hQmE1H6ePambiKaNWtZrUoNKnd9azYgk0impxGyenbnNgl8WydAmTq5BhRckkTJia7mEF0C/VeF1EB5on8DQbdcR9yfHwoIAFbYgwjzzERAXNU1VmH63HL1KkxTkNima6CO6WZ9Xt179RVkWEm8LupaY4KA6gO8tZHp5sO+MYAak/JE+Vbk4yQI97HtR79+BZZg9MrNUMlOLojlqCbIC3dQUEzz3POsXLlnneSJbdKfv6X0QM2jY/dgJoOhN1t8QABLUkhR80EXT5L9te2QNarixlrwYZRBP3lsg4YjQmBx0ALHr7YOPx2VZ7FWK8EKr01rZI+iEXr7Ioqqa7ZSK5Mkpmh8i5J0vdLRwFOsjlXFVMeDVTM5TKQg0xF2e+9vZpewyNex3wrgc0V742x0jYP7vpVziWDQ2Unq2iNOdLKB7S1KnjlN7r2OZdx5ZKCJAgyCXQyjiuKSHgKD7RToruYXU6r4X8xeGjWtSa0lSnv9/fwsGrrLoMNKSls5sxOzh5LN/m2aiqfElmausammt3PVesuZB8rJIPbE2s2eA2F0vV0fHj+zchwNCciMsgK7GrUaVjdijbGS8r5SqQKlY8m+Mbg1MN3RRrTEgsJG5LJEFnuZuPpbEslk61bo1+n/rqq9TR3x9/fP+jLRykp8h4KWbqfFcKkculfXaAaGAtKAspMHXGtzkFcUMXDK2ej8tiRqhNATIO5FQOMwVIiokYAcq2BzCqVDb+940bBHeXU4/dp2ImSt+6c8NS2sRwGpBEyI4dSha57OHNNSHFY5k+jEu9pHkyvivTd0E5UjzCjJgx1MIDqSR0WtTb6+s38Nh6LsxE6cijNNeXKBhS3h73xVFIpLCZh217p3iuqA7yITxHTGQfKNZ0YcV3UDRVmo0bN5ZAZ9Wl0oGgQaUdpY2h1W2afpbl0MLssGUA10Pk9awsHsobvlj2RCm9MRd0wax0lUEMYY/DyubVGw41Tz1xtf4ViNF+lU+A0mYaAFchJPKNKiugdmYqtkt6vACN//BYVs8bKPI80as0uGyLgqMrMgBXRmalgmjfuNEmj1fP3iJDFpSy/T2eQi2VcXpsWCVloiLgi5k0w7NuoOjQ90R72tJWWyZl+aLepGvM9rXiDa7E7g27pVVygy4MB3xoXaKlFvgQT4W/xuNLgh5r+Esvw9/4Y8KvetjMww3J4eIFDOQJS9e68VHjCQmqNDg/H2iI1zqqaXnarXV7QrZ3oc3wLDCV95luKOVrO/HxmhT4pyk7+KfA8yHoHVnwTttpCvv0NZxx4/qIOONgYGYEpcx0jmYiJpp59W6Miha99vv64bXzTtgHH4CWpFlwOC2kLczD5HzyhW6unV87v0bH2nldN8/Pr70xKU3O166dN7AhCnl493yicXjBnLZ23il1zukR7eDTFI4qPOMgTAzoJ0idnHUBnRuJ089Gur62VpiZNYQ8C4oWW9ISjUOdnF4S6tf8jaP2NK7ovNYpFWhLD0SDtcHzSUm+4u8vVSgNrrln19Y61taG0ovE1Amj1JbR3eRSAVrqH8n8Wp5I1dXutnANjl2v6s+BD0Rpgt8OxsbjjYFuXKNCIJp67drDkjTDCoLvgk19Xpd03pq1dt62fCemtJukgkp93QNNtYDWfJ+OkNd9K5xzwUtVgR0zO71J8R3WtOIt0lpPnjzZby14sCM/MUdT1q/hRFfwZjJiAcfJruFa2ibvJ8Wn7dAkXvzYgDZtsabGbGlH+JNUaCqh7ZEzPfq84YI5ajSbqDQhXzik5eFucVJoHoY8VWOmjYZIsmCG1EPjzlF5IgkO+KANqW5cp+kFaPGdkuTT6B6uDUogX7jM/tpOydU83HSxeOJVI+aHmVZvV70qXKfcB0lr3LO+0NJuOvOQH1bNBNaQZpzhP+bbWXkLVHQlCLZmbBbi6QnRpmT8je5hrWM/sWZAN7mg3kpOcfP5YVfC2nl3oW2MTN0s3xjqeAp7SG021NQE6ekhHZAI7mCJ9cBu98f+xT1RXHGM1UzWhhPaIImOibsHXOSL6ygNPUrAjoFb6RVPJvT0wy6pCuiIKhHRXhZyNGsHDTtiLhzzZCOzXNTfJgdA7xE0Ljd0JG8RQjOOjKnzvNaqEG9Pdw3pkjG0KQzw03Z+Y6ZeX55MSPyI9UPoYVA9PibIY7BxKwiOsO0GDbSNqlaDFnAB/tTGwfF4PAqqVdq5YTyu8hEcUjHFHfjVWGDI8B5/O9idp5I4PO/EfXvM4gpYm8hjQSJfr+fM8KbVjuS0zQBFxYsv/Wq/bwBUlR5Wq1PXOdC9oB909SiAE/Q8gPPS1T6e1Q3cZwKaypWxB7p4E57mJth71h1+p96h3agGOO+KSigZ3BKHzrOFFCoZ4Jc2eKBzfHEqcsZVP8IAv7qPR3UE6gBPbS8TsnBoBSWxEnqolbFtMOWzgp5J6tA4CIzhTTAKAxj2Q3s3vObxYQ5dpcDU53vIMGT8nKl4gNEvTkWmRf8DckVePAQNvtDKLRqs0hJnmmuPT1rIhSouIYdnY2AFyskR3EafdIP0gyzYkRbMBJ82BZsSTIt2pGwHnzXitd4PyfB1RI3bBbl+OIrg8qRvk3+AKyLoffBBI15seDh6mqQsQvfEeAJnYGCsEvPhoQIfSB8qOw6OczEzuYLLcxtoOsow8fXJDk/GQ++GBw8L5pCSjFyQdI87pgdYyJEbXpheD1ZT2Ok6ELxlVYBle9sZhqQCVG3/NAwXfXxEoQVvS2IyQKBDUMkgPoA/BpVdgoVUxX5GJscPiLIdIHiO2cA8lnTeRNPfTI7VjKejr1rIgOvf2NQSF9EHZokuM1lV3RzwgFcYHMGDKl2S3qoihwJ/Qj87ngVdAoY3sCDUyDWg9QuSudsAFmW8owH30CDqazL1QLPe5Wjo/vji4pwFqx7y7NRt8GIX9Xir6vuhNi11SAtiKfEAPxwl10RT++P+D+QYenAvk7nXAWYDTWh+KJqykeuUfMz3BnQCrUyg98mEpYN8HQ09W7GiCDvlHWwh8EPQhHFNi3imp5QLgh1MuxRte+B84wXP+pvCQ5C4qRVpOMZdsuCJmYyJnQx0rMJBvQFImmT8QabRyEzEF5lGLI2d0kN8SrVy+ESjviOcob0cMpVYQokJyEE8XBD3FWnX117tlHaX8CaztNvCPXVDCYlxeGWmkHJZ3L6s4ukOyY6p9IsvxA1gdK5x2YIz2rmjmcu4WC48PLyoSpvuGuc2OjF96JKDx9DjYoDr6Xu36teIErV/HhE3hu6vXkTZZVYPREwKd0Fll43Yeoiq1RQuM9TOopduQgH/r6hHWa51KyqjKDuzUtiqHXfN/f2fGX5pUF82dAJ0lUxtw6LdaUh68xGpGGHgPZpFUVQLC2ZZJ57W9g4uObJkb6lK96OrWYkV1bLdH8GssVVmAqFf8vBazwAS8rLlqhQDr7sMJDFtgQb1+OLORCrbuzm7E81qp59os5ZWGOgJQ7d3K3pe3BRmDIvNbBbYGj/lHR8ueATuJpWr7wmV7P6llnfJKKATC6/vbmfcYLPaZlRu+xHVzhYfoM27p3elZ/T/gsNA+K+2rMxm69tSCWfmcjax3YpHO7uTlJ2rWecxrOPLF7tjWDxwvhgPhsWFJrciylmyTctAsr0ZQO/WQh85Qgej60p4lt3A+quZt6uydjzYu6KSIh5jMUGNvPCgpLyFwyv2QgipQQxB7ECoW3btbQCU8Du0d5aQ/19APgOia4ccnTU8a1+lwiNOKqJNBeTSNTw7e6AFJhaN5YLGBdAYu5tMEE/clq/sUYQXNZP0qjYvcgKiR9GiZulSkbWZ2tzgIT7FC7bFZZi9pRNEDvbC5S1gUhd2QXME8WfpxdeOTRFPvvE27UDkWGR/6ybQZVar3arNZr3s5kbW2La4CrK4gNnUHCGN2ln2whWgad8JIkiM2m+0xDISB1vxUgGPLVyyvglHcWt9Y5NA8Vky8dHERb3dFckXDTku7FpzYfsXzIIKnMvGmzlJ3wXl8l5LJN7lBG6UR0S+vo5r27PYRri9kXVh3yP8S/oRXJR2OL+/uFlXasUWigq4ZGktvNEl15RLsK1sK952SfkBAocGBE/LdNMa1fKNy+UfQyAjIaE7K8ixch8m3Krxekxrl5+KC9K3SkcQOYHn8UQj556HXfj4ih2djNpB7+85tzSilfFA60yj4O9zKBPEfkq1Xy6P5D/18JpFJGN4gwgt5NHzbdPVAgVBWu95q8/sEnJ+ibe/ojRV2KECXK2upfD2h5V2hMC8Ej81V5D+S76B2AmhrdXKPU5Tq3d/VKTWew6uUW3VDSn5wDK/rEW4FRio8GyGz3tdpbo9fJvGBWZIibAGB7x3OqOhAhwpwKd4Spn+VQLOxE8vNZYEfuaal+0EuXq/vBBQozMOEhEKS3xVXqAdmS11W7aAMoMXw5A3BxyaSpsdGohMZahXs9Vu4OlI42LasMxFTC9hoD8DUgK1HAqfChp74hhj7CpBQzqsS841VtQi3U+3cM+Pha6mFbxSBagAGvdRAog15jJ06+CkIC2idBc9rgZPe1UwCXaCqUQcqvTR3dM+9ZXjCbr2q6Wqvsh2ikd4iYFFbeWDiqll3IklCtNHWuoQvLaarvUi8IORAz1MR7dqyCMAHekK3E2U3r9V60Fbw9M5IKwGNaz0DBH0oa50aScG6bKPA2pkeGX6YhtX0v5z180NO2v30ofpYTc9TM965K4iCETVuIGlh2J6YJAC0MNbQBFJSdoYQI9qiyCteul5pR8IBt2vdat2V4wY83W5vET4ebYIpRGgvSRqAD2PcI+W9CyE3AotXQVOh+oucMTQA/RgCPTAtfWmYhzUQAIWKiyzVwULPU33D4/B6iMEzZVwb8UCYt6T8imbI6eesie5QR3vhyzRvsDGHnF6P+wdwYNqECrwynILQR/eDU8lcTpUZOn9u/A+pMNfqjBkTiu41aBf7bMbgKXvDg2lORYMCPNTt0ZOPX0bZ2LIdWlWDGsEXZsTN516HBs6HSJoYkrL7VO3SEcVdFK2WbcHROaW0Fjc6bEjajHmhenSat2evGQfxefYYJhQ043bnoyKelg6KEek03PcW1DWFosF6DPItuIR27C3mC2iCIU4hBMFvBHCK7NFiB+HS3ZntD58cdqDjyxwS+LFKYMWhT3L58XLbuVMuy4hxRp2CZ2Ol5Xzvoky3mTQhDf3hyIifr/3Br+ozbX4P46w3PXGZe8H8lnbZqeesdc+ji9gqbAj/e2thTddUqzeM9Yr9Ah54VXpJ2NukKGTocTumVt9P2N78n00RDNjie2ljlL4M1r8OTnJsphf8kqsSo/TAzPBlZhIc5yX+rEvvBH8UELPv4Ct1ih40xHFUiFMaBUKnayiSS9DTNQzpJfSxJUy+yVKymf9CMYzt9yfKhy3QJ8mirhq29KMuMXvo1aPKM5waSqIjIlsUsNE/ceVvvBvxzSnkuqZv6Tz7B83GGP2JOiaewUhZNJmjAB1ENc1SL3f0nI4gwY+hGxn2u8PlTo61d0pPDsy2zp5k6ns4BOoBo4bEJ3DZ/9EyvP89gVt8kViZIzt+l+O0PsYUU4jDcEu0kELx/YXoOrR34JDlQ4rURqDe1Uurbp34nxAo0UFV6P/KX6wo4XEhiujsZvJmbbGoxB0NwTQh0G619+vtI6iMYaiKIhUetqCREOlawHX6ePCl7mFJm7hkDmQz0PnF/hplH5ojZ3JXC94M94NW/Sipnt63pN6Omylg7kORt30KeQnreo+ZIKH1QBE7FZ1qr0ygS3JFq6TmZvC38fsp/nlnJlGYxOzMwcWtnBjBqqldG9fC300hQR7Vkv3+8FIpXF3ojB9Wlmk5bja7+P2Fl4GSpCx/YyZnxoFXwY0/6oSmgWFiWHHIgtZSetuC/eSPhzpMFiMRloDG4LgOIjCoKejfi1QWlZbWviGtpCx8Z77F2heBHQ6mCGzgYA02G2s7YKMrh3S7kM0Y5vLAjRRGW6VC/E8M9rvUlnI6CbK+wWCnxI0SHZIHDGwrzelX7GXfk3bi4VLShGHl+Z1A5mYEb7Iz5y92C+cmR1OCDZ8X6fgrW/15uYnA6JwVfK4UlXo7CHPcnsds63fC8F4wZ9lO+Y9uxA2jbiSuYU/sdavR0mxeriNjZwjKwve4vvnBJ2mnRrxm5vXGzS/oXHdbA2WmKHqFXiS++DIQud6I+PxS8f7Zf98oEG0EbayTYz/7R00CzKZqsZphZf6FZoHFK7RyEwtgNx/cQQv9aOO1QUXwGThgGmSyzT2DjoW+cr5vM3OwV7DnnxQ4KqYWLzUT3++5M9nHs9DHeM2c34A+fUD9+OZdPAPaB5c32vQCeS+B+wHWofzl/x12Jf/ddXDmtkLC2j69Z6ZwmPm8eB0tb09mrWWyXhv7b3GDoAZbG300l/9j/wk7BgyaLOHF9KVzLnywEZoXLfEl3LFmpNfDDSym398V8bEfe36nrGvMfne9a9julOvtrf/D/7a8U/wM8cj+pljP3uThUI8KUn6P9Esw9non/4zx9bg9gelV/2etCmu4w9KD38tPyjtEqr+aN7tlZVc+ulu3Oq7V5sP+7+2n+72sVePDoet/fk8iubz/dbw8Kj6K/6R9F/w+B9yBdZ1+04Z4AAAAABJRU5ErkJggg==" id="headerLogo" class="brand-logo" alt="TOP IN TOWN FONEFIXER Logo" />
+        <div class="brand-text">
+          <h1>TOP IN TOWN FONEFIXER</h1>
+          <p>Your Phone. Our Priority. • <span class="tag">Nabha, Punjab</span> • 8847483009</p>
+        </div>
+      </div>
+      <button type="button" class="admin-lock-btn" onclick="openAdminGate()" title="Admin KYC Vault">
+        🔒 <span>Admin</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== PUBLIC ONBOARDING PORTAL ==================== -->
+  <main id="publicPortal" class="container">
+    <!-- 5-Step Progress Indicator -->
+    <div id="stepperBar" class="stepper">
+      <div class="step-item active" data-step="1" onclick="handleStepPillClick(1)"><div class="step-num">1</div><div class="step-label">Role</div></div>
+      <div class="step-item" data-step="2" onclick="handleStepPillClick(2)"><div class="step-num">2</div><div class="step-label">Details</div></div>
+      <div class="step-item" data-step="3" onclick="handleStepPillClick(3)"><div class="step-num">3</div><div class="step-label">Photo &amp; KYC</div></div>
+      <div class="step-item" data-step="4" onclick="handleStepPillClick(4)"><div class="step-num">4</div><div class="step-label">T&amp;C (EN/हिं)</div></div>
+      <div class="step-item" data-step="5" onclick="handleStepPillClick(5)"><div class="step-num">5</div><div class="step-label">Sign &amp; Submit</div></div>
+    </div>
+
+    <!-- STEP 1: ROLE SELECTION -->
+    <section id="step1" class="card">
+      <h2 class="card-title">Step 1: Select Partner Role / अपनी भूमिका चुनें</h2>
+      <p class="card-sub">Unified Partner Onboarding Portal for Nabha Repair Shopkeepers &amp; Doorstep Pickup/Drop Riders.</p>
+
+      <div class="role-grid">
+        <div class="role-card selected" id="roleCardRider" onclick="selectRole('RIDER')">
+          <div class="role-icon">🛵</div>
+          <div class="role-name">Rider Partner (Pickup &amp; Drop)</div>
+          <div class="role-desc">Doorstep pickup/delivery in Nabha • Fair Round-Robin orders • Daily 8:00 PM UPI payout.<br><strong>Mandatory: 12th (+2) Pass, DL &amp; Two-Wheeler.</strong></div>
+        </div>
+        <div class="role-card" id="roleCardShop" onclick="selectRole('SHOPKEEPER')">
+          <div class="role-icon">🏪</div>
+          <div class="role-name">Shopkeeper Partner (Repair Hub)</div>
+          <div class="role-desc">Verified Nabha mobile repair shops • Android/iPhone repairs &amp; genuine accessories • Daily 8:00 PM UTR settlement.</div>
+        </div>
+      </div>
+
+      <div class="step-nav" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-primary" onclick="goToStep(2)">Continue to Details →</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: PERSONAL / SHOP DETAILS -->
+    <section id="step2" class="card hidden">
+      <h2 class="card-title" id="step2Title">Step 2: Personal &amp; Role Details</h2>
+      <p class="card-sub">Enter accurate details as per your government ID. All fields marked <span class="req">*</span> are mandatory.</p>
+
+      <div class="form-grid">
+        <div>
+          <label class="field-label">Full Name (as per ID) <span class="req">*</span></label>
+          <input type="text" id="fFullName" placeholder="e.g. Gurjot Singh" />
+        </div>
+        <div>
+          <label class="field-label">Mobile Number (10-Digit) <span class="req">*</span></label>
+          <input type="tel" id="fMobile" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number" oninput="syncWhatsappIfChecked()" />
+        </div>
+        <div>
+          <label class="field-label">WhatsApp Number (10-Digit) <span class="req">*</span>
+            <label style="font-weight:500; font-size:0.75rem; margin-left:6px; cursor:pointer;">
+              <input type="checkbox" id="sameAsMobile" checked onchange="syncWhatsappIfChecked()" style="width:auto;" /> Same as Mobile
+            </label>
+          </label>
+          <input type="tel" id="fWhatsapp" maxlength="10" inputmode="numeric" placeholder="10-digit WhatsApp number" oninput="sanitizeWhatsappInput()" />
+        </div>
+        <div>
+          <label class="field-label">Email Address <span class="opt-tag">(Optional)</span></label>
+          <input type="email" id="fEmail" placeholder="name@example.com" />
+        </div>
+        <div class="full-span">
+          <label class="field-label">Complete Nabha Address / Locality <span class="req">*</span></label>
+          <textarea id="fAddress" rows="2" placeholder="House/Shop No., Street, Landmark, Nabha, Punjab"></textarea>
+        </div>
+        <div class="full-span">
+          <label class="field-label">Bank Account / UPI ID (For Daily 8:00 PM Payouts) <span class="req">*</span></label>
+          <input type="text" id="fPayout" placeholder="e.g. yourname@okaxis OR Account No. + IFSC" />
+        </div>
+      </div>
+
+      <!-- RIDER SPECIFIC FIELDS -->
+      <div id="riderDetailsBox" style="margin-top:16px; padding-top:14px; border-top:1.5px solid #E2E8F0;">
+        <h3 style="margin:0 0 10px; font-size:0.98rem; color:var(--navy);">🛵 Rider Eligibility &amp; Vehicle Details</h3>
+        <div class="form-grid">
+          <div class="full-span">
+            <label class="field-label">Minimum Qualification Check (12th / +2 Pass Mandatory) <span class="req">*</span></label>
+            <select id="rQualification" onchange="checkRiderQualification()">
+              <option value="">-- Select Qualification --</option>
+              <option value="12th (+2) Pass">12th (+2) Pass — PSEB / CBSE / Equivalent</option>
+              <option value="Graduate / Above">Graduate / Diploma / Above</option>
+              <option value="Below 12th">Below 12th (Not Eligible)</option>
+            </select>
+            <div id="qualWarning" class="alert-box alert-danger hidden">
+              ⚠️ Minimum 12th (+2) Pass qualification is strictly mandatory to onboard as a TOP IN TOWN FONEFIXER Delivery Partner so all legal terms are fully understood.
+            </div>
+          </div>
+          <div>
+            <label class="field-label">Two-Wheeler Registration No. (RC) <span class="req">*</span></label>
+            <input type="text" id="rVehicleNo" placeholder="e.g. PB11 AB 1234" style="text-transform:uppercase;" />
+          </div>
+          <div>
+            <label class="field-label">Driving License Number <span class="req">*</span></label>
+            <input type="text" id="rDlNo" placeholder="e.g. PB11 20200012345" style="text-transform:uppercase;" />
+          </div>
+          <div>
+            <label class="field-label">Smartphone Type <span class="req">*</span></label>
+            <select id="rPhoneType">
+              <option value="Android">Android Smartphone</option>
+              <option value="iOS (iPhone)">Apple iPhone (iOS)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Availability Shift <span class="req">*</span></label>
+            <select id="rShift">
+              <option value="Full Day (9 AM – 8 PM)">Full Day (9 AM – 8 PM)</option>
+              <option value="Morning (9 AM – 2 PM)">Morning (9 AM – 2 PM)</option>
+              <option value="Evening (2 PM – 8 PM)">Evening (2 PM – 8 PM)</option>
+              <option value="Flexible / Part-Time">Flexible / Part-Time</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHOPKEEPER SPECIFIC FIELDS -->
+      <div id="shopDetailsBox" class="hidden" style="margin-top:16px; padding-top:14px; border-top:1.5px solid #E2E8F0;">
+        <h3 style="margin:0 0 10px; font-size:0.98rem; color:var(--navy);">🏪 Shopkeeper Business &amp; Repair Profile</h3>
+        <div class="form-grid">
+          <div>
+            <label class="field-label">Shop / Business Name <span class="req">*</span></label>
+            <input type="text" id="sShopName" placeholder="e.g. Sharma Mobile Repair Hub" />
+          </div>
+          <div>
+            <label class="field-label">Shop Market / Area in Nabha <span class="req">*</span></label>
+            <input type="text" id="sArea" placeholder="e.g. Bouran Gate / Main Bazaar, Nabha" />
+          </div>
+          <div>
+            <label class="field-label">Years of Repair Experience <span class="req">*</span></label>
+            <input type="number" id="sExperience" min="0" max="50" inputmode="numeric" placeholder="e.g. 5" />
+          </div>
+          <div>
+            <label class="field-label">Daily Repair Capacity <span class="req">*</span></label>
+            <select id="sCapacity">
+              <option value="3–5 Phones/Day">3–5 Phones/Day</option>
+              <option value="6–10 Phones/Day">6–10 Phones/Day</option>
+              <option value="10–20 Phones/Day">10–20 Phones/Day</option>
+              <option value="20+ Phones/Day">20+ Phones/Day</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Warranty Commitment <span class="req">*</span></label>
+            <select id="sWarranty">
+              <option value="7–15 Days (Compatible) / 1–3 Months (Original)">7–15 Days (Compatible) / 1–3 Months (Original)</option>
+              <option value="1 Month Standard">1 Month Standard</option>
+              <option value="3 Months Standard">3 Months Standard</option>
+              <option value="Per-Part Disclosed Warranty">Per-Part Disclosed Warranty</option>
+            </select>
+          </div>
+          <div class="full-span">
+            <label class="field-label">Repair Specialization (Select all that apply) <span class="req">*</span></label>
+            <div class="chip-group" id="specGroup">
+              <label class="chip-check"><input type="checkbox" value="Android" checked /> Android</label>
+              <label class="chip-check"><input type="checkbox" value="iPhone" /> iPhone</label>
+              <label class="chip-check"><input type="checkbox" value="Hardware / Display" checked /> Hardware / Display</label>
+              <label class="chip-check"><input type="checkbox" value="Software" /> Software</label>
+              <label class="chip-check"><input type="checkbox" value="Accessories" /> Genuine Accessories</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-nav">
+        <button type="button" class="btn btn-outline" onclick="goToStep(1)">← Back</button>
+        <button type="button" class="btn btn-primary" onclick="validateStep2AndNext()">Continue to Photo &amp; KYC →</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: MANDATORY GEOTAGGED PHOTO & DUAL KYC UPLOADS -->
+    <section id="step3" class="card hidden">
+      <h2 class="card-title">Step 3: Mandatory Geotagged Selfie &amp; KYC Documents</h2>
+      <p class="card-sub">Live GPS location is required before capturing photos. Every photo is permanently stamped with GPS coordinates, address &amp; IST timestamp.</p>
+
+      <!-- LIVE GPS VERIFICATION BAR -->
+      <div id="gpsVerificationBar" class="gps-bar gps-fetching">
+        <div class="gps-bar-top">
+          <div class="gps-status-text" id="gpsStatusBadge">📡 Locating GPS... Please allow location access.</div>
+          <button type="button" class="btn btn-sm btn-primary" id="btnGpsAction" onclick="acquireLiveGps(true)">🔄 Refresh GPS</button>
+        </div>
+        <div id="gpsHelpBox" class="gps-help-text hidden">
+          <strong>⚠️ Location Access Required / लोकेशन अनुमति ज़रूरी है:</strong><br>
+          • <strong>Android (Chrome):</strong> Tap lock/tune icon in address bar → <em>Permissions</em> → <em>Location</em> → <strong>Allow</strong>, then tap <strong>Retry GPS</strong>.<br>
+          • <strong>iPhone (Safari):</strong> Open <em>Settings → Privacy &amp; Security → Location Services → Safari Websites</em> → select <strong>While Using the App</strong>, then tap <strong>Retry GPS</strong>.<br>
+          • हिंदी: फ़ोन की <strong>Location (GPS)</strong> चालू करें और ब्राउज़र को लोकेशन की अनुमति दें, फिर <strong>Retry GPS</strong> दबाएँ।
+        </div>
+      </div>
+
+      <!-- 1. Profile Photo (Live Geotagged Selfie) -->
+      <div class="upload-section-title">1. Partner Live Geotagged Selfie (Profile Photo) <span class="req">*</span></div>
+      <div class="upload-slot" id="slot_profilePhoto">
+        <div class="upload-slot-title">Take Live Geotagged Selfie (GPS Required) <span class="req">*</span></div>
+        <input type="file" id="in_profileCamera" accept="image/*" capture="user" class="hidden" onchange="handleImageUpload(this, 'profilePhoto')" />
+        <div class="upload-actions">
+          <button type="button" class="btn btn-sm btn-primary" onclick="triggerGeotaggedInput('in_profileCamera')">📷 Take Live Geotagged Selfie (GPS Required)</button>
+        </div>
+        <img id="prev_profilePhoto" class="upload-preview hidden" alt="Geotagged Selfie Preview" />
+        <div id="meta_profilePhoto" class="file-meta"></div>
+      </div>
+
+      <!-- 2. KYC Document 1: Aadhaar Front & Back -->
+      <div class="upload-section-title">2. KYC Document 1 — Identity Proof (Aadhaar Front &amp; Back • Geotagged) <span class="req">*</span></div>
+      <div class="upload-grid">
+        <div class="upload-slot" id="slot_aadhaarFront">
+          <div class="upload-slot-title">Aadhaar Card — Front <span class="req">*</span><br><span class="opt-tag">Geotagged Photo Required</span></div>
+          <input type="file" id="in_aadhaarFront" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(this, 'aadhaarFront')" />
+          <button type="button" class="btn btn-sm btn-outline" onclick="triggerGeotaggedInput('in_aadhaarFront')">📸 Capture Geotagged Front</button>
+          <img id="prev_aadhaarFront" class="upload-preview hidden" alt="Geotagged Aadhaar Front" />
+          <div id="meta_aadhaarFront" class="file-meta"></div>
+        </div>
+        <div class="upload-slot" id="slot_aadhaarBack">
+          <div class="upload-slot-title">Aadhaar Card — Back <span class="req">*</span><br><span class="opt-tag">Geotagged Photo Required</span></div>
+          <input type="file" id="in_aadhaarBack" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(this, 'aadhaarBack')" />
+          <button type="button" class="btn btn-sm btn-outline" onclick="triggerGeotaggedInput('in_aadhaarBack')">📸 Capture Geotagged Back</button>
+          <img id="prev_aadhaarBack" class="upload-preview hidden" alt="Geotagged Aadhaar Back" />
+          <div id="meta_aadhaarBack" class="file-meta"></div>
+        </div>
+      </div>
+
+      <!-- 3. KYC Document 2: Role-Specific (PAN is Optional) -->
+      <div class="upload-section-title">3. KYC Document 2 — Role &amp; Verification Proof (Geotagged)</div>
+      <div class="upload-grid">
+        <div class="upload-slot" id="slot_panCard">
+          <div class="upload-slot-title">PAN Card Photo <span class="opt-tag">(Optional)</span><br><span class="opt-tag">Geotagged Photo Required if Uploaded</span></div>
+          <input type="file" id="in_panCard" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(this, 'panCard')" />
+          <button type="button" class="btn btn-sm btn-outline" onclick="triggerGeotaggedInput('in_panCard')">📸 Capture Geotagged PAN (Optional)</button>
+          <img id="prev_panCard" class="upload-preview hidden" alt="Geotagged PAN Card" />
+          <div id="meta_panCard" class="file-meta"></div>
+        </div>
+
+        <!-- Rider Only KYC 2 Slots -->
+        <div class="upload-slot" id="slot_dlRc">
+          <div class="upload-slot-title">Driving License / Bike RC <span class="req">*</span><br><span class="opt-tag">Geotagged Photo Required</span></div>
+          <input type="file" id="in_dlRc" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(this, 'dlRc')" />
+          <button type="button" class="btn btn-sm btn-outline" onclick="triggerGeotaggedInput('in_dlRc')">📸 Capture Geotagged DL / RC</button>
+          <img id="prev_dlRc" class="upload-preview hidden" alt="Geotagged DL / RC" />
+          <div id="meta_dlRc" class="file-meta"></div>
+        </div>
+
+        <div class="upload-slot" id="slot_marksheet12">
+          <div class="upload-slot-title">12th (+2) Pass Marksheet <span class="req">*</span><br><span class="opt-tag">Geotagged Photo Required</span></div>
+          <input type="file" id="in_marksheet12" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(this, 'marksheet12')" />
+          <button type="button" class="btn btn-sm btn-outline" onclick="triggerGeotaggedInput('in_marksheet12')">📸 Capture Geotagged +2 Marksheet</button>
+          <img id="prev_marksheet12" class="upload-preview hidden" alt="Geotagged 12th Marksheet" />
+          <div id="meta_marksheet12" class="file-meta"></div>
+        </div>
+
+        <!-- Shopkeeper Only KYC 2 Slot -->
+        <div class="upload-slot hidden" id="slot_shopProof">
+          <div class="upload-slot-title">Shop Front Photo / Udyam or Trade ID <span class="req">*</span><br><span class="opt-tag">Geotagged Photo Required</span></div>
+          <input type="file" id="in_shopProof" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(this, 'shopProof')" />
+          <button type="button" class="btn btn-sm btn-outline" onclick="triggerGeotaggedInput('in_shopProof')">📸 Capture Geotagged Shop Proof</button>
+          <img id="prev_shopProof" class="upload-preview hidden" alt="Geotagged Shop Proof" />
+          <div id="meta_shopProof" class="file-meta"></div>
+        </div>
+      </div>
+
+      <div style="font-size:0.75rem; color:var(--muted); margin-top:12px; text-align:center;">
+        🔒 <strong>DPDP Act, 2023 Notice:</strong> Your geotagged KYC records are securely vaulted solely for TOP IN TOWN FONEFIXER partner verification.
+      </div>
+
+      <div class="step-nav">
+        <button type="button" class="btn btn-outline" onclick="goToStep(2)">← Back</button>
+        <button type="button" class="btn btn-primary" onclick="validateStep3AndNext()">Continue to Terms &amp; Conditions →</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: ROLE-SPECIFIC BILINGUAL TERMS & CONDITIONS -->
+    <section id="step4" class="card hidden">
+      <h2 class="card-title" id="step4Title">Step 4: Partner Terms &amp; Conditions (English &amp; हिंदी)</h2>
+      <p class="card-sub">Read the official terms for your selected role in English and Hindi. Both consent checkboxes are mandatory.</p>
+
+      <div class="tc-tabs">
+        <button type="button" class="tc-tab-btn active" id="tabEn" onclick="setTcMode('en')">🇬🇧 English</button>
+        <button type="button" class="tc-tab-btn" id="tabHi" onclick="setTcMode('hi')">🇮🇳 हिंदी</button>
+        <button type="button" class="tc-tab-btn" id="tabBoth" onclick="setTcMode('both')">📖 Side-by-Side Both</button>
+      </div>
+
+      <div class="tc-container">
+        <div id="tcGrid" class="">
+          <div id="tcColEn" class="tc-col"></div>
+          <div id="tcColHi" class="tc-col hidden"></div>
+        </div>
+      </div>
+
+      <div class="consent-box">
+        <label class="consent-row">
+          <input type="checkbox" id="chkTcEn" />
+          <span>I have read, understood, and agree to the English Terms &amp; Conditions.</span>
+        </label>
+        <label class="consent-row">
+          <input type="checkbox" id="chkTcHi" />
+          <span>मैंने हिंदी नियम एवं शर्तों को पढ़ और समझ लिया है और मैं इनसे पूरी तरह सहमत हूं।</span>
+        </label>
+      </div>
+
+      <div class="step-nav">
+        <button type="button" class="btn btn-outline" onclick="goToStep(3)">← Back</button>
+        <button type="button" class="btn btn-primary" onclick="validateStep4AndNext()">Continue to Digital Signature →</button>
+      </div>
+    </section>
+
+    <!-- STEP 5: DIGITAL SIGNATURE & FINAL SUBMIT -->
+    <section id="step5" class="card hidden">
+      <h2 class="card-title">Step 5: Digital Signature &amp; Final Submission</h2>
+      <p class="card-sub">Sign neatly inside the box below using your finger or mouse, then tap <strong>Confirm Signature</strong> before submitting.</p>
+
+      <div id="sigWrapper" class="sig-wrapper">
+        <canvas id="sigCanvas"></canvas>
+      </div>
+
+      <div class="sig-toolbar">
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-sm btn-outline" onclick="clearSignature()">🗑️ Clear Signature</button>
+          <button type="button" class="btn btn-sm btn-primary" id="btnConfirmSig" onclick="confirmSignature()">✅ Confirm Signature</button>
+        </div>
+        <span id="sigStatusBadge" class="pill pill-pending">Signature Pending</span>
+      </div>
+
+      <div id="finalSummaryBox" class="alert-box alert-info" style="margin-top:16px;"></div>
+
+      <div class="step-nav">
+        <button type="button" class="btn btn-outline" onclick="goToStep(4)">← Back</button>
+        <button type="button" class="btn btn-green" id="btnFinalSubmit" onclick="submitApplication()">🚀 Submit Authorized Onboarding</button>
+      </div>
+    </section>
+
+    <!-- POST-SUBMISSION CONFIRMATION -->
+    <section id="confirmationView" class="card confirm-card hidden">
+      <div style="font-size:2.6rem;">🎉</div>
+      <h2 class="card-title" style="justify-content:center; color:#14532D;">Onboarding Application Submitted!</h2>
+      <p style="margin:4px 0; font-size:0.9rem; color:#1E293B;">Your geotagged KYC documents, bilingual T&amp;C consent, and digital signature have been securely vaulted.</p>
+      <div class="partner-id-badge" id="confPartnerId">FF-RDR-0000</div>
+      <p id="confDetails" style="font-size:0.86rem; color:#334155; margin-bottom:14px;"></p>
+
+      <div style="display:flex; flex-direction:column; gap:10px; max-width:380px; margin:0 auto;">
+        <a id="confWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-green">
+          💬 Send Confirmation on WhatsApp (8847483009)
+        </a>
+        <button type="button" class="btn btn-outline" onclick="resetOnboardingForm()">➕ Register Another Partner</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ADMIN KYC VAULT DASHBOARD ==================== -->
+  <section id="adminDashboard" class="admin-container hidden">
+    <div class="card" style="background:linear-gradient(135deg, #0A192F 0%, #13294B 100%); color:#fff; border:none;">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAB/lBMVEWi2e9Xq9rf8dFVriqt25IfVSYimdlo0h1hz/YnaqKapsJnpFt1xUmW12diZ3CTm6YuW2gsxP/T8bwLEB4AWMA4lyJBXYhbor/8/f0FGkIEGD0JJU4ACjJWxwkzmQkMOGk4pgdKtwsKJjcSRXIADUEOMlrn6OsJWaoAAQ4oN1bS1tpKV3Fqd41EqBEziBcRNzKNl6cId9EKZLcEKmcYRy0JR5BXZHs2R2bFytEOVJUiVysGiOUHlvMoZyWapLKjqrbX3OIwdiOyucVXaIUEOYgNqPp4hJcpeBiCi5wIa8McViZhbYOrsr1d0Qq6w87b4edCmhgttvs0QVwjahxyh6Vh1goHSaYKgdoaZpcuWI1CTWkVUX1XdJQjLUs8sQRRd6g0U3I3hiIoPGGVqcWFjaLI6LIxZZIoh7Z3lbMiKDooaakDHmEbc61Px/tClSNlanq60+ceZSMkesQultQnl+ctp/FZiatRlcds1vuR0mnZ59QahLgYsfwniNJCSFqVs9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADu9N5SAAAAgHRSTlP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////xUHpOoAACqwSURBVHja1X0HYyPHkTXWyvbd+e6+hA5ExhADDAIJEAApIVMgl+CSFJdcaXOULOkUrWj7bP/1q9Dd0wOCmyzJ+sbyEmEweFP96lV1dUAq/f/hkfqpLxiM+9PDYau1D0erNTyc9sfBrxd0UD3cX9wKlZA6cUihwluL/VE1+JWBro6iniKwUkqxfEh+R/WiUfVXAno8XISSLIpHCQ5AKQt4SLwFeoWw40nhbDj+Z4Pu7/eEwYtgC82dwaSROanX83jU6/WTTGMy2GkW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" id="adminHeaderLogo" class="brand-logo" alt="Logo" />
+          <div>
+            <h2 style="margin:0; font-size:1.15rem; color:#fff;">Admin KYC Vault &amp; Partner Manager</h2>
+            <div style="font-size:0.78rem; color:#94A3B8;" id="dbModeBadge">Connecting to Firebase...</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-green" onclick="exportExcelWorkbook()">📊 Download Excel (.xlsx)</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="downloadJsonBackup()">💾 Backup (.json)</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="document.getElementById('restoreJsonInput').click()">📂 Restore (.json)</button>
+          <input type="file" id="restoreJsonInput" accept="application/json" class="hidden" onchange="restoreJsonBackup(this)" />
+          <button type="button" class="btn btn-sm btn-danger" onclick="exitAdminDashboard()">🚪 Exit Admin</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI Summary Bar -->
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Total Partners</div><div class="kpi-val" id="kpiTotal">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">Total Riders</div><div class="kpi-val" style="color:var(--blue);" id="kpiRiders">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">Total Shopkeepers</div><div class="kpi-val" style="color:#7C3AED;" id="kpiShops">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">Pending Review</div><div class="kpi-val" style="color:var(--amber);" id="kpiPending">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">Approved</div><div class="kpi-val" style="color:var(--green-dark);" id="kpiApproved">0</div></div>
+    </div>
+
+    <!-- Filter & Search -->
+    <div class="card" style="padding:14px;">
+      <div class="admin-toolbar">
+        <div class="filter-bar">
+          <input type="text" id="adminSearch" placeholder="🔍 Search Name, Mobile or ID..." oninput="renderAdminTable()" style="flex:1; min-width:190px;" />
+          <select id="adminRoleFilter" onchange="renderAdminTable()">
+            <option value="ALL">All Roles</option>
+            <option value="RIDER">Riders Only</option>
+            <option value="SHOPKEEPER">Shopkeepers Only</option>
+          </select>
+          <select id="adminStatusFilter" onchange="renderAdminTable()">
+            <option value="ALL">All Status</option>
+            <option value="PENDING">Pending</option>
+            <option value="APPROVED">Approved</option>
+            <option value="REJECTED">Rejected</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline" onclick="loadAllPartners()">🔄 Sync</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Partner ID</th>
+              <th>Role</th>
+              <th>Name &amp; Mobile</th>
+              <th>Shop / Vehicle &amp; Qual.</th>
+              <th>Status</th>
+              <th>Submitted</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody">
+            <tr><td colspan="7" style="text-align:center; padding:24px; color:var(--muted);">No partner records yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div><strong>TOP IN TOWN FONEFIXER</strong> — "Your Phone. Our Priority." • Nabha, Punjab</div>
+    <div style="margin-top:4px;">Official Hub WhatsApp: <a href="https://wa.me/918847483009" style="color:var(--blue); text-decoration:none; font-weight:700;">+91 8847483009</a> • <a href="javascript:void(0)" onclick="openAdminGate()" style="color:var(--muted); text-decoration:none;">🔒 Admin Access</a></div>
+  </footer>
+
+  <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+  <div id="adminLoginModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:400px;">
+      <div class="modal-header">
+        <h3 style="margin:0; color:var(--navy);">🔒 Admin KYC Vault Login</h3>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeModal('adminLoginModal')">✕</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--muted); margin-top:0;">Enter your Admin PIN/Password to inspect KYC vaults, approve partners, and export Excel/PDF files.</p>
+      <div id="lockoutNotice" class="alert-box alert-danger hidden"></div>
+      <label class="field-label">Admin PIN / Password</label>
+      <input type="password" id="adminPinInput" placeholder="Enter Admin PIN" onkeydown="if(event.key==='Enter') attemptAdminLogin()" />
+      <div style="margin-top:14px; display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn btn-outline" onclick="closeModal('adminLoginModal')">Cancel</button>
+        <button type="button" class="btn btn-navy" id="btnAdminLogin" onclick="attemptAdminLogin()">Unlock Vault</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULL KYC MEDIA VIEWER MODAL ==================== -->
+  <div id="kycViewerModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 style="margin:0; color:var(--navy);" id="viewerTitle">Partner KYC Dossier</h3>
+          <div style="font-size:0.78rem; color:var(--muted);" id="viewerSubtitle"></div>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeModal('kycViewerModal')">✕</button>
+      </div>
+      <div id="viewerContent"></div>
+    </div>
+  </div>
+
+<script>
+  // =========================================================================
+  // 1. CONFIGURATION
+  // =========================================================================
+  const firebaseConfig = {
+    apiKey: "YOUR_FIREBASE_API_KEY",
+    authDomain: "titfone-7964f.firebaseapp.com",
+    databaseURL: "https://titfone-7964f-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "titfone-7964f",
+    storageBucket: "titfone-7964f.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  const ADMIN_PIN = "AKA-286";
+  const OFFICIAL_WA = "918847483009";
+  const LOCAL_STORAGE_KEY = "ff_partner_onboarding_vault_v2";
+  const IDB_NAME = "ff_partner_kyc_idb_v1";
+  const IDB_STORE = "partners";
+  const LOCKOUT_KEY = "ff_admin_lockout_state";
+  const MAX_FAILED_ATTEMPTS = 5;
+  const LOCKOUT_DURATION_MS = 2 * 60 * 1000;
+  const LOGO_DATA_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAB/lBMVEWi2e9Xq9rf8dFVriqt25IfVSYimdlo0h1hz/YnaqKapsJnpFt1xUmW12diZ3CTm6YuW2gsxP/T8bwLEB4AWMA4lyJBXYhbor/8/f0FGkIEGD0JJU4ACjJWxwkzmQkMOGk4pgdKtwsKJjcSRXIADUEOMlrn6OsJWaoAAQ4oN1bS1tpKV3Fqd41EqBEziBcRNzKNl6cId9EKZLcEKmcYRy0JR5BXZHs2R2bFytEOVJUiVysGiOUHlvMoZyWapLKjqrbX3OIwdiOyucVXaIUEOYgNqPp4hJcpeBiCi5wIa8McViZhbYOrsr1d0Qq6w87b4edCmhgttvs0QVwjahxyh6Vh1goHSaYKgdoaZpcuWI1CTWkVUX1XdJQjLUs8sQRRd6g0U3I3hiIoPGGVqcWFjaLI6LIxZZIoh7Z3lbMiKDooaakDHmEbc61Px/tClSNlanq60+ceZSMkesQultQnl+ctp/FZiatRlcds1vuR0mnZ59QahLgYsfwniNJCSFqVs9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADu9N5SAAAAgHRSTlP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////xUHpOoAACqwSURBVHja1X0HYyPHkTXWyvbd+e6+hA5ExhADDAIJEAApIVMgl+CSFJdcaXOULOkUrWj7bP/1q9Dd0wOCmyzJ+sbyEmEweFP96lV1dUAq/f/hkfqpLxiM+9PDYau1D0erNTyc9sfBrxd0UD3cX9wKlZA6cUihwluL/VE1+JWBro6iniKwUkqxfEh+R/WiUfVXAno8XISSLIpHCQ5AKQt4SLwFeoWw40nhbDj+Z4Pu7/eEwYtgC82dwaSROanX83jU6/WTTGMy2GkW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";
+
+  // =========================================================================
+  // 2. OFFICIAL ROLE-SPECIFIC BILINGUAL TERMS & CONDITIONS
+  // =========================================================================
+  const RIDER_TC_EN = `
+    <h4>TOP IN TOWN FONEFIXER — Delivery Partner (Rider) Terms &amp; Conditions (English)</h4>
+    <div class="tc-clause"><strong>1. Minimum 10+2 Qualification, KYC &amp; Literacy Declaration</strong>Delivery Partners confirm that they have passed at least Class 12 (10+2), possess genuine KYC and Nabha residential address verification, and can personally read, write, and fully understand all terms and operational protocols in English and/or Hindi.</div>
+    <div class="tc-clause"><strong>2. Independent Contractor Status &amp; Traffic Compliance</strong>Delivery Partners operate as independent gig/delivery contractors—not salaried employees—and bear sole responsibility for fuel, vehicle maintenance, valid Driving License, RC, third-party insurance, helmet compliance, and adherence to all road safety laws.</div>
+    <div class="tc-clause"><strong>3. No SIM-Tray Ejection, FF-XXX Tag, 4-Digit Code &amp; GPS Handover Protocol</strong>Riders must never eject customer SIM trays. For dead or locked phones, riders must return the back cover to the customer at the doorstep, apply the numbered FF-XXX security tag on the bare back panel, verify the customer's 4-Digit Pickup/Delivery Code, and capture mandatory geo-tagged front and back photos at both pickup and delivery. For Accessories-Only orders, riders must collect the packed item from the assigned shopkeeper and verify the customer's 4-Digit Delivery Code at handover.</div>
+    <div class="tc-clause"><strong>4. Payment-Before-Handover Lock &amp; Full Financial Liability (Repaired Devices &amp; Accessories)</strong>For every repaired device (REPAIRED / READY_FOR_DELIVERY) or paid accessory order, the Delivery Partner is strictly prohibited from handing over the item until payment is confirmed in the app (Payment Verified by Admin via 12-digit UTR, or confirmed COD cash collection logged in the rider portal). If a Delivery Partner hands over a device or accessory without confirmed payment, the Delivery Partner is financially responsible for the full invoice amount, recoverable from partner payouts or security balances.</div>
+    <div class="tc-clause"><strong>5. Zero-Charge Mandate on Unrepaired Returns</strong>When returning an unrepaired or quote-declined device (UNREPAIRED), the payable balance is ₹0. Delivery Partners are strictly prohibited from demanding or accepting any pickup, inspection, or delivery fee from the customer.</div>
+    <div class="tc-clause"><strong>6. COD Cash Custody, ₹5,000 Holding Cap &amp; 8:00 PM Daily Settlement</strong>Riders must present the official Company UPI QR first at doorstep delivery. Any COD cash collected must be logged immediately in the app, never handed to shopkeepers, and deposited with Admin before reaching the ₹5,000 Max COD Cash Limit. Per-delivery rider payouts accrue on completed orders and are settled electronically by Admin after 8:00 PM daily with a recorded 12-digit Bank/UPI UTR reference. Unremitted cash or lost transit devices trigger immediate account suspension and legal recovery.</div>
+    <div class="tc-clause"><strong>7. Safe Transit Custody, Conduct &amp; Anti-Circumvention</strong>Riders are responsible for the safe transit and chain of custody of devices between Customers and Assigned Shopkeepers. Any tampering, loss due to negligence, misbehavior, or direct off-app dealing with customers or shopkeepers results in immediate termination.</div>
+    <div class="tc-clause"><strong>8. Data Privacy &amp; Confidentiality (DPDP Act, 2023)</strong>Customer names, phone numbers, addresses, and device details are shared strictly for pickup and delivery fulfillment under the Digital Personal Data Protection (DPDP) Act, 2023. Any unauthorized saving, sharing, or misuse of customer data leads to immediate removal.</div>
+    <div class="tc-clause"><strong>9. Authorized Onboarding, Two-Way WhatsApp Consent, 6-Digit Activation e-Signature &amp; Jurisdiction</strong>Submitting the Partner Onboarding Form with digital signature, tapping "Send Legal Consent via WhatsApp" from the partner's registered mobile number (8847483009 hub audit), and entering the Admin-issued 6-Digit Activation Code constitutes a legally binding electronic signature under Section 10A of the Information Technology Act, 2000. All disputes are subject to Nabha / Patiala, Punjab jurisdiction.</div>
+  `;
+
+  const RIDER_TC_HI = `
+    <h4>TOP IN TOWN FONEFIXER — डिलीवरी पार्टनर (राइडर) नियम व शर्तें (हिंदी संस्करण)</h4>
+    <div class="tc-clause"><strong>1. न्यूनतम 10+2 योग्यता, KYC और साक्षरता घोषणा</strong>डिलीवरी पार्टनर यह पुष्टि करते हैं कि उन्होंने कम से कम कक्षा 12 (10+2) पास की है, उनके पास सही KYC और नाभा के पते का सत्यापन उपलब्ध है, और वे इन सभी नियमों व शर्तों को अंग्रेज़ी और/या हिंदी में स्वयं पढ़ने, लिखने और पूरी तरह समझने में सक्षम हैं।</div>
+    <div class="tc-clause"><strong>2. स्वतंत्र कॉन्ट्रैक्टर दर्जा और ट्रैफिक नियमों का पालन</strong>डिलीवरी पार्टनर स्वतंत्र गिग/डिलीवरी कॉन्ट्रैक्टर के रूप में काम करते हैं—वे वेतनभोगी कर्मचारी नहीं हैं। पेट्रोल/ईंधन, वाहन के रखरखाव, वैध ड्राइविंग लाइसेंस, RC, थर्ड-पार्टी इंश्योरेंस, हेलमेट और सभी सड़क सुरक्षा नियमों के पालन की पूरी ज़िम्मेदारी स्वयं राइडर की होगी।</div>
+    <div class="tc-clause"><strong>3. सिम-ट्रे न निकालने, FF-XXX टैग, 4-डिजिट कोड और GPS हैंडओवर प्रोटोकॉल</strong>राइडर कभी भी कस्टमर के फोन की सिम-ट्रे बाहर नहीं निकालेंगे। डेड या लॉक फोन के लिए राइडर दरवाज़े पर ही कस्टमर को बैक कवर वापस देंगे, फोन के बैक पैनल पर नंबर वाला FF-XXX सिक्योरिटी टैग लगाएंगे, कस्टमर का 4-डिजिट पिकअप/डिलीवरी कोड वेरीफाई करेंगे, और पिकअप व डिलीवरी दोनों समय अनिवार्य जियो-टैग्ड फ्रंट/बैक फोटो लेंगे। केवल एक्सेसरी (Accessories-Only) ऑर्डर के लिए राइडर असाइन किए गए शॉपकीपर से पैक किया हुआ सामान लेंगे और कस्टमर को देते समय 4-डिजिट डिलीवरी कोड वेरीफाई करेंगे।</div>
+    <div class="tc-clause"><strong>4. पेमेंट-बिफोर-हैंडओवर लॉक और पूर्ण वित्तीय ज़िम्मेदारी (रिपेयर्ड डिवाइस और एक्सेसरी)</strong>किसी भी रिपेयर्ड डिवाइस (REPAIRED / READY_FOR_DELIVERY) या पेड एक्सेसरी ऑर्डर के लिए, ऐप में पेमेंट कन्फर्म हुए बिना (एडमिन द्वारा 12-डिजिट UTR वेरीफाई या राइडर पोर्टल में कन्फर्म COD कैश एंट्री) फोन या सामान सौंपना सख्त मना है। यदि कोई राइडर पेमेंट कन्फर्म हुए बिना डिवाइस सौंप देता है, तो पूरे बिल अमाउंट की वित्तीय ज़िम्मेदारी राइडर की होगी, जिसे राइडर के पेआउट या सिक्योरिटी बैलेंस से वसूल किया जा सकता है।</div>
+    <div class="tc-clause"><strong>5. अनरिपेयर्ड रिटर्न पर ₹0 चार्ज का अनिवार्य नियम</strong>यदि कोई फोन रिपेयर नहीं हुआ है या कस्टमर ने कोटेशन अस्वीकार कर दिया है (UNREPAIRED), तो देय राशि ₹0 होगी। डिलीवरी पार्टनर को कस्टमर से किसी भी प्रकार की पिकअप, जांच या डिलीवरी फीस मांगने या लेने की सख्त मनाही है।</div>
+    <div class="tc-clause"><strong>6. COD कैश कस्टडी, ₹5,000 होल्डिंग लिमिट और रात 8:00 बजे सेटलमेंट</strong>डोरस्टेप डिलीवरी पर राइडर को पहले कंपनी का ऑफिशियल UPI QR दिखाना अनिवार्य है। लिया गया कोई भी COD कैश तुरंत ऐप में लॉग करना होगा, कभी भी शॉपकीपर को नहीं देना होगा, और ₹5,000 की अधिकतम COD कैश लिमिट पूरी होने से पहले एडमिन के पास जमा करना होगा। पूरी हुई डिलीवरी का राइडर पेआउट रोज़ाना रात 8:00 बजे के बाद एडमिन द्वारा रिकॉर्डेड 12-डिजिट Bank/UPI UTR के माध्यम से सेटल किया जाएगा। कैश जमा न करने या ट्रांज़िट में डिवाइस खोने पर अकाउंट तुरंत सस्पेंड होगा और कानूनी वसूली की जाएगी।</div>
+    <div class="tc-clause"><strong>7. सुरक्षित ट्रांज़िट कस्टडी, आचरण और एंटी-सर्कमवेंशन</strong>कस्टमर और असाइन किए गए शॉपकीपर के बीच डिवाइस की सुरक्षित आवाजाही और चेन ऑफ कस्टडी की ज़िम्मेदारी राइडर की होगी। किसी भी प्रकार की छेड़छाड़, लापरवाही से नुकसान, दुर्व्यवहार या कस्टमर/शॉपकीपर से ऐप के बाहर सीधी डीलिंग करने पर पार्टनरशिप तुरंत समाप्त कर दी जाएगी।</div>
+    <div class="tc-clause"><strong>8. डेटा प्राइवेसी और गोपनीयता (DPDP Act, 2023)</strong>कस्टमर का नाम, मोबाइल नंबर, पता और डिवाइस की जानकारी केवल पिकअप और डिलीवरी के लिए (DPDP Act, 2023 के तहत) साझा की जाती है। कस्टमर डेटा को अनधिकृत रूप से सेव करने, साझा करने या दुरुपयोग करने पर तुरंत हटा दिया जाएगा।</div>
+    <div class="tc-clause"><strong>9. अधिकृत ऑनबोर्डिंग, टू-वे WhatsApp सहमति, 6-डिजिट एक्टिवेशन ई-सिग्नेचर और न्यायक्षेत्र</strong>डिजिटल सिग्नेचर के साथ पार्टनर ऑनबोर्डिंग फॉर्म जमा करना, राइडर के रजिस्टर्ड मोबाइल नंबर से "Send Legal Consent via WhatsApp" (8847483009 हब ऑडिट) भेजना, और एडमिन द्वारा जारी 6-डिजिट एक्टिवेशन कोड दर्ज करना Information Technology Act, 2000 की धारा 10A के तहत एक कानूनी रूप से बाध्यकारी इलेक्ट्रॉनिक हस्ताक्षर माना जाएगा। सभी विवादों का न्यायक्षेत्र नाभा / पटियाला (पंजाब) होगा।</div>
+  `;
+
+  const SHOP_TC_EN = `
+    <h4>TOP IN TOWN FONEFIXER — Shopkeeper Partner Terms &amp; Conditions (English)</h4>
+    <div class="tc-clause"><strong>1. Independent Partner Status, Pricing &amp; Part Authenticity</strong>Partner repair shops operate as independent business entities and set their own repair rates and warranty periods per model. Shopkeepers must accurately disclose whether replacement parts are Original / OEM or First Copy / Compatible / Aftermarket prior to customer quote approval, install strictly the approved part grade, and bear 100% financial and service liability for part quality and honoring promised warranties.</div>
+    <div class="tc-clause"><strong>2. Pre-Approval Screw-Lock &amp; ₹0 Unrepaired Return Policy</strong>Shopkeepers must not break seals, open device screws, or begin any repair prior to explicit customer quote approval in the app. If a customer declines the quotation or the device is found unrepairable, it must be returned safely in its original received condition at ₹0 charge.</div>
+    <div class="tc-clause"><strong>3. Chain of Custody &amp; Rider Handover Verification</strong>Shopkeepers must verify every device received from or handed over to a delivery partner directly on the portal and preserve the FF-XXX security tag, IMEI last-4 digits, and geo-tagged pickup condition baseline throughout servicing.</div>
+    <div class="tc-clause"><strong>4. Accessory Catalog Standards &amp; Combined Order Packing</strong>All listed accessories must maintain accurate pricing, live stock status (In Stock / Out of Stock), and clean white-background product photos. For combined Repair + Accessory orders, shopkeepers must carefully pack the ordered accessories together with the device before rider handover.</div>
+    <div class="tc-clause"><strong>5. Anti-Circumvention (Zero Direct Customer Dealing)</strong>Shopkeepers must never bypass the platform to collect direct off-app cash or UPI payments, nor privately solicit platform customers. Any circumvention or off-app dealing results in immediate account suspension and payout hold.</div>
+    <div class="tc-clause"><strong>6. UTR-Locked 8:00 PM Daily Settlement</strong>Shopkeepers must never collect cash directly from riders or customers. Net payouts (approved repair quote plus eligible accessory sales, minus Admin platform margin) accrue strictly on DELIVERED + VERIFIED_PAID orders and are settled electronically by Admin by 8:00 PM daily with a recorded 12-digit Bank/UPI UTR reference.</div>
+    <div class="tc-clause"><strong>7. Data Privacy &amp; Confidentiality (DPDP Act, 2023)</strong>Customer names, phone numbers, addresses, and device data are shared strictly for order fulfillment under the Digital Personal Data Protection (DPDP) Act, 2023. Any unauthorized storage, sharing, or misuse of customer data leads to immediate removal.</div>
+    <div class="tc-clause"><strong>8. Authorized Onboarding, Electronic Consent &amp; Jurisdiction</strong>Submitting the Partner Onboarding Form with digital signature, KYC/shop verification, sending legal consent from the shopkeeper's registered WhatsApp number, and activating the portal with Admin's 6-Digit Activation Code constitutes a binding electronic agreement under Section 10A of the Information Technology Act, 2000. All disputes are subject to Nabha / Patiala, Punjab jurisdiction.</div>
+  `;
+
+  const SHOP_TC_HI = `
+    <h4>TOP IN TOWN FONEFIXER — शॉपकीपर पार्टनर नियम व शर्तें (हिंदी संस्करण)</h4>
+    <div class="tc-clause"><strong>1. स्वतंत्र पार्टनर दर्जा, मूल्य निर्धारण और पार्ट की असलियत</strong>पार्टनर रिपेयर शॉप्स स्वतंत्र व्यवसाय (Independent Business Entities) के रूप में काम करती हैं और हर मॉडल के लिए अपने रिपेयर रेट व वारंटी अवधि खुद तय करती हैं। शॉपकीपर को कस्टमर के कोटेशन अप्रूवल से पहले यह साफ बताना अनिवार्य है कि लगाया जाने वाला पार्ट Original / OEM है या First Copy / Compatible / Aftermarket। शॉपकीपर को वही पार्ट ग्रेड लगाना होगा जिसे कस्टमर ने मंज़ूर किया है, और पार्ट की क्वालिटी व तय की गई वारंटी निभाने की पूरी (100%) वित्तीय और सर्विस ज़िम्मेदारी शॉपकीपर की होगी।</div>
+    <div class="tc-clause"><strong>2. अप्रूवल से पहले स्क्रू-लॉक और ₹0 अनरिपेयर्ड रिटर्न नियम</strong>ऐप में कस्टमर की स्पष्ट कोटेशन मंज़ूरी (Quote Approval) मिले बिना शॉपकीपर फोन की सील नहीं तोड़ेंगे, स्क्रू नहीं खोलेंगे और न ही रिपेयर शुरू करेंगे। यदि कस्टमर कोटेशन अस्वीकार (Decline) कर देता है या फोन रिपेयर न हो पाए, तो फोन को उसी सुरक्षित स्थिति में ₹0 चार्ज पर वापस करना होगा।</div>
+    <div class="tc-clause"><strong>3. चेन ऑफ कस्टडी और राइडर हैंडओवर वेरिफिकेशन</strong>राइडर से प्राप्त होने वाले और राइडर को वापस सौंपे जाने वाले हर डिवाइस का वेरिफिकेशन पोर्टल पर करना अनिवार्य है। पूरी सर्विसिंग के दौरान FF-XXX सिक्योरिटी टैग, IMEI के आखिरी 4 अंक, और जियो-टैग्ड पिकअप कंडीशन को सुरक्षित बनाए रखना होगा।</div>
+    <div class="tc-clause"><strong>4. एक्सेसरी कैटलॉग नियम और कंबाइंड ऑर्डर पैकिंग</strong>कैटलॉग में लिस्ट की गई सभी एक्सेसरीज़ का प्राइस, लाइव स्टॉक स्टेटस (In Stock / Out of Stock) और साफ वाइट-बैकग्राउंड प्रोडक्ट फोटो सही होना चाहिए। रिपेयर + एक्सेसरी के कंबाइंड ऑर्डर में, राइडर को हैंडओवर करने से पहले डिवाइस के साथ सभी ऑर्डर की गई एक्सेसरीज़ को ध्यानपूर्वक पैक करना अनिवार्य है।</div>
+    <div class="tc-clause"><strong>5. एंटी-सर्कमवेंशन (कस्टमर से सीधी डीलिंग पर पूर्ण प्रतिबंध)</strong>शॉपकीपर कभी भी प्लेटफॉर्म को बायपास करके कस्टमर से सीधे ऑफ-ऐप कैश या UPI पेमेंट नहीं लेंगे, और न ही प्लेटफॉर्म के कस्टमर्स को निजी तौर पर संपर्क या डील करेंगे। ऐसा करने पर अकाउंट तुरंत सस्पेंड कर दिया जाएगा और पेआउट रोक दिया जाएगा।</div>
+    <div class="tc-clause"><strong>6. UTR-लॉक्ड रोज़ाना रात 8:00 बजे सेटलमेंट</strong>शॉपकीपर राइडर या कस्टमर से सीधे कैश नहीं लेंगे। नेट पेआउट (अप्रूव्ड रिपेयर कोट + एक्सेसरी सेल, एडमिन प्लेटफॉर्म मार्जिन घटाकर) केवल DELIVERED + VERIFIED_PAID ऑर्डर्स पर ही बनेगा, जिसका इलेक्ट्रॉनिक सेटलमेंट एडमिन द्वारा रोज़ाना रात 8:00 बजे तक रिकॉर्डेड 12-डिजिट Bank/UPI UTR रेफरेंस के साथ किया जाएगा।</div>
+    <div class="tc-clause"><strong>7. डेटा प्राइवेसी और गोपनीयता (DPDP Act, 2023)</strong>कस्टमर का नाम, मोबाइल नंबर, पता और डिवाइस से जुड़ी जानकारी केवल ऑर्डर पूरा करने के लिए (DPDP Act, 2023 के तहत) साझा की जाती है। कस्टमर डेटा का किसी भी प्रकार का दुरुपयोग, अनधिकृत स्टोरेज या शेयरिंग करने पर पार्टनरशिप तुरंत समाप्त कर दी जाएगी।</div>
+    <div class="tc-clause"><strong>8. अधिकृत ऑनबोर्डिंग, इलेक्ट्रॉनिक सहमति और न्यायक्षेत्र</strong>डिजिटल सिग्नेचर व KYC/शॉप वेरिफिकेशन के साथ पार्टनर ऑनबोर्डिंग फॉर्म जमा करना, शॉपकीपर के रजिस्टर्ड WhatsApp नंबर से कानूनी सहमति भेजना, और एडमिन के 6-डिजिट एक्टिवेशन कोड से पोर्टल एक्टिवेट करना Information Technology Act, 2000 की धारा 10A के तहत एक मान्य इलेक्ट्रॉनिक समझौता माना जाएगा। किसी भी विवाद का न्यायक्षेत्र नाभा / पटियाला (पंजाब) होगा।</div>
+  `;
+
+  // =========================================================================
+  // 3. STATE & UTILITIES
+  // =========================================================================
+  let currentStep = 1;
+  let maxStepReached = 1;
+  let selectedRole = "RIDER";
+  let mediaAssets = {
+    profilePhoto: "",
+    aadhaarFront: "",
+    aadhaarBack: "",
+    panCard: "",
+    dlRc: "",
+    marksheet12: "",
+    shopProof: ""
+  };
+  let mediaGeoMeta = {};
+  let currentGeo = {
+    lat: null,
+    lng: null,
+    accuracy: null,
+    address: "",
+    capturedAt: "",
+    mapsUrl: ""
+  };
+  let lastGeocodedCoords = { lat: null, lng: null, address: "" };
+  let gpsInFlightPromise = null;
+  let confirmedSignatureData = "";
+  let confirmedSignatureTime = "";
+  let isSubmitting = false;
+  let allPartners = [];
+  let firebaseOnline = false;
+
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function showToast(msg, duration = 3000) {
+    const el = document.getElementById("toastBox");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.add("hidden"), duration);
+  }
+
+  function setLoading(show, text = "Processing...") {
+    document.getElementById("loadingText").textContent = text;
+    document.getElementById("loadingOverlay").classList.toggle("hidden", !show);
+  }
+
+  function formatDateIST(iso) {
+    if (!iso) return "—";
+    try {
+      return new Date(iso).toLocaleString("en-IN", {
+        day: "2-digit", month: "short", year: "numeric",
+        hour: "2-digit", minute: "2-digit", hour12: true
+      });
+    } catch { return iso; }
+  }
+
+  // =========================================================================
+  // 4. STEP NAVIGATION & ROLE TOGGLE
+  // =========================================================================
+  function renderRoleTerms() {
+    document.getElementById("step4Title").textContent = selectedRole === "RIDER"
+      ? "Step 4: Rider Terms & Conditions (English & हिंदी)"
+      : "Step 4: Shopkeeper Terms & Conditions (English & हिंदी)";
+    document.getElementById("tcColEn").innerHTML = selectedRole === "RIDER" ? RIDER_TC_EN : SHOP_TC_EN;
+    document.getElementById("tcColHi").innerHTML = selectedRole === "RIDER" ? RIDER_TC_HI : SHOP_TC_HI;
+  }
+
+  function selectRole(role) {
+    const roleChanged = selectedRole !== role;
+    selectedRole = role;
+    document.getElementById("roleCardRider").classList.toggle("selected", role === "RIDER");
+    document.getElementById("roleCardShop").classList.toggle("selected", role === "SHOPKEEPER");
+
+    document.getElementById("riderDetailsBox").classList.toggle("hidden", role !== "RIDER");
+    document.getElementById("shopDetailsBox").classList.toggle("hidden", role !== "SHOPKEEPER");
+    document.getElementById("step2Title").textContent = role === "RIDER"
+      ? "Step 2: Rider Personal & Vehicle Details"
+      : "Step 2: Shopkeeper Personal & Shop Details";
+
+    document.getElementById("slot_dlRc").classList.toggle("hidden", role !== "RIDER");
+    document.getElementById("slot_marksheet12").classList.toggle("hidden", role !== "RIDER");
+    document.getElementById("slot_shopProof").classList.toggle("hidden", role !== "SHOPKEEPER");
+
+    if (roleChanged) {
+      // Reset T&C checkboxes whenever role changes so applicant must consent to the new role's terms
+      document.getElementById("chkTcEn").checked = false;
+      document.getElementById("chkTcHi").checked = false;
+      maxStepReached = Math.min(maxStepReached, 3);
+    }
+    renderRoleTerms();
+  }
+
+  function handleStepPillClick(targetStep) {
+    if (targetStep < currentStep) {
+      goToStep(targetStep);
+    } else if (targetStep > currentStep) {
+      showToast("Complete the current step first.");
+    }
+  }
+
+  function goToStep(stepNum) {
+    currentStep = stepNum;
+    if (stepNum > maxStepReached) maxStepReached = stepNum;
+    for (let i = 1; i <= 5; i++) {
+      document.getElementById("step" + i).classList.toggle("hidden", i !== stepNum);
+      const pill = document.querySelector(`.step-item[data-step="${i}"]`);
+      if (pill) {
+        pill.classList.toggle("active", i === stepNum);
+        pill.classList.toggle("done", i < stepNum);
+      }
+    }
+    // Proactively acquire GPS on Step 2 & Step 3 so camera capture is instantaneous on iOS & Android
+    if ((stepNum === 2 || stepNum === 3) && (currentGeo.lat === null || currentGeo.lng === null)) {
+      acquireLiveGps(false);
+    }
+    if (stepNum === 4) renderRoleTerms();
+    if (stepNum === 5) {
+      resizeSigCanvas();
+      renderFinalSummary();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function sanitizeWhatsappInput() {
+    const waEl = document.getElementById("fWhatsapp");
+    waEl.value = waEl.value.replace(/\D/g, "").slice(0, 10);
+  }
+
+  function syncWhatsappIfChecked() {
+    const chk = document.getElementById("sameAsMobile");
+    const mob = document.getElementById("fMobile").value.replace(/\D/g, "").slice(0, 10);
+    document.getElementById("fMobile").value = mob;
+    if (chk.checked) {
+      document.getElementById("fWhatsapp").value = mob;
+    }
+  }
+
+  function checkRiderQualification() {
+    const val = document.getElementById("rQualification").value;
+    document.getElementById("qualWarning").classList.toggle("hidden", val !== "Below 12th");
+  }
+
+  function validateStep2AndNext() {
+    const name = document.getElementById("fFullName").value.trim();
+    const mob = document.getElementById("fMobile").value.replace(/\D/g, "");
+    const wa = document.getElementById("fWhatsapp").value.replace(/\D/g, "");
+    const email = document.getElementById("fEmail").value.trim();
+    const addr = document.getElementById("fAddress").value.trim();
+    const payout = document.getElementById("fPayout").value.trim();
+
+    if (!name) return showToast("Please enter your Full Name.");
+    if (mob.length !== 10) return showToast("Please enter a valid 10-digit Mobile Number.");
+    if (wa.length !== 10) return showToast("Please enter a valid 10-digit WhatsApp Number.");
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return showToast("Please enter a valid Email Address or leave it blank.");
+    }
+    if (!addr) return showToast("Please enter your complete Nabha Address.");
+    if (!payout) return showToast("Please enter your Bank Account or UPI ID.");
+
+    if (selectedRole === "RIDER") {
+      const qual = document.getElementById("rQualification").value;
+      const veh = document.getElementById("rVehicleNo").value.trim();
+      const dl = document.getElementById("rDlNo").value.trim();
+      if (!qual) return showToast("Please select your Minimum Qualification.");
+      if (qual === "Below 12th") return showToast("Minimum 12th (+2) Pass is mandatory for Riders.");
+      if (!veh) return showToast("Please enter your Two-Wheeler RC Number.");
+      if (!dl) return showToast("Please enter your Driving License Number.");
+    } else {
+      const shop = document.getElementById("sShopName").value.trim();
+      const area = document.getElementById("sArea").value.trim();
+      const exp = document.getElementById("sExperience").value;
+      const specs = Array.from(document.querySelectorAll("#specGroup input:checked")).map(i => i.value);
+      if (!shop) return showToast("Please enter your Shop Name.");
+      if (!area) return showToast("Please enter your Shop Market / Area in Nabha.");
+      if (exp === "" || Number(exp) < 0) return showToast("Please enter valid Years of Repair Experience.");
+      if (specs.length === 0) return showToast("Please select at least one Repair Specialization.");
+    }
+    goToStep(3);
+  }
+
+  // =========================================================================
+  // 5. MANDATORY LIVE GPS LOCK & PERMANENT CANVAS GEOTAG STAMPING
+  // =========================================================================
+  const DOC_LABELS = {
+    profilePhoto: "Selfie",
+    aadhaarFront: "Aadhaar Front",
+    aadhaarBack: "Aadhaar Back",
+    panCard: "PAN",
+    dlRc: "DL-RC",
+    marksheet12: "+2 Marksheet",
+    shopProof: "Shop Photo"
+  };
+
+  function formatGeotagTimestampIST(dateObj) {
+    try {
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Kolkata",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      }).formatToParts(dateObj);
+      const get = (type) => (parts.find(p => p.type === type) || {}).value || "";
+      const dayPeriod = get("dayPeriod").toUpperCase() || "AM";
+      return `${get("day")}/${get("month")}/${get("year")}, ${get("hour")}:${get("minute")}:${get("second")} ${dayPeriod} IST`;
+    } catch {
+      return dateObj.toLocaleString("en-IN") + " IST";
+    }
+  }
+
+  function updateGpsBannerUI(state, customMsg = "") {
+    const bar = document.getElementById("gpsVerificationBar");
+    const badge = document.getElementById("gpsStatusBadge");
+    const btn = document.getElementById("btnGpsAction");
+    const help = document.getElementById("gpsHelpBox");
+    if (!bar) return;
+
+    bar.classList.remove("gps-fetching", "gps-locked", "gps-error");
+    if (state === "fetching") {
+      bar.classList.add("gps-fetching");
+      badge.textContent = "📡 Locating GPS... Please allow location access.";
+      btn.textContent = "⏳ Locating...";
+      btn.disabled = true;
+      help.classList.add("hidden");
+    } else if (state === "locked") {
+      bar.classList.add("gps-locked");
+      const latStr = Number(currentGeo.lat).toFixed(6);
+      const lngStr = Number(currentGeo.lng).toFixed(6);
+      const accStr = Math.round(currentGeo.accuracy || 0);
+      const areaStr = currentGeo.address || `${latStr}, ${lngStr}`;
+      badge.textContent = `✅ GPS Locked: ${latStr}, ${lngStr} (±${accStr}m) — ${areaStr}`;
+      btn.textContent = "🔄 Refresh GPS";
+      btn.disabled = false;
+      help.classList.add("hidden");
+    } else {
+      bar.classList.add("gps-error");
+      badge.textContent = customMsg || "❌ GPS Location Blocked / Unavailable. Enable Location Services to capture photos.";
+      btn.textContent = "🔁 Retry GPS";
+      btn.disabled = false;
+      help.classList.remove("hidden");
+    }
+  }
+
+  async function resolveAddressNominatim(lat, lng) {
+    if (
+      lastGeocodedCoords.address &&
+      lastGeocodedCoords.lat !== null &&
+      Math.abs(lastGeocodedCoords.lat - lat) < 0.0004 &&
+      Math.abs(lastGeocodedCoords.lng - lng) < 0.0004
+    ) {
+      return lastGeocodedCoords.address;
+    }
+
+    const fallback = `${Number(lat).toFixed(6)}, ${Number(lng).toFixed(6)}`;
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&zoom=16&addressdetails=1`;
+      const res = await fetch(url, {
+        headers: { "Accept": "application/json" },
+        signal: controller.signal
+      });
+      clearTimeout(timer);
+      if (!res.ok) return fallback;
+      const data = await res.json();
+      const a = data && data.address ? data.address : {};
+      const rawParts = [
+        a.suburb || a.neighbourhood || a.road || a.village || a.town || a.city,
+        a.state_district || a.county,
+        a.state,
+        a.country
+      ].filter(Boolean);
+
+      const cleanParts = [];
+      for (const part of rawParts) {
+        if (!cleanParts.some(existing => existing.toLowerCase().includes(part.toLowerCase()) || part.toLowerCase().includes(existing.toLowerCase()))) {
+          cleanParts.push(part);
+        }
+      }
+      const resolved = cleanParts.length > 0
+        ? cleanParts.join(", ")
+        : (data.display_name ? data.display_name.split(",").slice(0, 3).join(",").trim() : fallback);
+
+      lastGeocodedCoords = { lat, lng, address: resolved };
+      return resolved;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function getBrowserPosition(options) {
+    return new Promise((resolve, reject) => {
+      if (!navigator.geolocation) {
+        reject(new Error("Geolocation not supported by this browser."));
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(resolve, reject, options);
+    });
+  }
+
+  async function acquireLiveGps(showSuccessToast = false) {
+    if (gpsInFlightPromise) {
+      return gpsInFlightPromise;
+    }
+
+    gpsInFlightPromise = (async () => {
+      updateGpsBannerUI("fetching");
+      try {
+        let pos;
+        try {
+          pos = await getBrowserPosition({ enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+        } catch (err) {
+          if (err && err.code === 1) throw err;
+          pos = await getBrowserPosition({ enableHighAccuracy: false, timeout: 10000, maximumAge: 30000 });
+        }
+
+        const lat = Number(pos.coords.latitude.toFixed(6));
+        const lng = Number(pos.coords.longitude.toFixed(6));
+        const accuracy = Math.round(pos.coords.accuracy || 0);
+        const capturedAt = new Date().toISOString();
+        const address = await resolveAddressNominatim(lat, lng);
+
+        currentGeo = {
+          lat,
+          lng,
+          accuracy,
+          address,
+          capturedAt,
+          mapsUrl: `https://www.google.com/maps?q=${lat},${lng}`
+        };
+        updateGpsBannerUI("locked");
+        if (showSuccessToast) showToast(`GPS Locked: ${lat}, ${lng}`);
+        return currentGeo;
+      } catch (err) {
+        let msg = "❌ GPS Location Failed. Please enable Location Services and tap Retry GPS.";
+        if (err && err.code === 1) {
+          msg = "🚫 Location Permission Denied. Please allow Location access in browser settings & tap Retry GPS.";
+        } else if (err && err.code === 3) {
+          msg = "⏱️ GPS Signal Timeout. Move near an open window/sky and tap Retry GPS.";
+        }
+        updateGpsBannerUI("error", msg);
+        return null;
+      } finally {
+        gpsInFlightPromise = null;
+      }
+    })();
+
+    return gpsInFlightPromise;
+  }
+
+  function triggerGeotaggedInput(inputId) {
+    if (currentGeo.lat === null || currentGeo.lng === null) {
+      showToast("Locking GPS first... Please allow location permission.");
+      acquireLiveGps(false).then((geo) => {
+        if (geo) {
+          showToast("✅ GPS Locked! Tap the camera button again to capture.", 3500);
+          // Also attempt programmatic click for browsers that allow post-geolocation activation
+          try { document.getElementById(inputId).click(); } catch {}
+        }
+      });
+      return;
+    }
+    document.getElementById(inputId).click();
+  }
+
+  function drawFittedBannerLine(ctx, text, x, y, maxWidth, baseFontSize, bold = false, color = "#FFFFFF") {
+    let size = baseFontSize;
+    ctx.fillStyle = color;
+    while (size >= 9) {
+      ctx.font = `${bold ? "bold " : ""}${size}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+      if (ctx.measureText(text).width <= maxWidth) break;
+      size -= 1;
+    }
+    ctx.fillText(text, x, y, maxWidth);
+  }
+
+  function stampGeotagOnCanvas(ctx, w, h, assetKey, geoObj, captureDate) {
+    const scale = Math.max(0.55, w / 900);
+    const padX = Math.round(16 * scale);
+    const padY = Math.round(10 * scale);
+    const lineGap = Math.round(21 * scale);
+    const baseFont = Math.max(11, Math.round(16 * scale));
+    const bannerH = padY * 2 + lineGap * 4;
+    const topY = Math.max(0, h - bannerH);
+
+    // Semi-transparent dark navy footer strip
+    ctx.fillStyle = "rgba(10, 25, 47, 0.84)";
+    ctx.fillRect(0, topY, w, bannerH);
+
+    // Crisp bright green top accent rule
+    ctx.fillStyle = "#22C55E";
+    ctx.fillRect(0, topY, w, Math.max(3, Math.round(4 * scale)));
+
+    const maxTextW = w - padX * 2;
+    const roleText = selectedRole === "RIDER" ? "RIDER" : "SHOPKEEPER";
+    const docLabel = DOC_LABELS[assetKey] || assetKey;
+    const latStr = Number(geoObj.lat).toFixed(6);
+    const lngStr = Number(geoObj.lng).toFixed(6);
+    const accStr = Math.round(geoObj.accuracy || 0);
+    const istStr = formatGeotagTimestampIST(captureDate);
+    const locStr = geoObj.address || `${latStr}, ${lngStr}`;
+
+    const line1 = `TOP IN TOWN FONEFIXER • VERIFIED GEOTAG • ROLE: ${roleText}`;
+    const line2 = `Doc: ${docLabel}`;
+    const line3 = `GPS: ${latStr}, ${lngStr} (±${accStr}m) | ${istStr}`;
+    const line4 = `Loc: ${locStr}`;
+
+    let curY = topY + padY + Math.round(14 * scale);
+    drawFittedBannerLine(ctx, line1, padX, curY, maxTextW, baseFont, true, "#4ADE80");
+    curY += lineGap;
+    drawFittedBannerLine(ctx, line2, padX, curY, maxTextW, Math.max(10, baseFont - 1), true, "#FFFFFF");
+    curY += lineGap;
+    drawFittedBannerLine(ctx, line3, padX, curY, maxTextW, Math.max(10, baseFont - 1), false, "#F8FAFC");
+    curY += lineGap;
+    drawFittedBannerLine(ctx, line4, padX, curY, maxTextW, Math.max(10, baseFont - 1), false, "#E2E8F0");
+  }
+
+  async function handleImageUpload(input, assetKey) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+
+    setLoading(true, "Refreshing GPS & Stamping Geotag...");
+
+    let captureGeo = await acquireLiveGps(false);
+    if (!captureGeo && currentGeo.lat !== null && currentGeo.lng !== null) {
+      captureGeo = { ...currentGeo };
+      updateGpsBannerUI("locked");
+    }
+
+    if (!captureGeo || captureGeo.lat === null || captureGeo.lng === null) {
+      input.value = "";
+      setLoading(false);
+      showToast("❌ GPS Required! Enable Location Services and retry.");
+      return;
+    }
+
+    const captureDate = new Date();
+    const captureIso = captureDate.toISOString();
+    const captureMeta = {
+      lat: captureGeo.lat,
+      lng: captureGeo.lng,
+      accuracy: captureGeo.accuracy,
+      address: captureGeo.address,
+      capturedAt: captureIso,
+      mapsUrl: `https://www.google.com/maps?q=${captureGeo.lat},${captureGeo.lng}`
+    };
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const maxW = 900;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxW) {
+          h = Math.round(h * (maxW / w));
+          w = maxW;
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+
+        stampGeotagOnCanvas(ctx, w, h, assetKey, captureMeta, captureDate);
+
+        const stampedJpeg = canvas.toDataURL("image/jpeg", 0.65);
+        mediaAssets[assetKey] = stampedJpeg;
+        mediaGeoMeta[assetKey] = captureMeta;
+        currentGeo = { ...captureMeta };
+
+        const kb = Math.round((stampedJpeg.length * 3) / 4 / 1024);
+        const prev = document.getElementById("prev_" + assetKey);
+        const meta = document.getElementById("meta_" + assetKey);
+        const slot = document.getElementById("slot_" + assetKey);
+        prev.src = stampedJpeg;
+        prev.classList.remove("hidden");
+        meta.textContent = `✅ Geotagged (${kb} KB • ${captureMeta.lat}, ${captureMeta.lng})`;
+        slot.classList.add("has-file");
+
+        input.value = "";
+        setLoading(false);
+        showToast(`${DOC_LABELS[assetKey] || "Photo"} geotagged & attached!`);
+      };
+      img.onerror = function() {
+        input.value = "";
+        setLoading(false);
+        showToast("Invalid image file. Please try another photo.");
+      };
+      img.src = e.target.result;
+    };
+    reader.onerror = function() {
+      input.value = "";
+      setLoading(false);
+      showToast("Failed to read photo file.");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function validateStep3AndNext() {
+    if (currentGeo.lat === null || currentGeo.lng === null) {
+      acquireLiveGps(false);
+      return showToast("❌ Live GPS Lock is mandatory before proceeding.");
+    }
+    if (!mediaAssets.profilePhoto || !mediaGeoMeta.profilePhoto) {
+      return showToast("Please capture your Live Geotagged Selfie.");
+    }
+    if (!mediaAssets.aadhaarFront || !mediaGeoMeta.aadhaarFront || !mediaAssets.aadhaarBack || !mediaGeoMeta.aadhaarBack) {
+      return showToast("Please capture Geotagged Aadhaar Front & Back photos.");
+    }
+    if (mediaAssets.panCard && !mediaGeoMeta.panCard) {
+      return showToast("Please recapture PAN Card with Geotag.");
+    }
+    // PAN Card is optional for both Rider and Shopkeeper
+    if (selectedRole === "RIDER") {
+      if (!mediaAssets.dlRc || !mediaGeoMeta.dlRc) return showToast("Please capture Geotagged Driving License / Bike RC.");
+      if (!mediaAssets.marksheet12 || !mediaGeoMeta.marksheet12) return showToast("Please capture Geotagged 12th (+2) Pass Marksheet.");
+    } else {
+      if (!mediaAssets.shopProof || !mediaGeoMeta.shopProof) return showToast("Please capture Geotagged Shop Front / Trade ID photo.");
+    }
+    goToStep(4);
+  }
+
+  // =========================================================================
+  // 6. BILINGUAL TERMS & CONDITIONS TOGGLE
+  // =========================================================================
+  function setTcMode(mode) {
+    document.getElementById("tabEn").classList.toggle("active", mode === "en");
+    document.getElementById("tabHi").classList.toggle("active", mode === "hi");
+    document.getElementById("tabBoth").classList.toggle("active", mode === "both");
+
+    const grid = document.getElementById("tcGrid");
+    const en = document.getElementById("tcColEn");
+    const hi = document.getElementById("tcColHi");
+
+    if (mode === "en") {
+      grid.className = "";
+      en.classList.remove("hidden");
+      hi.classList.add("hidden");
+    } else if (mode === "hi") {
+      grid.className = "";
+      en.classList.add("hidden");
+      hi.classList.remove("hidden");
+    } else {
+      grid.className = "tc-split";
+      en.classList.remove("hidden");
+      hi.classList.remove("hidden");
+    }
+  }
+
+  function validateStep4AndNext() {
+    if (!document.getElementById("chkTcEn").checked || !document.getElementById("chkTcHi").checked) {
+      return showToast("Please tick BOTH English & Hindi Terms & Conditions checkboxes.");
+    }
+    goToStep(5);
+  }
+
+  // =========================================================================
+  // 7. DIGITAL SIGNATURE PAD (High-DPI Retina + Resize Preservation)
+  // =========================================================================
+  const sigCanvas = document.getElementById("sigCanvas");
+  const sigCtx = sigCanvas.getContext("2d");
+  let isDrawing = false;
+  let strokePointsCount = 0;
+
+  function resizeSigCanvas() {
+    const rect = sigCanvas.getBoundingClientRect();
+    if (rect.width === 0) return;
+
+    // Snapshot existing drawing (confirmed or unconfirmed) before resizing
+    let snapshot = confirmedSignatureData;
+    if (!snapshot && strokePointsCount > 0 && sigCanvas.width > 0 && sigCanvas.height > 0) {
+      try { snapshot = sigCanvas.toDataURL("image/png"); } catch {}
+    }
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    sigCanvas.width = Math.round(rect.width * dpr);
+    sigCanvas.height = Math.round(180 * dpr);
+    sigCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    sigCtx.lineWidth = 2.6;
+    sigCtx.lineCap = "round";
+    sigCtx.lineJoin = "round";
+    sigCtx.strokeStyle = "#0A192F";
+
+    if (snapshot) {
+      const img = new Image();
+      img.onload = () => sigCtx.drawImage(img, 0, 0, rect.width, 180);
+      img.src = snapshot;
+    }
+  }
+
+  window.addEventListener("resize", () => {
+    if (currentStep === 5) resizeSigCanvas();
+  });
+
+  function getSigCoords(e) {
+    const rect = sigCanvas.getBoundingClientRect();
+    const pt = e.touches ? e.touches[0] : e;
+    return { x: pt.clientX - rect.left, y: pt.clientY - rect.top };
+  }
+
+  function sigStart(e) {
+    if (confirmedSignatureData) return;
+    isDrawing = true;
+    strokePointsCount += 1;
+    const p = getSigCoords(e);
+    sigCtx.beginPath();
+    sigCtx.moveTo(p.x, p.y);
+  }
+  function sigMove(e) {
+    if (!isDrawing || confirmedSignatureData) return;
+    e.preventDefault();
+    strokePointsCount += 1;
+    const p = getSigCoords(e);
+    sigCtx.lineTo(p.x, p.y);
+    sigCtx.stroke();
+  }
+  function sigEnd() { isDrawing = false; }
+
+  sigCanvas.addEventListener("mousedown", sigStart);
+  sigCanvas.addEventListener("mousemove", sigMove);
+  window.addEventListener("mouseup", sigEnd);
+  sigCanvas.addEventListener("touchstart", sigStart, { passive: false });
+  sigCanvas.addEventListener("touchmove", sigMove, { passive: false });
+  window.addEventListener("touchend", sigEnd);
+
+  function clearSignature() {
+    const rect = sigCanvas.getBoundingClientRect();
+    sigCtx.clearRect(0, 0, rect.width || sigCanvas.width, 180);
+    strokePointsCount = 0;
+    confirmedSignatureData = "";
+    confirmedSignatureTime = "";
+    document.getElementById("sigWrapper").classList.remove("confirmed");
+    const badge = document.getElementById("sigStatusBadge");
+    badge.className = "pill pill-pending";
+    badge.textContent = "Signature Pending";
+    document.getElementById("btnConfirmSig").disabled = false;
+  }
+
+  function confirmSignature() {
+    if (strokePointsCount < 8) {
+      return showToast("Please draw your full signature inside the box first.");
+    }
+    confirmedSignatureData = sigCanvas.toDataURL("image/png");
+    confirmedSignatureTime = new Date().toISOString();
+    document.getElementById("sigWrapper").classList.add("confirmed");
+    const badge = document.getElementById("sigStatusBadge");
+    badge.className = "pill pill-approved";
+    badge.textContent = "✅ Signature Confirmed";
+    document.getElementById("btnConfirmSig").disabled = true;
+    showToast("Digital signature locked & confirmed!");
+  }
+
+  function renderFinalSummary() {
+    const name = escapeHtml(document.getElementById("fFullName").value.trim());
+    const mob = escapeHtml(document.getElementById("fMobile").value.trim());
+    const roleLabel = selectedRole === "RIDER" ? "🛵 Delivery Partner (Rider)" : "🏪 Shopkeeper Partner";
+    const geoSummary = (currentGeo.lat !== null && currentGeo.lng !== null)
+      ? `📍 GPS: ${currentGeo.lat}, ${currentGeo.lng} (${escapeHtml(currentGeo.address || "Verified")})`
+      : "⚠️ GPS Pending";
+    document.getElementById("finalSummaryBox").innerHTML =
+      `<strong>Submission Check:</strong> ${roleLabel} • <strong>${name}</strong> (+91 ${mob})<br>` +
+      `✅ Geotagged Selfie &amp; Dual KYC Attached • ✅ English &amp; Hindi T&amp;C Accepted<br>` +
+      `<small>${geoSummary}</small>`;
+  }
+
+  // =========================================================================
+  // 8. DATABASE LAYER (Firebase + IndexedDB High-Capacity Vault + LocalStorage)
+  // =========================================================================
+  function isFirebaseConfigured() {
+    return firebaseConfig.databaseURL && firebaseConfig.databaseURL.startsWith("https://") && !firebaseConfig.databaseURL.includes("YOUR_");
+  }
+
+  function openVaultIDB() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error("IndexedDB unavailable"));
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE, { keyPath: "partnerId" });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function getIDBPartners() {
+    try {
+      const db = await openVaultIDB();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, "readonly");
+        const store = tx.objectStore(IDB_STORE);
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    } catch {
+      return [];
+    }
+  }
+
+  async function putIDBPartner(record) {
+    try {
+      const db = await openVaultIDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(record);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch (e) {
+      console.warn("IndexedDB write skipped:", e);
+    }
+  }
+
+  async function deleteIDBPartner(partnerId) {
+    try {
+      const db = await openVaultIDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).delete(partnerId);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch {}
+  }
+
+  function getLocalPartners() {
+    try {
+      const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch { return []; }
+  }
+
+  function saveLocalPartners(list) {
+    try {
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+    } catch {
+      // If 5MB localStorage quota is exceeded by large photos, keep only the 2 most recent in localStorage
+      // (full dataset remains safely persisted in IndexedDB and Firebase)
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list.slice(0, 2)));
+      } catch {}
+    }
+  }
+
+  async function getAllCachedPartners() {
+    const [idbList, lsList] = await Promise.all([getIDBPartners(), Promise.resolve(getLocalPartners())]);
+    const map = new Map();
+    lsList.forEach(p => { if (p && p.partnerId) map.set(p.partnerId, p); });
+    idbList.forEach(p => { if (p && p.partnerId) map.set(p.partnerId, p); });
+    return Array.from(map.values()).sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
+  }
+
+  async function savePartnerRecord(record) {
+    await putIDBPartner(record);
+    const cached = await getAllCachedPartners();
+    saveLocalPartners(cached);
+
+    if (isFirebaseConfigured()) {
+      try {
+        const res = await fetch(`${firebaseConfig.databaseURL}/partner_onboarding/${record.partnerId}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        });
+        if (!res.ok) throw new Error("Firebase write error");
+        firebaseOnline = true;
+        return { synced: true };
+      } catch (err) {
+        console.warn("Firebase unreachable, saved to Offline KYC Vault:", err);
+        firebaseOnline = false;
+        return { synced: false };
+      }
+    }
+    return { synced: false };
+  }
+
+  async function loadAllPartners() {
+    setLoading(true, "Loading Partner Vault...");
+    let list = await getAllCachedPartners();
+    if (isFirebaseConfigured()) {
+      try {
+        const res = await fetch(`${firebaseConfig.databaseURL}/partner_onboarding.json`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && typeof data === "object") {
+            const remoteList = Object.values(data).filter(Boolean);
+            const map = new Map();
+            list.forEach(p => map.set(p.partnerId, p));
+            remoteList.forEach(p => map.set(p.partnerId, p));
+            list = Array.from(map.values()).sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
+            for (const item of remoteList) {
+              await putIDBPartner(item);
+            }
+            saveLocalPartners(list);
+          }
+          firebaseOnline = true;
+        }
+      } catch (err) {
+        console.warn("Firebase read fallback to Offline Vault:", err);
+        firebaseOnline = false;
+      }
+    }
+    allPartners = list;
+    document.getElementById("dbModeBadge").textContent = firebaseOnline
+      ? "🟢 Connected to Firebase Realtime Database (/partner_onboarding)"
+      : "🟡 Offline / High-Capacity Local KYC Vault Mode";
+    updateKpis();
+    renderAdminTable();
+    setLoading(false);
+  }
+
+  async function submitApplication() {
+    if (isSubmitting) return;
+    if (currentGeo.lat === null || currentGeo.lng === null) {
+      return showToast("❌ Valid GPS Geotag is mandatory before submitting.");
+    }
+    if (!confirmedSignatureData) {
+      return showToast("Please draw and tap 'Confirm Signature' before submitting.");
+    }
+
+    const mobileClean = document.getElementById("fMobile").value.replace(/\D/g, "").slice(-10);
+    const cachedExisting = await getAllCachedPartners();
+    const existingMatch = cachedExisting.find(p => p.mobile === mobileClean && p.status !== "REJECTED");
+    if (existingMatch) {
+      const proceed = confirm(
+        `An application (${existingMatch.partnerId} • ${existingMatch.status}) already exists for +91 ${mobileClean}.\n\nTap OK to submit a new application anyway, or Cancel to keep your existing Partner ID.`
+      );
+      if (!proceed) return;
+    }
+
+    isSubmitting = true;
+    const submitBtn = document.getElementById("btnFinalSubmit");
+    submitBtn.disabled = true;
+    setLoading(true, "Vaulting Geotagged KYC & Digital Consent...");
+
+    try {
+      const prefix = selectedRole === "RIDER" ? "FF-RDR-" : "FF-SHP-";
+      const partnerId = prefix + Math.floor(1000 + Math.random() * 9000);
+      const nowIso = new Date().toISOString();
+
+      const specs = Array.from(document.querySelectorAll("#specGroup input:checked")).map(i => i.value).join(", ");
+
+      const record = {
+        partnerId,
+        role: selectedRole,
+        status: "PENDING",
+        fullName: document.getElementById("fFullName").value.trim(),
+        mobile: mobileClean,
+        whatsapp: document.getElementById("fWhatsapp").value.replace(/\D/g, "").slice(-10),
+        email: document.getElementById("fEmail").value.trim(),
+        address: document.getElementById("fAddress").value.trim(),
+        payoutDetails: document.getElementById("fPayout").value.trim(),
+        qualification: selectedRole === "RIDER" ? document.getElementById("rQualification").value : "",
+        vehicleNo: selectedRole === "RIDER" ? document.getElementById("rVehicleNo").value.trim().toUpperCase() : "",
+        dlNo: selectedRole === "RIDER" ? document.getElementById("rDlNo").value.trim().toUpperCase() : "",
+        smartphoneType: selectedRole === "RIDER" ? document.getElementById("rPhoneType").value : "",
+        availabilityShift: selectedRole === "RIDER" ? document.getElementById("rShift").value : "",
+        shopName: selectedRole === "SHOPKEEPER" ? document.getElementById("sShopName").value.trim() : "",
+        shopArea: selectedRole === "SHOPKEEPER" ? document.getElementById("sArea").value.trim() : "",
+        experienceYears: selectedRole === "SHOPKEEPER" ? document.getElementById("sExperience").value : "",
+        specialization: selectedRole === "SHOPKEEPER" ? specs : "",
+        dailyCapacity: selectedRole === "SHOPKEEPER" ? document.getElementById("sCapacity").value : "",
+        warrantyCommitment: selectedRole === "SHOPKEEPER" ? document.getElementById("sWarranty").value : "",
+        tcEnglishAgreed: true,
+        tcHindiAgreed: true,
+        consentTimestamp: nowIso,
+        signatureTimestamp: confirmedSignatureTime,
+        submittedAt: nowIso,
+        geoMeta: {
+          lat: currentGeo.lat,
+          lng: currentGeo.lng,
+          accuracy: currentGeo.accuracy,
+          address: currentGeo.address || `${currentGeo.lat}, ${currentGeo.lng}`,
+          capturedAt: currentGeo.capturedAt || nowIso,
+          mapsUrl: `https://www.google.com/maps?q=${currentGeo.lat},${currentGeo.lng}`
+        },
+        mediaGeoMeta: { ...mediaGeoMeta },
+        media: {
+          profilePhoto: mediaAssets.profilePhoto,
+          aadhaarFront: mediaAssets.aadhaarFront,
+          aadhaarBack: mediaAssets.aadhaarBack,
+          panCard: mediaAssets.panCard || "",
+          dlRc: selectedRole === "RIDER" ? mediaAssets.dlRc : "",
+          marksheet12: selectedRole === "RIDER" ? mediaAssets.marksheet12 : "",
+          shopProof: selectedRole === "SHOPKEEPER" ? mediaAssets.shopProof : "",
+          digitalSignature: confirmedSignatureData
+        }
+      };
+
+      const result = await savePartnerRecord(record);
+
+      for (let i = 1; i <= 5; i++) document.getElementById("step" + i).classList.add("hidden");
+      document.getElementById("stepperBar").classList.add("hidden");
+      document.getElementById("confirmationView").classList.remove("hidden");
+
+      document.getElementById("confPartnerId").textContent = partnerId;
+      document.getElementById("confDetails").innerHTML =
+        `<strong>${escapeHtml(record.fullName)}</strong> (${record.role}) • +91 ${escapeHtml(record.mobile)}<br>` +
+        (result.synced ? "✅ Synced to Cloud KYC Vault" : "⚠️ Saved Offline (Local KYC Vault)");
+
+      const waMsg =
+        `✅ *PARTNER ONBOARDING CONFIRMATION — TOP IN TOWN FONEFIXER*\n` +
+        `Partner ID: *${partnerId}*\n` +
+        `Role: ${record.role}\n` +
+        `Name: ${record.fullName}\n` +
+        `Mobile: +91 ${record.mobile}\n` +
+        (record.role === "RIDER"
+          ? `Qualification: ${record.qualification} | Bike: ${record.vehicleNo}\n`
+          : `Shop: ${record.shopName} (${record.shopArea})\n`) +
+        `GPS Geotag: ${record.geoMeta.lat}, ${record.geoMeta.lng} (${record.geoMeta.address})\n` +
+        `Bilingual T&C (English + हिंदी): *ACCEPTED & DIGITALLY SIGNED*\n` +
+        `Submitted: ${formatDateIST(nowIso)}`;
+
+      document.getElementById("confWaBtn").href = `https://wa.me/${OFFICIAL_WA}?text=${encodeURIComponent(waMsg)}`;
+      showToast("Application submitted successfully!");
+    } catch (err) {
+      console.error(err);
+      submitBtn.disabled = false;
+      isSubmitting = false;
+      showToast("Error submitting registration. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function resetOnboardingForm() { location.reload(); }
+
+  // =========================================================================
+  // 9. ADMIN SECURITY (PIN + 5-Attempt Brute-Force Lockout)
+  // =========================================================================
+  function getLockoutState() {
+    try { return JSON.parse(localStorage.getItem(LOCKOUT_KEY)) || { fails: 0, until: 0 }; }
+    catch { return { fails: 0, until: 0 }; }
+  }
+  function saveLockoutState(st) { localStorage.setItem(LOCKOUT_KEY, JSON.stringify(st)); }
+
+  let lockoutInterval = null;
+  function updateLockoutUI() {
+    const st = getLockoutState();
+    const notice = document.getElementById("lockoutNotice");
+    const btn = document.getElementById("btnAdminLogin");
+    const inp = document.getElementById("adminPinInput");
+    const remaining = st.until - Date.now();
+    if (remaining > 0) {
+      const secs = Math.ceil(remaining / 1000);
+      notice.textContent = `🚫 Too many failed attempts. Locked for ${secs}s.`;
+      notice.classList.remove("hidden");
+      btn.disabled = true;
+      inp.disabled = true;
+    } else {
+      notice.classList.add("hidden");
+      btn.disabled = false;
+      inp.disabled = false;
+      if (lockoutInterval) { clearInterval(lockoutInterval); lockoutInterval = null; }
+    }
+  }
+
+  function openAdminGate() {
+    document.getElementById("adminPinInput").value = "";
+    document.getElementById("adminLoginModal").classList.remove("hidden");
+    updateLockoutUI();
+    if (getLockoutState().until > Date.now()) {
+      lockoutInterval = setInterval(updateLockoutUI, 1000);
+    } else {
+      setTimeout(() => document.getElementById("adminPinInput").focus(), 100);
+    }
+  }
+
+  function attemptAdminLogin() {
+    const st = getLockoutState();
+    if (st.until > Date.now()) return updateLockoutUI();
+
+    const entered = document.getElementById("adminPinInput").value.trim();
+    if (entered === ADMIN_PIN) {
+      saveLockoutState({ fails: 0, until: 0 });
+      closeModal("adminLoginModal");
+      document.getElementById("publicPortal").classList.add("hidden");
+      document.getElementById("adminDashboard").classList.remove("hidden");
+      loadAllPartners();
+      showToast("Admin KYC Vault unlocked!");
+    } else {
+      st.fails = (st.fails || 0) + 1;
+      if (st.fails >= MAX_FAILED_ATTEMPTS) {
+        st.until = Date.now() + LOCKOUT_DURATION_MS;
+        st.fails = 0;
+        saveLockoutState(st);
+        updateLockoutUI();
+        lockoutInterval = setInterval(updateLockoutUI, 1000);
+      } else {
+        saveLockoutState(st);
+        showToast(`Incorrect PIN. ${MAX_FAILED_ATTEMPTS - st.fails} attempts left.`);
+      }
+    }
+  }
+
+  function exitAdminDashboard() {
+    document.getElementById("adminDashboard").classList.add("hidden");
+    document.getElementById("publicPortal").classList.remove("hidden");
+  }
+
+  function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+  // =========================================================================
+  // 10. ADMIN DASHBOARD RENDERING, STATUS CONTROLS & KYC VIEWER
+  // =========================================================================
+  function updateKpis() {
+    document.getElementById("kpiTotal").textContent = allPartners.length;
+    document.getElementById("kpiRiders").textContent = allPartners.filter(p => p.role === "RIDER").length;
+    document.getElementById("kpiShops").textContent = allPartners.filter(p => p.role === "SHOPKEEPER").length;
+    document.getElementById("kpiPending").textContent = allPartners.filter(p => p.status === "PENDING").length;
+    document.getElementById("kpiApproved").textContent = allPartners.filter(p => p.status === "APPROVED").length;
+  }
+
+  function renderAdminTable() {
+    const q = (document.getElementById("adminSearch").value || "").toLowerCase().trim();
+    const roleF = document.getElementById("adminRoleFilter").value;
+    const statusF = document.getElementById("adminStatusFilter").value;
+
+    const filtered = allPartners.filter(p => {
+      if (roleF !== "ALL" && p.role !== roleF) return false;
+      if (statusF !== "ALL" && p.status !== statusF) return false;
+      if (q) {
+        const hay = `${p.partnerId} ${p.fullName} ${p.mobile} ${p.shopName || ""} ${p.vehicleNo || ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const tbody = document.getElementById("adminTableBody");
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--muted);">No matching partner records found.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(p => {
+      const rolePill = p.role === "RIDER"
+        ? `<span class="pill pill-rider">🛵 Rider</span>`
+        : `<span class="pill pill-shop">🏪 Shopkeeper</span>`;
+      const statusClass = p.status === "APPROVED" ? "pill-approved" : (p.status === "REJECTED" ? "pill-rejected" : "pill-pending");
+      const gm = p.geoMeta || {};
+      const hasGeo = gm.lat !== undefined && gm.lat !== null && gm.lng !== undefined && gm.lng !== null;
+      const geoBadge = hasGeo
+        ? `<span class="pill pill-approved" style="font-size:0.68rem;">📍 GPS</span>`
+        : `<span class="pill pill-pending" style="font-size:0.68rem;">⚠️ No GPS</span>`;
+      const expText = (p.experienceYears !== "" && p.experienceYears !== undefined && p.experienceYears !== null)
+        ? `${escapeHtml(p.experienceYears)} yrs`
+        : "0 yrs";
+      const metaCol = p.role === "RIDER"
+        ? `${escapeHtml(p.vehicleNo)}<br><small style="color:var(--muted);">${escapeHtml(p.qualification)}</small>`
+        : `${escapeHtml(p.shopName)}<br><small style="color:var(--muted);">${expText} • ${escapeHtml(p.shopArea)}</small>`;
+
+      return `
+        <tr>
+          <td><strong>${escapeHtml(p.partnerId)}</strong><br>${geoBadge}</td>
+          <td>${rolePill}</td>
+          <td><strong>${escapeHtml(p.fullName)}</strong><br><small>+91 ${escapeHtml(p.mobile)}</small></td>
+          <td>${metaCol}</td>
+          <td><span class="pill ${statusClass}">${escapeHtml(p.status)}</span></td>
+          <td><small>${escapeHtml(formatDateIST(p.submittedAt))}</small></td>
+          <td>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" onclick="viewPartnerKyc('${escapeHtml(p.partnerId)}')">👁️ KYC</button>
+              <button class="btn btn-sm btn-navy" onclick="downloadPartnerPdf('${escapeHtml(p.partnerId)}')">📄 PDF</button>
+              ${p.status !== "APPROVED" ? `<button class="btn btn-sm btn-green" onclick="updatePartnerStatus('${escapeHtml(p.partnerId)}','APPROVED')">✓</button>` : ""}
+              ${p.status !== "REJECTED" ? `<button class="btn btn-sm btn-amber" onclick="updatePartnerStatus('${escapeHtml(p.partnerId)}','REJECTED')">✕</button>` : ""}
+              <button class="btn btn-sm btn-danger" onclick="deletePartner('${escapeHtml(p.partnerId)}')">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  async function updatePartnerStatus(partnerId, newStatus) {
+    const idx = allPartners.findIndex(p => p.partnerId === partnerId);
+    if (idx === -1) return;
+    allPartners[idx].status = newStatus;
+    allPartners[idx].statusUpdatedAt = new Date().toISOString();
+    setLoading(true, "Updating status...");
+    await savePartnerRecord(allPartners[idx]);
+    setLoading(false);
+    updateKpis();
+    renderAdminTable();
+    showToast(`${partnerId} marked as ${newStatus}`);
+  }
+
+  async function deletePartner(partnerId) {
+    if (!confirm(`Permanently delete partner ${partnerId} and all KYC records?`)) return;
+    setLoading(true, "Deleting record...");
+    allPartners = allPartners.filter(p => p.partnerId !== partnerId);
+    await deleteIDBPartner(partnerId);
+    saveLocalPartners(allPartners);
+    if (isFirebaseConfigured()) {
+      try {
+        await fetch(`${firebaseConfig.databaseURL}/partner_onboarding/${partnerId}.json`, { method: "DELETE" });
+      } catch {}
+    }
+    setLoading(false);
+    updateKpis();
+    renderAdminTable();
+    showToast(`Deleted ${partnerId}`);
+  }
+
+  function downloadDataUrl(dataUrl, filename) {
+    const a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  function viewPartnerKyc(partnerId) {
+    const p = allPartners.find(x => x.partnerId === partnerId);
+    if (!p) return;
+    document.getElementById("viewerTitle").textContent = `${p.fullName} (${p.partnerId})`;
+    document.getElementById("viewerSubtitle").textContent = `${p.role} • Status: ${p.status} • Submitted: ${formatDateIST(p.submittedAt)}`;
+
+    const m = p.media || {};
+    const mediaList = [
+      { key: "profilePhoto", label: "Profile Photo (Selfie)", ext: "jpg" },
+      { key: "aadhaarFront", label: "KYC 1: Aadhaar Front", ext: "jpg" },
+      { key: "aadhaarBack", label: "KYC 1: Aadhaar Back", ext: "jpg" },
+      { key: "panCard", label: "KYC 2: PAN Card (Optional)", ext: "jpg" },
+      ...(p.role === "RIDER"
+        ? [{ key: "dlRc", label: "KYC 2: DL / Bike RC", ext: "jpg" }, { key: "marksheet12", label: "KYC 2: 12th (+2) Marksheet", ext: "jpg" }]
+        : [{ key: "shopProof", label: "KYC 2: Shop Front / Trade ID", ext: "jpg" }]),
+      { key: "digitalSignature", label: "Digital Signature (PNG)", ext: "png" }
+    ];
+
+    const roleSpecificHtml = p.role === "RIDER"
+      ? `<strong>Qualification:</strong> ${escapeHtml(p.qualification)} • <strong>Vehicle:</strong> ${escapeHtml(p.vehicleNo)} • <strong>DL:</strong> ${escapeHtml(p.dlNo)} • <strong>Phone:</strong> ${escapeHtml(p.smartphoneType)} • <strong>Shift:</strong> ${escapeHtml(p.availabilityShift)}`
+      : `<strong>Shop:</strong> ${escapeHtml(p.shopName)} (${escapeHtml(p.shopArea)}) • <strong>Exp:</strong> ${escapeHtml(p.experienceYears || "0")} yrs • <strong>Capacity:</strong> ${escapeHtml(p.dailyCapacity)} • <strong>Specs:</strong> ${escapeHtml(p.specialization)} • <strong>Warranty:</strong> ${escapeHtml(p.warrantyCommitment)}`;
+
+    const cardsHtml = mediaList.map(item => {
+      const src = m[item.key];
+      if (!src) return `<div class="media-card"><div class="media-card-label">${item.label}</div><div style="color:var(--muted);padding:30px 0;">Not Provided</div></div>`;
+      return `
+        <div class="media-card">
+          <img src="${src}" alt="${item.label}" />
+          <div class="media-card-label">${item.label}</div>
+          <button type="button" class="btn btn-sm btn-outline" onclick="downloadPartnerAsset('${escapeHtml(p.partnerId)}','${item.key}','${p.partnerId}_${item.key}.${item.ext}')">⬇️ Download Image</button>
+        </div>
+      `;
+    }).join("");
+
+    const gm = p.geoMeta || null;
+    const hasGeo = !!(gm && gm.lat !== undefined && gm.lat !== null && gm.lng !== undefined && gm.lng !== null);
+    const mapsHref = hasGeo ? (gm.mapsUrl || `https://www.google.com/maps?q=${encodeURIComponent(gm.lat)},${encodeURIComponent(gm.lng)}`) : "#";
+    const geoStripHtml = hasGeo
+      ? `<div class="geo-verify-strip">
+           <div>
+             <div style="color:#4ADE80; font-weight:800; margin-bottom:2px;">📍 VERIFIED GEOTAG METADATA</div>
+             <div><strong>GPS:</strong> ${escapeHtml(gm.lat)}, ${escapeHtml(gm.lng)} ${gm.accuracy ? `(±${escapeHtml(gm.accuracy)}m)` : ""}</div>
+             <div><strong>Address:</strong> ${escapeHtml(gm.address || "—")}</div>
+             <div><strong>Captured:</strong> ${escapeHtml(formatDateIST(gm.capturedAt || p.submittedAt))}</div>
+           </div>
+           <a href="${escapeHtml(mapsHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-green">🗺️ Open in Google Maps</a>
+         </div>`
+      : `<div class="alert-box alert-warn" style="margin-top:0;">⚠️ Legacy Record — No GPS Geotag Metadata attached.</div>`;
+
+    document.getElementById("viewerContent").innerHTML = `
+      ${geoStripHtml}
+      <div class="alert-box alert-info" style="margin-top:0;">
+        <strong>Mobile:</strong> +91 ${escapeHtml(p.mobile)} • <strong>WhatsApp:</strong> +91 ${escapeHtml(p.whatsapp)} • <strong>Email:</strong> ${escapeHtml(p.email || "—")}<br>
+        <strong>Address:</strong> ${escapeHtml(p.address)}<br>
+        <strong>Bank / UPI:</strong> ${escapeHtml(p.payoutDetails)}<br>
+        ${roleSpecificHtml}
+      </div>
+      <div class="alert-box alert-success">
+        ✅ <strong>Bilingual T&amp;C Accepted:</strong> English (${p.tcEnglishAgreed ? "Yes" : "No"}) &amp; Hindi (${p.tcHindiAgreed ? "Yes" : "No"})<br>
+        🕒 <strong>Consent Timestamp:</strong> ${escapeHtml(formatDateIST(p.consentTimestamp))} • <strong>Signature Timestamp:</strong> ${escapeHtml(formatDateIST(p.signatureTimestamp))}
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <button type="button" class="btn btn-sm btn-navy" onclick="downloadPartnerPdf('${escapeHtml(p.partnerId)}')">📄 Download Official KYC Dossier (PDF)</button>
+        <button type="button" class="btn btn-sm btn-green" onclick="updatePartnerStatus('${escapeHtml(p.partnerId)}','APPROVED'); closeModal('kycViewerModal');">✅ Approve Partner</button>
+        <button type="button" class="btn btn-sm btn-amber" onclick="updatePartnerStatus('${escapeHtml(p.partnerId)}','REJECTED'); closeModal('kycViewerModal');">✕ Reject</button>
+      </div>
+      <div class="media-grid">${cardsHtml}</div>
+    `;
+    document.getElementById("kycViewerModal").classList.remove("hidden");
+  }
+
+  function downloadPartnerAsset(partnerId, mediaKey, filename) {
+    const p = allPartners.find(x => x.partnerId === partnerId);
+    if (!p || !p.media || !p.media[mediaKey]) return;
+    downloadDataUrl(p.media[mediaKey], filename);
+  }
+
+  // =========================================================================
+  // 11. REAL 1-CLICK A4 PDF DOSSIER GENERATOR (Works on iOS, Android & Desktop)
+  // =========================================================================
+  function getImageDims(dataUrl) {
+    return new Promise((resolve) => {
+      const im = new Image();
+      const t = setTimeout(() => resolve({ w: 400, h: 300 }), 4000);
+      im.onload = () => { clearTimeout(t); resolve({ w: im.width || 400, h: im.height || 300 }); };
+      im.onerror = () => { clearTimeout(t); resolve({ w: 400, h: 300 }); };
+      im.src = dataUrl;
+    });
+  }
+
+  async function downloadPartnerPdf(partnerId) {
+    const p = allPartners.find(x => x.partnerId === partnerId);
+    if (!p) return;
+
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      showToast("PDF engine failed to load. Check internet connection.");
+      return;
+    }
+
+    setLoading(true, "Generating Official PDF Dossier...");
+    try {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const pageW = 210;
+      const pageH = 297;
+      const margin = 12;
+      const m = p.media || {};
+
+      // Top Navy Header Band
+      doc.setFillColor(10, 25, 47);
+      doc.rect(0, 0, pageW, 28, "F");
+      doc.setFillColor(34, 197, 94);
+      doc.rect(0, 28, pageW, 1.5, "F");
+
+      try {
+        doc.addImage(LOGO_DATA_URI, "PNG", margin, 4, 20, 20);
+      } catch (e) {}
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(14);
+      doc.text("TOP IN TOWN FONEFIXER", margin + 24, 12);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      doc.setTextColor(203, 213, 225);
+      doc.text("OFFICIAL PARTNER KYC DOSSIER • Nabha, Punjab • Hub: +91 8847483009", margin + 24, 17.5);
+      doc.setTextColor(34, 197, 94);
+      doc.setFont("helvetica", "bold");
+      doc.text("Your Phone. Our Priority.", margin + 24, 23);
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(11);
+      doc.text(String(p.partnerId || ""), pageW - margin, 12, { align: "right" });
+      doc.setFontSize(8.5);
+      doc.setTextColor(250, 204, 21);
+      doc.text(`${p.role} | ${p.status}`, pageW - margin, 18, { align: "right" });
+
+      let y = 36;
+
+      if (m.profilePhoto) {
+        try {
+          doc.setDrawColor(10, 25, 47);
+          doc.rect(pageW - margin - 34, y, 34, 38);
+          doc.addImage(m.profilePhoto, "JPEG", pageW - margin - 33.5, y + 0.5, 33, 37);
+        } catch (e) {}
+      }
+
+      doc.setTextColor(10, 25, 47);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11);
+      doc.text("PARTNER PROFILE DETAILS", margin, y + 4);
+      y += 9;
+
+      const infoRows = [
+        ["Full Name:", p.fullName],
+        ["Mobile / WhatsApp:", `+91 ${p.mobile} / +91 ${p.whatsapp}`],
+        ["Email:", p.email || "Not Provided"],
+        ["Nabha Address:", p.address],
+        ["Bank / UPI ID:", p.payoutDetails],
+        ...(p.role === "RIDER"
+          ? [
+              ["Qualification:", p.qualification],
+              ["Vehicle RC / DL:", `${p.vehicleNo} / ${p.dlNo}`],
+              ["Phone / Shift:", `${p.smartphoneType} / ${p.availabilityShift}`]
+            ]
+          : [
+              ["Shop Name:", `${p.shopName} (${p.shopArea})`],
+              ["Experience / Cap.:", `${p.experienceYears || "0"} Years / ${p.dailyCapacity}`],
+              ["Specialization:", p.specialization],
+              ["Warranty Terms:", p.warrantyCommitment]
+            ])
+      ];
+
+      doc.setFontSize(9);
+      const maxTextW = pageW - margin * 2 - 40;
+      infoRows.forEach(([lbl, val]) => {
+        doc.setFont("helvetica", "bold");
+        doc.setTextColor(71, 85, 105);
+        doc.text(lbl, margin, y);
+        doc.setFont("helvetica", "normal");
+        doc.setTextColor(15, 23, 42);
+        const lines = doc.splitTextToSize(String(val || "—"), maxTextW - 34);
+        doc.text(lines, margin + 34, y);
+        y += Math.max(5.5, lines.length * 4.5 + 1);
+      });
+
+      y = Math.max(y + 3, 79);
+
+      const pdfGeo = p.geoMeta || {};
+      const pdfHasGeo = pdfGeo.lat !== undefined && pdfGeo.lat !== null && pdfGeo.lng !== undefined && pdfGeo.lng !== null;
+      const pdfGeoLine = pdfHasGeo
+        ? `GPS Geotag: ${pdfGeo.lat}, ${pdfGeo.lng}${pdfGeo.accuracy ? ` (±${pdfGeo.accuracy}m)` : ""} | Loc: ${pdfGeo.address || "Verified"} | Time: ${formatDateIST(pdfGeo.capturedAt || p.submittedAt)}`
+        : "GPS Geotag: Not Available (Legacy Record)";
+
+      doc.setFillColor(240, 253, 244);
+      doc.setDrawColor(22, 163, 74);
+      doc.roundedRect(margin, y, pageW - margin * 2, 24, 2, 2, "FD");
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9);
+      doc.setTextColor(20, 83, 45);
+      doc.text("BILINGUAL LEGAL CONSENT & GEOTAG VERIFICATION STAMP (IT ACT, 2000 SEC. 10A)", margin + 4, y + 5.8);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8);
+      doc.setTextColor(15, 23, 42);
+      doc.text(`English T&C Agreed: ${p.tcEnglishAgreed ? "YES" : "NO"}   |   Hindi T&C Agreed: ${p.tcHindiAgreed ? "YES" : "NO"}   |   Role: ${p.role}`, margin + 4, y + 10.8);
+      doc.text(`Consent Logged: ${formatDateIST(p.consentTimestamp)}   |   Signature Logged: ${formatDateIST(p.signatureTimestamp)}`, margin + 4, y + 15.4);
+      doc.setFont("helvetica", "bold");
+      doc.setTextColor(10, 25, 47);
+      const geoSplit = doc.splitTextToSize(pdfGeoLine, pageW - margin * 2 - 8);
+      doc.text(geoSplit[0] || pdfGeoLine, margin + 4, y + 20.4);
+
+      y += 29;
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10.5);
+      doc.setTextColor(10, 25, 47);
+      doc.text("ATTACHED KYC DOCUMENTS & DIGITAL SIGNATURE", margin, y);
+      y += 5;
+
+      const docItems = [
+        { label: "KYC 1: Aadhaar Front", src: m.aadhaarFront, fmt: "JPEG" },
+        { label: "KYC 1: Aadhaar Back", src: m.aadhaarBack, fmt: "JPEG" },
+        ...(m.panCard ? [{ label: "KYC 2: PAN Card (Optional)", src: m.panCard, fmt: "JPEG" }] : []),
+        ...(p.role === "RIDER"
+          ? [
+              { label: "KYC 2: Driving License / Bike RC", src: m.dlRc, fmt: "JPEG" },
+              { label: "KYC 2: 12th (+2) Marksheet", src: m.marksheet12, fmt: "JPEG" }
+            ]
+          : [{ label: "KYC 2: Shop Front / Trade Proof", src: m.shopProof, fmt: "JPEG" }]),
+        { label: "Applicant Digital Signature", src: m.digitalSignature, fmt: "PNG" }
+      ].filter(item => !!item.src);
+
+      const colW = (pageW - margin * 2 - 8) / 2;
+      const boxH = 56;
+      let col = 0;
+
+      for (const item of docItems) {
+        if (y + boxH > pageH - 15) {
+          doc.addPage();
+          y = 16;
+          col = 0;
+        }
+        const x = margin + col * (colW + 8);
+        doc.setDrawColor(203, 213, 225);
+        doc.setFillColor(248, 250, 252);
+        doc.roundedRect(x, y, colW, boxH, 2, 2, "FD");
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(8.2);
+        doc.setTextColor(10, 25, 47);
+        doc.text(item.label, x + 3, y + 5.5);
+
+        try {
+          const dims = await getImageDims(item.src);
+          const availW = colW - 6;
+          const availH = boxH - 10;
+          const ratio = Math.min(availW / dims.w, availH / dims.h);
+          const drawW = dims.w * ratio;
+          const drawH = dims.h * ratio;
+          const imgX = x + 3 + (availW - drawW) / 2;
+          const imgY = y + 8 + (availH - drawH) / 2;
+          doc.addImage(item.src, item.fmt, imgX, imgY, drawW, drawH);
+        } catch (e) {}
+
+        col++;
+        if (col === 2) {
+          col = 0;
+          y += boxH + 6;
+        }
+      }
+
+      // Stamp consistent footer on every page
+      const totalPages = doc.getNumberOfPages();
+      for (let pg = 1; pg <= totalPages; pg++) {
+        doc.setPage(pg);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7.5);
+        doc.setTextColor(100, 116, 139);
+        doc.text(
+          `Generated by TOP IN TOWN FONEFIXER Admin KYC Vault • Nabha, Punjab • Hub: +91 8847483009   |   Page ${pg} of ${totalPages}`,
+          pageW / 2,
+          pageH - 6,
+          { align: "center" }
+        );
+      }
+
+      doc.save(`FoneFixer_KYC_${p.partnerId}.pdf`);
+      showToast(`Downloaded FoneFixer_KYC_${p.partnerId}.pdf`);
+    } catch (err) {
+      console.error(err);
+      showToast("Error generating PDF. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // =========================================================================
+  // 12. MULTI-SHEET EXCEL (.xlsx) EXPORT & FULL JSON BACKUP / RESTORE
+  // =========================================================================
+  function buildExcelRow(p) {
+    const m = p.media || {};
+    const gm = p.geoMeta || {};
+    const hasGeo = !!(gm.lat !== undefined && gm.lat !== null && gm.lng !== undefined && gm.lng !== null);
+    const hasKyc1 = !!(m.aadhaarFront && m.aadhaarBack);
+    const hasKyc2 = p.role === "RIDER" ? !!(m.dlRc && m.marksheet12) : !!(m.shopProof);
+    return {
+      "Partner ID": p.partnerId,
+      "Role": p.role,
+      "Status": p.status,
+      "Full Name": p.fullName,
+      "Mobile": p.mobile,
+      "WhatsApp": p.whatsapp,
+      "Address": p.address,
+      "Shop Name / Vehicle No": p.role === "RIDER" ? `${p.vehicleNo} (DL: ${p.dlNo})` : `${p.shopName} (${p.shopArea})`,
+      "Qualification (+2) / Experience": p.role === "RIDER" ? p.qualification : `${p.experienceYears || "0"} Years (${p.specialization})`,
+      "UPI / Bank": p.payoutDetails,
+      "Geotag Status": hasGeo ? "Verified" : "Missing",
+      "GPS Coordinates (Lat, Lng)": hasGeo ? `${gm.lat}, ${gm.lng}` : "Missing",
+      "Google Maps Link": hasGeo ? (gm.mapsUrl || `https://www.google.com/maps?q=${gm.lat},${gm.lng}`) : "—",
+      "Profile Photo Status": m.profilePhoto ? `Geotagged (View in Admin/PDF) [Media: ${p.partnerId}]` : "Missing",
+      "KYC Doc 1 Status": hasKyc1 ? `Geotagged (View in Admin/PDF) [Media: ${p.partnerId}]` : "Incomplete",
+      "KYC Doc 2 Status": hasKyc2 ? `Geotagged${m.panCard ? " + PAN" : ""} (View in Admin/PDF) [Media: ${p.partnerId}]` : "Incomplete",
+      "Digital Signature Status": m.digitalSignature ? `Uploaded (View in Admin/PDF) [Media: ${p.partnerId}]` : "Missing",
+      "English T&C Agreed": p.tcEnglishAgreed ? "YES" : "NO",
+      "Hindi T&C Agreed": p.tcHindiAgreed ? "YES" : "NO",
+      "Submission Date & Time": formatDateIST(p.submittedAt)
+    };
+  }
+
+  function exportExcelWorkbook() {
+    if (typeof XLSX === "undefined") return showToast("Excel library failed to load. Check internet connection.");
+    if (allPartners.length === 0) return showToast("No partner records to export.");
+
+    const wb = XLSX.utils.book_new();
+    const allRows = allPartners.map(buildExcelRow);
+    const riderRows = allPartners.filter(p => p.role === "RIDER").map(buildExcelRow);
+    const shopRows = allPartners.filter(p => p.role === "SHOPKEEPER").map(buildExcelRow);
+
+    const wsAll = XLSX.utils.json_to_sheet(allRows);
+    const wsRiders = XLSX.utils.json_to_sheet(riderRows.length ? riderRows : [{ "Info": "No Riders Yet" }]);
+    const wsShops = XLSX.utils.json_to_sheet(shopRows.length ? shopRows : [{ "Info": "No Shopkeepers Yet" }]);
+
+    const colWidths = [
+      { wch: 14 }, { wch: 13 }, { wch: 11 }, { wch: 22 }, { wch: 13 }, { wch: 13 },
+      { wch: 30 }, { wch: 28 }, { wch: 24 }, { wch: 22 }, { wch: 15 }, { wch: 24 },
+      { wch: 42 }, { wch: 34 }, { wch: 34 }, { wch: 36 }, { wch: 34 }, { wch: 16 },
+      { wch: 16 }, { wch: 22 }
+    ];
+    wsAll["!cols"] = colWidths;
+    wsRiders["!cols"] = colWidths;
+    wsShops["!cols"] = colWidths;
+
+    XLSX.utils.book_append_sheet(wb, wsAll, "All_Partners");
+    XLSX.utils.book_append_sheet(wb, wsRiders, "Riders_List");
+    XLSX.utils.book_append_sheet(wb, wsShops, "Shopkeepers_List");
+
+    const today = new Date().toISOString().slice(0, 10);
+    XLSX.writeFile(wb, `FoneFixer_Partners_${today}.xlsx`);
+    showToast("Excel (.xlsx) downloaded!");
+  }
+
+  function downloadJsonBackup() {
+    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), partners: allPartners }, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const today = new Date().toISOString().slice(0, 10);
+    downloadDataUrl(url, `FoneFixer_KYC_FullBackup_${today}.json`);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("Full JSON backup (with all media) downloaded!");
+  }
+
+  async function restoreJsonBackup(input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    setLoading(true, "Restoring JSON Backup...");
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const list = Array.isArray(parsed) ? parsed : (parsed.partners || []);
+      if (!Array.isArray(list) || list.length === 0) throw new Error("Empty backup");
+      let count = 0;
+      for (const rec of list) {
+        if (rec && typeof rec === "object" && rec.partnerId && rec.fullName) {
+          await savePartnerRecord(rec);
+          count++;
+        }
+      }
+      if (count === 0) throw new Error("No valid records");
+      await loadAllPartners();
+      showToast(`Restored ${count} partner record(s)!`);
+    } catch (err) {
+      showToast("Invalid backup JSON file.");
+    } finally {
+      setLoading(false);
+      input.value = "";
+    }
+  }
+
+  // Initialize on load
+  window.addEventListener("load", () => {
+    selectRole("RIDER");
+    syncWhatsappIfChecked();
+  });
+</script>
+</body>
+</html>
