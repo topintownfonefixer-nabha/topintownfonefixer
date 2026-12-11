@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /index2.html
-
-Sitemap: https://topintownfonefixer.in/sitemap.xml
