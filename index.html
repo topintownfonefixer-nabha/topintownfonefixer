@@ -198,7 +198,7 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#22C55E]/30 selection:text-[#0F172A]">
   <button id="pwaUpdateBanner" type="button" class="hidden w-full bg-[#22C55E] text-[#090D16] text-xs font-black py-2 px-3 text-center shadow-md sticky top-0 z-50">
-    🔄 New Version Ready (v10.24) — Tap to Update
+    🔄 New Version Ready (v10.26.3) — Tap to Update
   </button>
 
   <!-- Top Bar -->
@@ -331,6 +331,18 @@
         </div>
       </section>
 
+      <!-- v10.25: Crisp Referral & Quote-Approval Promo Strip -->
+      <section id="v1025PromoStrip" class="rounded-2xl bg-gradient-to-r from-[#0F172A] via-slate-900 to-[#0F172A] border border-[#22C55E]/40 p-3 sm:p-3.5 text-white shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold leading-snug">
+          <span class="px-2 py-0.5 rounded-full bg-[#22C55E] text-[#0F172A] font-black">🎁 Refer &amp; Earn ₹50 + ₹50</span>
+          <span class="text-slate-200">• 🛡️ Repair Starts Only After Your Quote Approval</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="v1025PromoReferBtn" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-[10.5px] font-extrabold text-[#22C55E] transition">Use Code</button>
+          <button type="button" id="v1025PromoQuoteBtn" class="px-2.5 py-1 rounded-lg bg-[#2563EB] hover:bg-blue-500 text-[10.5px] font-extrabold text-white transition">Get Estimate →</button>
+        </div>
+      </section>
+
       <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
@@ -338,6 +350,19 @@
             <p class="text-[11px] text-slate-500">Tap any service to book or compare shopkeepers.</p>
           </div>
           <button id="homeCompareBtn" type="button" class="text-xs font-extrabold text-[#22C55E] hover:underline shrink-0">Compare Shops →</button>
+        </div>
+        <!-- v10.25: Quick Search & Category Filter Pills -->
+        <div id="v1025DiscoveryBar" class="space-y-2">
+          <div class="relative">
+            <input id="v1025QuickSearchInput" type="search" placeholder="Quick search: Screen, Battery, Charging, Cover..." class="w-full rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#2563EB] outline-none px-3 py-2 text-xs text-[#0F172A]" />
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Service Category Filters">
+            <button type="button" data-v1025-cat="all" class="v1025-filter-pill px-2.5 py-1 rounded-full text-[11px] font-black bg-[#0F172A] text-[#22C55E] border border-[#0F172A] transition">All</button>
+            <button type="button" data-v1025-cat="screen" class="v1025-filter-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:border-[#2563EB] transition">Screen</button>
+            <button type="button" data-v1025-cat="battery" class="v1025-filter-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:border-[#2563EB] transition">Battery</button>
+            <button type="button" data-v1025-cat="charging" class="v1025-filter-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:border-[#2563EB] transition">Charging</button>
+            <button type="button" data-v1025-cat="accessories" class="v1025-filter-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-[#2563EB] border border-blue-200 hover:bg-blue-100 transition">🎧 Accessories →</button>
+          </div>
         </div>
         <div id="tenServicesGrid" class="grid grid-cols-2 gap-2.5"></div>
       </section>
@@ -443,11 +468,11 @@
           <input id="customComplaintInput" type="text" placeholder="Describe your phone issue..." class="hidden mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
         </div>
 
-        <!-- Dynamic Part Quality & Warranty Preference (v10.24 Mobile-Refined Instant Quote) -->
+        <!-- Dynamic Part Quality & Warranty Preference (v10.25 Mobile-Refined Instant Quote) -->
         <div id="displayQualityWrap" class="rounded-2xl bg-blue-50/70 border border-blue-200 p-3 space-y-2.5 overflow-hidden">
           <div class="flex flex-wrap items-center justify-between gap-1.5">
             <div data-i18n="partQualityTitle" class="text-xs font-black text-[#0F172A]">Part Quality &amp; Warranty Preference *</div>
-            <span class="px-2 py-0.5 rounded-full bg-white border border-blue-200 text-[10px] font-extrabold text-[#2563EB]">v10.24 Rate Card</span>
+            <span id="rateCardVersionBadge" class="px-2 py-0.5 rounded-full bg-white border border-blue-200 text-[10px] font-extrabold text-[#2563EB]">v10.26.3 Rate Card</span>
           </div>
           <div id="partQualityOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
           <div id="upfrontApprovalNotice" class="rounded-xl bg-emerald-50 border border-[#22C55E]/50 px-2.5 py-2 text-[11px] font-bold text-emerald-950 leading-snug break-words">
@@ -460,7 +485,7 @@
             <ul class="mt-2 space-y-1.5 list-disc pl-4 leading-relaxed">
               <li><b>Display &amp; Touch:</b> Original/OEM matches factory brightness, color accuracy, and smooth 60Hz/120Hz touch response; First Copy is a budget-friendly compatible panel for everyday use.</li>
               <li><b>Warranty Coverage:</b> Original/OEM includes <b>3 Months Warranty</b> against touch/display defects; First Copy includes <b>15 Days Warranty</b>.</li>
-              <li><b>Biometrics &amp; Sensors:</b> Face ID, True Tone, and in-display fingerprint sensors are tested before and after installation, with any model-specific sensor behavior confirmed in your upfront quote before opening the phone.</li>
+              <li><b>Biometrics &amp; Sensors:</b> Face ID, True Tone, and in-display fingerprint sensors are tested before and after installation, with any model-specific sensor behavior confirmed in your upfront quote before opening the phone. For <b>Samsung and other OLED/AMOLED devices</b>, First Copy / Compatible display panels do <b>not</b> guarantee in-display fingerprint (biometric) functionality, factory-peak brightness or refresh rate, or compatibility with future OS/software updates. Warranty is voided immediately upon any pressure spots, internal ink bleed, physical drops/impact, or liquid ingress.</li>
             </ul>
           </details>
           <!-- v10.12.08: CEO Pre-Booking WhatsApp Doubt-Recovery Nudge -->
@@ -554,7 +579,7 @@
           </label>
           <label class="flex items-start gap-2.5 cursor-pointer pt-2 border-t border-slate-200/80">
             <input id="dataConsentChk" type="checkbox" class="mt-1 w-4 h-4 accent-[#2563EB] shrink-0" />
-            <span style="display:block; line-height:1.45;" class="text-[11.5px] font-semibold text-slate-800"><a href="#legal-terms" role="button" data-legal-open="customer" data-i18n="consentCheckboxLabel" class="text-[#2563EB] underline font-extrabold">I agree to the Customer Terms &amp; Privacy Policy (V10.12.08)</a><span style="color:#ef4444; font-weight:800; margin-left:3px;">*</span></span>
+            <span style="display:block; line-height:1.45;" class="text-[11.5px] font-semibold text-slate-800"><a href="#legal-terms" role="button" data-legal-open="customer" data-i18n="consentCheckboxLabel" class="text-[#2563EB] underline font-extrabold">I agree to the Customer Terms &amp; Privacy Policy (V10.26.3)</a><span style="color:#ef4444; font-weight:800; margin-left:3px;">*</span></span>
           </label>
         </div>
 
@@ -695,7 +720,7 @@
         <div>
           <button type="button" data-legal-open="customer" class="font-bold text-slate-700 hover:text-[#2563EB] underline">Customer Terms</button>
           <span class="mx-1">•</span>
-          <button type="button" data-legal-open="privacy" class="font-bold text-slate-700 hover:text-[#2563EB] underline">Privacy Policy (V10.12.08)</button>
+          <button type="button" id="footerPrivacyPolicyBtn" data-legal-open="privacy" class="font-bold text-slate-700 hover:text-[#2563EB] underline">Privacy Policy (V10.26.3)</button>
         </div>
         <div class="text-[10.5px] leading-snug">
           <div>TOP IN TOWN FONEFIXER • Nabha, Punjab (147201)</div>
@@ -804,6 +829,7 @@
             <li>Our Nabha rider schedules priority doorstep pickup &amp; warranty check at the authorized partner shop.</li>
           </ol>
         </div>
+        <div id="customerFaqAccordion" class="space-y-1.5 pt-1"></div>
         <div class="grid grid-cols-2 gap-2 pt-1">
           <a href="https://wa.me/918847483009?text=Hi%20TOP%20IN%20TOWN%20FONEFIXER%2C%20I%20need%20help%20or%20warranty%20support%20in%20Nabha." target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl bg-[#22C55E] text-[#090D16] font-black text-center">💬 WhatsApp 8847483009</a>
           <a href="tel:+918847483009" class="py-2.5 rounded-xl bg-[#0F172A] text-white font-black text-center">📞 Call Helpline</a>
@@ -817,7 +843,7 @@
     <div class="bg-white rounded-3xl max-w-2xl w-full p-5 shadow-2xl space-y-3.5 my-auto animate-in">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <div class="text-[10px] font-black uppercase text-[#2563EB]">LEGAL, TERMS &amp; PRIVACY (V10.12.08 — IT ACT &amp; DPDP ACT COMPLIANT)</div>
+          <div id="legalModalEyebrow" class="text-[10px] font-black uppercase text-[#2563EB]">LEGAL, TERMS &amp; PRIVACY (V10.26.3 — IT ACT &amp; DPDP ACT COMPLIANT)</div>
           <h3 id="legalModalTitle" class="text-base sm:text-lg font-black text-[#0F172A]">Customer Terms &amp; Conditions</h3>
         </div>
         <button id="closeLegalModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold text-sm shrink-0">✕</button>
@@ -956,6 +982,10 @@
         <input id="handoverOtpInput" type="text" inputmode="numeric" maxlength="5" placeholder="Customer Delivery Code *" class="rounded-xl border px-3 py-2 font-mono font-bold" />
       </div>
 
+      <label id="returnSealCheckWrap" class="hidden flex items-start gap-2 rounded-xl bg-amber-50 border border-amber-300 px-3 py-2 text-[11px] font-bold text-amber-950 cursor-pointer">
+        <input id="returnSealConfirmChk" type="checkbox" class="mt-0.5 accent-emerald-600" />
+        <span>I confirm the <b>Seal ID</b> and <b>FF-XXX Tag</b> are clearly visible in both geo-tagged return photos (Front &amp; Back) before accepting the 4-digit return OTP.</span>
+      </label>
       <div id="geotagModalError" class="hidden text-xs text-rose-600 font-bold" role="alert"></div>
       <div class="flex gap-2">
         <button id="cancelGeotagBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
@@ -1013,6 +1043,12 @@
   <div id="toast" class="hidden fixed bottom-20 right-4 left-4 sm:left-auto sm:w-80 bg-[#0F172A] text-white border border-[#22C55E]/60 text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl z-50"></div>
 
   <script>
+    // Single Source of Truth: update app version here only; all Legal, Terms & Privacy headers/subtitles and bound version labels sync automatically.
+    const APP_VERSION_NUM = "10.26.3";
+    const APP_VERSION = `v${APP_VERSION_NUM}`;
+    const APP_VERSION_LABEL = `V${APP_VERSION_NUM}`;
+    const TERMS_VERSION = APP_VERSION_LABEL;
+    const SW_CACHE_VERSION = `fonefixer-${APP_VERSION}`;
     const BUSINESS_NAME = "TOP IN TOWN FONEFIXER";
     const WHATSAPP_NUMBER = "918847483009";
     const MIN_PIN_LEN = 6;
@@ -1061,6 +1097,8 @@
       shopSettlements: [],
       deletedShopIds: [],
       deletedItemIds: [],
+      deletedRiderTombstones: {},
+      riderAuditLog: [],
       socialLinks: { facebook: "", instagram: "" },
       msmeProfile: { udyamNumber: "UDYAM-PB-14-0048309", enterpriseName: "TOP IN TOWN FONEFIXER", certImageKey: "", verified: true },
       productionResetAt: 0,
@@ -1269,24 +1307,24 @@
     const LEGAL_DOCS = {
       customer: {
         en: {
-          title: "1. Customer Terms & Conditions (V10.12.08)",
+          title: `1. Customer Terms & Conditions (${TERMS_VERSION})`,
           html: `
             <div class="text-[11px] font-bold text-[#2563EB] mb-1">IT Act, 2000 &amp; DPDP Act, 2023 Compliant • Jurisdiction: Nabha, District Patiala, Punjab (147201)</div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">1. Registered Enterprise &amp; Platform Role (IT Act Section 79 Intermediary)</div>
-              <p>TOP IN TOWN FONEFIXER (Government-registered MSME / Udyam enterprise in Nabha, Punjab 147201; Helpline: <b>8847483009</b>) operates as a technology aggregator and doorstep pickup-and-drop facilitator; repairs are performed by verified partner repair hubs (including TOP IN TOWN FONEFIXER (Main Hub), Nabha).</p>
+              <p>TOP IN TOWN FONEFIXER (Government-registered MSME / Udyam enterprise in Nabha, Punjab 147201; Helpline: <b>+91-8847483009</b>) operates as a technology aggregator and doorstep pickup-and-drop facilitator; repairs are performed by verified partner repair hubs (including TOP IN TOWN FONEFIXER (Main Hub), Nabha).</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">2. Keep Your Phone Locked (No Password Needed), Data Backup &amp; SIM/Card Removal</div>
-              <p><b>Keep Your Phone Locked — No Password Needed:</b> Customers keep their normal screen PIN, pattern, or fingerprint active at pickup and are never asked for screen passwords or bank/UPI/SMS OTPs. Regular App Lock on WhatsApp, Gallery, and UPI is sufficient if full testing is desired. Customers must back up personal data and remove SIM cards, SD cards, and back covers before handover; platform and shop are not liable for accidental data loss or left-in SIMs/covers.</p>
+              <p>Customers keep their normal screen PIN, pattern, or fingerprint active at pickup and are never asked for screen passwords or bank/UPI/SMS OTPs. Regular App Lock on WhatsApp, Gallery, and UPI is sufficient if full testing is desired. Customers must back up personal data and remove SIM cards, SD cards, and back covers before handover; platform and shop are not liable for accidental data loss or left-in SIMs/covers.</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
-              <div class="font-black text-[#0F172A]">3. Pre-Existing, Dead &amp; Liquid-Damaged Device Liability Waiver</div>
-              <p>Devices handed over dead, non-booting, passcode-locked, bent, or liquid-damaged carry inherent motherboard/IC risks; platform and partner hubs are not liable for pre-existing internal faults revealed after opening or battery jump-starting; pickup notes and geo-tagged front/back photos serve as final baseline proof.</p>
+              <div class="font-black text-[#0F172A]">3. Pre-Existing, Drop-Impact, Dead &amp; Liquid-Damaged Device Liability Waiver</div>
+              <p>Devices handed over after physical drops/impact, or in dead, non-booting, passcode-locked, bent, or liquid-damaged condition, carry inherent hidden internal/motherboard/IC risks (including camera, network signal, speaker, or sensor faults). Platform and partner hubs are liable strictly for the specific part/repair approved in your quotation and are not liable for pre-existing or drop-induced internal faults discovered during lock-screen testing or after customer unlocking; pickup notes and geo-tagged front/back photos serve as final baseline proof.</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">4. Tamper-Evident Pouch (Seal ID), 4-Photo Geo-Tagged Proof, FF-XXX Tag &amp; 4-Digit Delivery Verification Code</div>
-              <p>Every order is backed by <b>4-Photo Geo-Tagged Proof (2 Front &amp; Back at Pickup + 2 Front &amp; Back at Delivery/Return)</b> and sealed in front of the customer inside a numbered tamper-evident security pouch (<b>Seal ID</b>), with non-residue tag <b>FF-XXX</b> affixed to bare back panels of dead/locked phones (back covers kept at home). At doorstep delivery, customers must inspect the pouch seal and unlock &amp; self-test display, touch, camera, and speaker in front of the rider <b>BEFORE sharing the 4-Digit Delivery Verification Code</b>, which confirms satisfactory handover and closes external physical-damage claims.</p>
+              <p>Every order is backed by <b>4-Photo Geo-Tagged Proof (2 Front &amp; Back at Pickup + 2 Front &amp; Back at Delivery/Return)</b> and sealed in front of the customer inside a numbered tamper-evident security pouch (<b>Seal ID</b>), with non-residue tag <b>FF-XXX</b> affixed to bare back panels of dead/locked phones (back covers kept at home). At doorstep delivery, customers must inspect the pouch seal and unlock &amp; self-test display, touch, network signal, camera, and speaker in front of the rider <b>BEFORE sharing the 4-Digit Delivery Verification Code</b>. If any unrelated pre-existing drop fault (such as camera or network failure) appears during self-test on a locked device, it will require a separate estimate and will not invalidate the completed approved repair. Sharing the 4-Digit Delivery Code confirms satisfactory handover and closes external physical-damage claims.</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">5. Quote Approval, ₹0 Free Unrepaired Return (with 4-Photo Proof) &amp; 15-Day Bailment Policy</div>
@@ -1297,33 +1335,33 @@
               <p>Cross-shop repair + accessory orders auto-split into separate tracked orders; payments valid only via official Company UPI QR/VPA or logged COD up to <b>₹5,000</b>; online UPI remains Pending Verification until the 12-digit Bank/UPI UTR matches actual bank credit; fabricated or duplicate UTRs authorize immediate order hold, warranty cancellation, and legal recovery.</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
-              <div class="font-black text-[#0F172A]">7. Part-Tier Limited Warranty, Exclusions &amp; Old Spare Part Return</div>
-              <p><b>Original/OEM</b> parts carry <b>3 Months warranty</b>; <b>First Copy / High-Grade Compatible</b> parts carry <b>15 Days warranty</b> (accessories 7 days to 3 months per listing/invoice); void on physical drops, pressure cracks, liquid ingress, or unauthorized opening; old replaced parts returned on request when selected at booking (unless exchange discount applied).</p>
+              <div class="font-black text-[#0F172A]">7. Part-Tier Limited Warranty, Compatible Display Exclusions &amp; Old Spare Part Return</div>
+              <p><b>Original/OEM</b> parts carry <b>3 Months warranty</b>; <b>First Copy / High-Grade Compatible</b> parts carry <b>15 Days warranty</b> (accessories 7 days to 3 months per listing/invoice); void on physical drops, pressure cracks, liquid ingress, or unauthorized opening; old replaced parts returned on request when selected at booking (unless exchange discount applied). For <b>Samsung and other OLED/AMOLED devices</b>, First Copy / Compatible display panels do not guarantee in-display fingerprint (biometric) functionality, factory-peak brightness or refresh rate, or compatibility with future OS/software updates. Warranty is voided immediately upon any pressure spots, internal ink bleed, physical drops/impact, or liquid ingress.</p>
             </div>
             <div class="rounded-2xl bg-rose-50/70 border border-rose-200 p-3 space-y-1">
               <div class="font-black text-rose-900">8. Anti-Poaching &amp; Direct Off-Platform Dealing Prohibition</div>
-              <p>All quotes, approvals, and payments must occur strictly via <b>topintownfonefixer.in</b> or helpline <b>8847483009</b>; direct off-app payments or side deals with riders/shopkeepers void all platform warranty and protection.</p>
+              <p>All quotes, approvals, and payments must occur strictly via <b>topintownfonefixer.in</b> or helpline <b>+91-8847483009</b>; direct off-app payments or side deals with riders/shopkeepers void all platform warranty and protection.</p>
             </div>`
         },
         hi: {
-          title: "1. ग्राहक नियम एवं शर्तें (V10.12.08)",
+          title: `1. ग्राहक नियम एवं शर्तें (${TERMS_VERSION})`,
           html: `
             <div class="text-[11px] font-bold text-[#2563EB] mb-1">IT Act, 2000 एवं DPDP Act, 2023 अनुरूप • न्यायक्षेत्र: नाभा, जिला पटियाला, पंजाब (147201)</div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">1. पंजीकृत उद्यम एवं प्लेटफॉर्म की भूमिका (IT Act Section 79)</div>
-              <p>TOP IN TOWN FONEFIXER (सरकारी पंजीकृत MSME / Udyam उद्यम, नाभा, पंजाब 147201; हेल्पलाइन: <b>8847483009</b>) एक टेक्नोलॉजी एग्रीगेटर और डोरस्टेप पिक-अप एवं ड्रॉप सुविधा प्रदाता है; डिवाइस की जांच और रिपेयर सत्यापित पार्टनर रिपेयर हब्स (जिनमें TOP IN TOWN FONEFIXER (Main Hub), नाभा शामिल है) द्वारा किए जाते हैं।</p>
+              <p>TOP IN TOWN FONEFIXER (सरकारी पंजीकृत MSME / Udyam उद्यम, नाभा, पंजाब 147201; हेल्पलाइन: <b>+91-8847483009</b>) एक टेक्नोलॉजी एग्रीगेटर और डोरस्टेप पिक-अप एवं ड्रॉप सुविधा प्रदाता है; डिवाइस की जांच और रिपेयर सत्यापित पार्टनर रिपेयर हब्स (जिनमें TOP IN TOWN FONEFIXER (Main Hub), नाभा शामिल है) द्वारा किए जाते हैं।</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">2. फोन लॉक रखें (पासवर्ड की आवश्यकता नहीं), डेटा बैकअप एवं SIM/मेमोरी कार्ड हटाना</div>
-              <p><b>अपना फोन लॉक रखें — पासवर्ड की आवश्यकता नहीं:</b> पिकअप के समय अपना सामान्य PIN/पैटर्न/फिंगरप्रिंट चालू रखें; हम कभी स्क्रीन पासवर्ड या बैंक/UPI/SMS OTP नहीं मांगते। पूर्ण जांच चाहने पर WhatsApp, Gallery और UPI पर सामान्य App Lock पर्याप्त है। पिकअप से पहले निजी डेटा का बैकअप लेना तथा SIM कार्ड, SD कार्ड व बैक कवर निकालकर घर पर रखना ग्राहक की जिम्मेदारी है; आकस्मिक डेटा लॉस या डिवाइस में छूटे SIM/कवर के लिए कंपनी या शॉप उत्तरदायी नहीं होंगे।</p>
+              <p>पिकअप के समय अपना सामान्य PIN/पैटर्न/फिंगरप्रिंट चालू रखें; हम कभी स्क्रीन पासवर्ड या बैंक/UPI/SMS OTP नहीं मांगते। पूर्ण जांच चाहने पर WhatsApp, Gallery और UPI पर सामान्य App Lock पर्याप्त है। पिकअप से पहले निजी डेटा का बैकअप लेना तथा SIM कार्ड, SD कार्ड व बैक कवर निकालकर घर पर रखना ग्राहक की जिम्मेदारी है; आकस्मिक डेटा लॉस या डिवाइस में छूटे SIM/कवर के लिए कंपनी या शॉप उत्तरदायी नहीं होंगे।</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
-              <div class="font-black text-[#0F172A]">3. पूर्व-मौजूदा, बंद (Dead) एवं पानी गए डिवाइस की देनदारी सीमा</div>
-              <p>बंद (Dead), लॉक्ड, मुड़े हुए या पानी गए (Liquid-Damaged) फोन में आंतरिक मदरबोर्ड/IC क्षति का जोखिम रहता है; फोन खोलने या बैटरी जंप-स्टार्ट करने पर सामने आने वाली पूर्व-मौजूदा आंतरिक खराबी के लिए कंपनी या पार्टनर हब उत्तरदायी नहीं होंगे; पिकअप नोट्स और जियोटैग फ्रंट/बैक फोटो अंतिम प्रमाण माने जाएंगे।</p>
+              <div class="font-black text-[#0F172A]">3. पूर्व-मौजूदा, ड्रॉप-इम्पैक्ट, बंद (Dead) एवं पानी गए डिवाइस की देनदारी सीमा</div>
+              <p>गिरने/टकराने (drop/impact) के बाद, या बंद (Dead), नॉन-बूटिंग, पासकोड-लॉक्ड, मुड़े हुए या पानी गए (Liquid-Damaged) फोन में छिपी हुई आंतरिक/मदरबोर्ड/IC खराबी (जैसे कैमरा, नेटवर्क सिग्नल, स्पीकर या सेंसर दोष) का स्वाभाविक जोखिम रहता है। प्लेटफॉर्म और पार्टनर हब केवल आपके कोटेशन में स्वीकृत विशिष्ट पार्ट/रिपेयर के लिए उत्तरदायी हैं और लॉक-स्क्रीन जांच या ग्राहक द्वारा अनलॉक करने के बाद पाई जाने वाली पूर्व-मौजूदा या ड्रॉप-जनित आंतरिक खराबियों के लिए उत्तरदायी नहीं होंगे; पिकअप नोट्स और जियोटैग फ्रंट/बैक फोटो अंतिम प्रमाण माने जाएंगे।</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">4. टैंपर-प्रूफ पाउच (Seal ID), 4-फोटो जियोटैग प्रूफ, FF-XXX टैग एवं 4-अंकीय डिलीवरी वेरिफिकेशन कोड</div>
-              <p>हर ऑर्डर पर <b>4-फोटो जियोटैग प्रूफ (पिकअप पर 2 फ्रंट व बैक + डिलीवरी/रिटर्न पर 2 फ्रंट व बैक)</b> लिया जाता है और डिवाइस को ग्राहक के सामने नंबर वाले टैंपर-प्रूफ सिक्योरिटी पाउच (<b>Seal ID</b>) में सील किया जाता है (बंद/लॉक्ड फोन के खाली बैक पैनल पर <b>FF-XXX</b> टैग)। डिलीवरी के समय ग्राहक को राइडर के सामने फोन अनलॉक कर डिस्प्ले, टच, कैमरा और स्पीकर की स्वयं जांच करनी होगी <b>4-अंकीय डिलीवरी वेरिफिकेशन कोड (4-Digit Delivery Verification Code) साझा करने से पहले</b>—कोड साझा होने के बाद बाहरी भौतिक क्षति का दावा मान्य नहीं होगा।</p>
+              <p>हर ऑर्डर पर <b>4-फोटो जियोटैग प्रूफ (पिकअप पर 2 फ्रंट व बैक + डिलीवरी/रिटर्न पर 2 फ्रंट व बैक)</b> लिया जाता है और डिवाइस को ग्राहक के सामने नंबर वाले टैंपर-प्रूफ सिक्योरिटी पाउच (<b>Seal ID</b>) में सील किया जाता है (बंद/लॉक्ड फोन के खाली बैक पैनल पर नॉन-रेसिड्यू <b>FF-XXX</b> टैग; बैक कवर घर पर रखें)। डिलीवरी के समय ग्राहक को राइडर के सामने पाउच सील जांचकर और फोन अनलॉक करके डिस्प्ले, टच, <b>नेटवर्क सिग्नल</b>, कैमरा और स्पीकर की स्वयं जांच करनी होगी <b>4-अंकीय डिलीवरी वेरिफिकेशन कोड साझा करने से पहले</b>। यदि लॉक्ड डिवाइस पर सेल्फ-टेस्ट के दौरान कोई असंबद्ध पूर्व-मौजूदा ड्रॉप खराबी (जैसे कैमरा या नेटवर्क फेल होना) सामने आती है, तो उसके लिए अलग एस्टीमेट की आवश्यकता होगी और उससे स्वीकृत पूर्ण रिपेयर अमान्य नहीं होगी। कोड साझा होने से संतोषजनक हैंडओवर की पुष्टि होती है और बाहरी भौतिक क्षति के दावे बंद हो जाते हैं।</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">5. कोटेशन मंजूरी, ₹0 मुफ्त वापसी (4-फोटो प्रूफ सहित) एवं 15-दिन Bailment नीति</div>
@@ -1331,36 +1369,36 @@
             </div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">6. स्मार्ट मल्टी-शॉप स्प्लिट, आधिकारिक पेमेंट गेटवे एवं 12-अंकों का UTR एंटी-फ्रॉड नियम</div>
-              <p>अलग-अलग शॉप से रिपेयर व एक्सेसरी चुनने पर ऑर्डर स्वतः अलग-अलग ट्रैक किए गए ऑर्डर में विभाजित हो जाएंगे; भुगतान केवल आधिकारिक कंपनी UPI QR/VPA या <b>₹5,000</b> तक दर्ज COD के माध्यम से मान्य है; फर्जी या डुप्लीकेट 12-अंकों का UTR दर्ज करने पर ऑर्डर होल्ड, वारंटी रद्द और कानूनी रिकवरी की जाएगी।</p>
+              <p>अलग-अलग शॉप से रिपेयर व एक्सेसरी चुनने पर ऑर्डर स्वतः अलग-अलग ट्रैक किए गए ऑर्डर में विभाजित हो जाएंगे; भुगतान केवल आधिकारिक कंपनी UPI QR/VPA या <b>₹5,000</b> तक दर्ज COD के माध्यम से मान्य है; ऑनलाइन UPI भुगतान तब तक Pending Verification रहेगा जब तक 12-अंकों का बैंक/UPI UTR वास्तविक बैंक क्रेडिट से मेल न खा जाए; फर्जी या डुप्लीकेट UTR दर्ज करने पर तत्काल ऑर्डर होल्ड, वारंटी रद्द और कानूनी रिकवरी की जाएगी।</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
-              <div class="font-black text-[#0F172A]">7. पार्ट-टियर सीमित वारंटी, शर्तें एवं पुराने पार्ट की वापसी</div>
-              <p><b>Original/OEM</b> पार्ट्स पर <b>3 महीने</b> और <b>First Copy / Compatible</b> पार्ट्स पर <b>15 दिन</b> की सीमित वारंटी मिलती है (एक्सेसरीज़ पर 7 दिन से 3 महीने); गिरने, दबाव से टूटने, पानी जाने या बाहरी दुकान से खुलवाने पर वारंटी समाप्त हो जाएगी; बुकिंग पर चुनने पर पुराना बदला गया पार्ट वापस लौटाया जाएगा।</p>
+              <div class="font-black text-[#0F172A]">7. पार्ट-टियर सीमित वारंटी, कंपैटिबल डिस्प्ले अपवाद एवं पुराने पार्ट की वापसी</div>
+              <p><b>Original/OEM</b> पार्ट्स पर <b>3 महीने</b> और <b>First Copy / High-Grade Compatible</b> पार्ट्स पर <b>15 दिन</b> की सीमित वारंटी मिलती है (एक्सेसरीज़ पर लिस्टिंग/इनवॉइस के अनुसार 7 दिन से 3 महीने); गिरने, दबाव से टूटने, पानी जाने या बाहरी दुकान से खुलवाने पर वारंटी समाप्त हो जाएगी; बुकिंग पर चुनने पर पुराना बदला गया पार्ट वापस लौटाया जाएगा (एक्सचेंज छूट लागू न होने पर)। सैमसंग (Samsung) और अन्य OLED/AMOLED डिवाइस के लिए First Copy / Compatible डिस्प्ले पैनल में इन-डिस्प्ले फिंगरप्रिंट (बायोमेट्रिक्स), फैक्ट्री-स्तर की ब्राइटनेस या रिफ्रेश रेट, और भविष्य के OS/सॉफ्टवेयर अपडेट के साथ अनुकूलता (compatibility) की गारंटी नहीं दी जाती है। किसी भी प्रकार के प्रेशर स्पॉट, अंदरूनी इंक ब्लीड (स्याही फैलना), गिरने/टकराने (drop/impact) या पानी/नमी (liquid ingress) जाने पर वारंटी तुरंत समाप्त हो जाएगी।</p>
             </div>
             <div class="rounded-2xl bg-rose-50/70 border border-rose-200 p-3 space-y-1">
               <div class="font-black text-rose-900">8. एंटी-पोचिंग एवं सीधे ऑफ-प्लेटफॉर्म लेनदेन निषेध</div>
-              <p>सभी कोटेशन, मंजूरी और भुगतान केवल <b>topintownfonefixer.in</b> या हेल्पलाइन <b>8847483009</b> के माध्यम से ही मान्य हैं; राइडर या शॉपकीपर के साथ सीधे ऐप से बाहर लेनदेन करने पर सभी वारंटी व सुरक्षा समाप्त हो जाएगी।</p>
+              <p>सभी कोटेशन, मंजूरी और भुगतान केवल <b>topintownfonefixer.in</b> या हेल्पलाइन <b>+91-8847483009</b> के माध्यम से ही मान्य हैं; राइडर या शॉपकीपर के साथ सीधे ऐप से बाहर लेनदेन करने पर सभी वारंटी व सुरक्षा समाप्त हो जाएगी।</p>
             </div>`
         },
         pa: {
-          title: "1. ਗਾਹਕ ਨਿਯਮ ਅਤੇ ਸ਼ਰਤਾਂ (V10.12.08)",
+          title: `1. ਗਾਹਕ ਨਿਯਮ ਅਤੇ ਸ਼ਰਤਾਂ (${TERMS_VERSION})`,
           html: `
             <div class="text-[11px] font-bold text-[#2563EB] mb-1">IT Act, 2000 ਅਤੇ DPDP Act, 2023 ਅਨੁਸਾਰ • ਅਧਿਕਾਰ ਖੇਤਰ: ਨਾਭਾ, ਜ਼ਿਲ੍ਹਾ ਪਟਿਆਲਾ, ਪੰਜਾਬ (147201)</div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">1. ਰਜਿਸਟਰਡ ਅਦਾਰਾ ਅਤੇ ਪਲੇਟਫਾਰਮ ਦੀ ਭੂਮਿਕਾ (IT Act Section 79)</div>
-              <p>TOP IN TOWN FONEFIXER (ਸਰਕਾਰੀ ਰਜਿਸਟਰਡ MSME / Udyam ਅਦਾਰਾ, ਨਾਭਾ, ਪੰਜਾਬ 147201; ਹੈਲਪਲਾਈਨ: <b>8847483009</b>) ਇੱਕ ਟੈਕਨਾਲੋਜੀ ਐਗਰੀਗੇਟਰ ਅਤੇ ਡੋਰਸਟੈਪ ਪਿੱਕ-ਅੱਪ ਤੇ ਡ੍ਰੌਪ ਸੇਵਾ ਪ੍ਰਦਾਤਾ ਹੈ; ਡਿਵਾਈਸ ਦੀ ਜਾਂਚ ਅਤੇ ਰਿਪੇਅਰ ਪ੍ਰਮਾਣਿਤ ਪਾਰਟਨਰ ਰਿਪੇਅਰ ਹੱਬਜ਼ (ਸਮੇਤ TOP IN TOWN FONEFIXER (Main Hub), ਨਾਭਾ) ਵੱਲੋਂ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।</p>
+              <p>TOP IN TOWN FONEFIXER (ਸਰਕਾਰੀ ਰਜਿਸਟਰਡ MSME / Udyam ਅਦਾਰਾ, ਨਾਭਾ, ਪੰਜਾਬ 147201; ਹੈਲਪਲਾਈਨ: <b>+91-8847483009</b>) ਇੱਕ ਟੈਕਨਾਲੋਜੀ ਐਗਰੀਗੇਟਰ ਅਤੇ ਡੋਰਸਟੈਪ ਪਿੱਕ-ਅੱਪ ਤੇ ਡ੍ਰੌਪ ਸੇਵਾ ਪ੍ਰਦਾਤਾ ਹੈ; ਡਿਵਾਈਸ ਦੀ ਜਾਂਚ ਅਤੇ ਰਿਪੇਅਰ ਪ੍ਰਮਾਣਿਤ ਪਾਰਟਨਰ ਰਿਪੇਅਰ ਹੱਬਜ਼ (ਸਮੇਤ TOP IN TOWN FONEFIXER (Main Hub), ਨਾਭਾ) ਵੱਲੋਂ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">2. ਆਪਣਾ ਫ਼ੋਨ ਲੌਕ ਰੱਖੋ (ਪਾਸਵਰਡ ਦੀ ਲੋੜ ਨਹੀਂ), ਡਾਟਾ ਬੈਕਅੱਪ ਅਤੇ SIM/ਮੈਮੋਰੀ ਕਾਰਡ ਹਟਾਉਣਾ</div>
-              <p><b>ਆਪਣਾ ਫ਼ੋਨ ਲੌਕ ਰੱਖੋ — ਪਾਸਵਰਡ ਦੀ ਲੋੜ ਨਹੀਂ:</b> ਪਿੱਕ-ਅੱਪ ਸਮੇਂ ਆਪਣਾ ਆਮ PIN/ਪੈਟਰਨ/ਫਿੰਗਰਪ੍ਰਿੰਟ ਚਾਲੂ ਰੱਖੋ; ਅਸੀਂ ਕਦੇ ਵੀ ਸਕ੍ਰੀਨ ਪਾਸਵਰਡ ਜਾਂ ਬੈਂਕ/UPI/SMS OTP ਨਹੀਂ ਮੰਗਦੇ। ਪੂਰੀ ਜਾਂਚ ਲਈ WhatsApp, Gallery ਅਤੇ UPI 'ਤੇ ਆਮ App Lock ਕਾਫ਼ੀ ਹੈ। ਪਿੱਕ-ਅੱਪ ਤੋਂ ਪਹਿਲਾਂ ਨਿੱਜੀ ਡਾਟਾ ਦਾ ਬੈਕਅੱਪ ਲੈਣਾ ਅਤੇ SIM ਕਾਰਡ, ਮੈਮੋਰੀ ਕਾਰਡ ਤੇ ਬੈਕ ਕਵਰ ਘਰ ਰੱਖਣਾ ਗਾਹਕ ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਹੈ; ਕਿਸੇ ਵੀ ਡਾਟਾ ਨੁਕਸਾਨ ਜਾਂ ਅੰਦਰ ਰਹਿ ਗਏ SIM/ਕਵਰ ਲਈ ਕੰਪਨੀ ਜਾਂ ਦੁਕਾਨ ਜ਼ਿੰਮੇਵਾਰ ਨਹੀਂ ਹੋਵੇਗੀ।</p>
+              <p>ਪਿੱਕ-ਅੱਪ ਸਮੇਂ ਆਪਣਾ ਆਮ PIN/ਪੈਟਰਨ/ਫਿੰਗਰਪ੍ਰਿੰਟ ਚਾਲੂ ਰੱਖੋ; ਅਸੀਂ ਕਦੇ ਵੀ ਸਕ੍ਰੀਨ ਪਾਸਵਰਡ ਜਾਂ ਬੈਂਕ/UPI/SMS OTP ਨਹੀਂ ਮੰਗਦੇ। ਪੂਰੀ ਜਾਂਚ ਲਈ WhatsApp, Gallery ਅਤੇ UPI 'ਤੇ ਆਮ App Lock ਕਾਫ਼ੀ ਹੈ। ਪਿੱਕ-ਅੱਪ ਤੋਂ ਪਹਿਲਾਂ ਨਿੱਜੀ ਡਾਟਾ ਦਾ ਬੈਕਅੱਪ ਲੈਣਾ ਅਤੇ SIM ਕਾਰਡ, SD ਕਾਰਡ ਤੇ ਬੈਕ ਕਵਰ ਘਰ ਰੱਖਣਾ ਗਾਹਕ ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਹੈ; ਕਿਸੇ ਵੀ ਡਾਟਾ ਨੁਕਸਾਨ ਜਾਂ ਅੰਦਰ ਰਹਿ ਗਏ SIM/ਕਵਰ ਲਈ ਕੰਪਨੀ ਜਾਂ ਦੁਕਾਨ ਜ਼ਿੰਮੇਵਾਰ ਨਹੀਂ ਹੋਵੇਗੀ।</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
-              <div class="font-black text-[#0F172A]">3. ਪਹਿਲਾਂ ਤੋਂ ਖਰਾਬ, ਬੰਦ (Dead) ਜਾਂ ਪਾਣੀ ਗਏ ਫ਼ੋਨ ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਸੀਮਾ</div>
-              <p>ਬੰਦ (Dead), ਪਾਸਕੋਡ-ਲੌਕ, ਮੁੜੇ ਹੋਏ ਜਾਂ ਪਾਣੀ ਗਏ ਫ਼ੋਨਾਂ ਵਿੱਚ ਅੰਦਰੂਨੀ ਮਦਰਬੋਰਡ/IC ਖਰਾਬੀ ਦਾ ਜੋਖਮ ਹੁੰਦਾ ਹੈ; ਫ਼ੋਨ ਖੋਲ੍ਹਣ ਜਾਂ ਬੈਟਰੀ ਜੰਪ-ਸਟਾਰਟ ਕਰਨ ਤੋਂ ਬਾਅਦ ਸਾਹਮਣੇ ਆਉਣ ਵਾਲੇ ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਅੰਦਰੂਨੀ ਨੁਕਸ ਲਈ ਕੰਪਨੀ ਜਾਂ ਪਾਰਟਨਰ ਹੱਬ ਜ਼ਿੰਮੇਵਾਰ ਨਹੀਂ ਹੋਣਗੇ; ਪਿੱਕ-ਅੱਪ ਨੋਟਸ ਅਤੇ ਜੀਓ-ਟੈਗ ਫਰੰਟ/ਬੈਕ ਫੋਟੋਆਂ ਅੰਤਿਮ ਸਬੂਤ ਮੰਨੀਆਂ ਜਾਣਗੀਆਂ।</p>
+              <div class="font-black text-[#0F172A]">3. ਪਹਿਲਾਂ ਤੋਂ ਖਰਾਬ, ਡ੍ਰੌਪ-ਇੰਪੈਕਟ, ਬੰਦ (Dead) ਅਤੇ ਪਾਣੀ ਗਏ ਫ਼ੋਨ ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਸੀਮਾ</div>
+              <p>ਡਿੱਗਣ/ਸੱਟ ਲੱਗਣ (drop/impact) ਤੋਂ ਬਾਅਦ, ਜਾਂ ਬੰਦ (Dead), ਨਾਨ-ਬੂਟਿੰਗ, ਪਾਸਕੋਡ-ਲੌਕ, ਮੁੜੇ ਹੋਏ ਜਾਂ ਪਾਣੀ ਗਏ ਫ਼ੋਨਾਂ ਵਿੱਚ ਲੁਕਵੇਂ ਅੰਦਰੂਨੀ/ਮਦਰਬੋਰਡ/IC ਖਰਾਬੀ (ਜਿਵੇਂ ਕੈਮਰਾ, ਨੈੱਟਵਰਕ ਸਿਗਨਲ, ਸਪੀਕਰ ਜਾਂ ਸੈਂਸਰ ਨੁਕਸ) ਦਾ ਜੋਖਮ ਹੁੰਦਾ ਹੈ। ਪਲੇਟਫਾਰਮ ਅਤੇ ਪਾਰਟਨਰ ਹੱਬ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਕੋਟੇਸ਼ਨ ਵਿੱਚ ਮਨਜ਼ੂਰ ਖਾਸ ਪਾਰਟ/ਰਿਪੇਅਰ ਲਈ ਜ਼ਿੰਮੇਵਾਰ ਹਨ ਅਤੇ ਲੌਕ-ਸਕ੍ਰੀਨ ਜਾਂਚ ਜਾਂ ਗਾਹਕ ਵੱਲੋਂ ਅਨਲੌਕ ਕਰਨ 'ਤੇ ਸਾਹਮਣੇ ਆਉਣ ਵਾਲੇ ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਜਾਂ ਡ੍ਰੌਪ-ਕਾਰਨ ਅੰਦਰੂਨੀ ਨੁਕਸ ਲਈ ਜ਼ਿੰਮੇਵਾਰ ਨਹੀਂ ਹੋਣਗੇ; ਪਿੱਕ-ਅੱਪ ਨੋਟਸ ਅਤੇ ਜੀਓ-ਟੈਗ ਫਰੰਟ/ਬੈਕ ਫੋਟੋਆਂ ਅੰਤਿਮ ਸਬੂਤ ਮੰਨੀਆਂ ਜਾਣਗੀਆਂ।</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">4. ਟੈਂਪਰ-ਪਰੂਫ਼ ਪਾਊਚ (Seal ID), 4-ਫ਼ੋਟੋ ਜੀਓ-ਟੈਗ ਸਬੂਤ, FF-XXX ਟੈਗ ਅਤੇ 4-ਅੰਕਾਂ ਦਾ ਡਿਲੀਵਰੀ ਵੈਰੀਫਿਕੇਸ਼ਨ ਕੋਡ</div>
-              <p>ਹਰ ਆਰਡਰ 'ਤੇ <b>4-ਫ਼ੋਟੋ ਜੀਓ-ਟੈਗ ਸਬੂਤ (ਪਿੱਕ-ਅੱਪ 'ਤੇ 2 ਫਰੰਟ ਤੇ ਬੈਕ + ਡਿਲੀਵਰੀ/ਰਿਟਰਨ 'ਤੇ 2 ਫਰੰਟ ਤੇ ਬੈਕ)</b> ਲਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਗਾਹਕ ਦੇ ਸਾਹਮਣੇ ਨੰਬਰ ਵਾਲੇ ਟੈਂਪਰ-ਪਰੂਫ਼ ਸੁਰੱਖਿਆ ਪਾਊਚ (<b>Seal ID</b>) ਵਿੱਚ ਸੀਲ ਕੀਤਾ ਜਾਂਦਾ ਹੈ (ਬੰਦ/ਲੌਕ ਫ਼ੋਨ ਦੇ ਖਾਲੀ ਬੈਕ ਪੈਨਲ 'ਤੇ <b>FF-XXX</b> ਟੈਗ)। ਡਿਲੀਵਰੀ ਸਮੇਂ ਗਾਹਕ ਨੂੰ ਰਾਈਡਰ ਦੇ ਸਾਹਮਣੇ ਫ਼ੋਨ ਅਨਲੌਕ ਕਰਕੇ ਡਿਸਪਲੇਅ, ਟੱਚ, ਕੈਮਰਾ ਅਤੇ ਸਪੀਕਰ ਦੀ ਖ਼ੁਦ ਜਾਂਚ ਕਰਨੀ ਲਾਜ਼ਮੀ ਹੈ <b>4-ਅੰਕਾਂ ਦਾ ਡਿਲੀਵਰੀ ਵੈਰੀਫਿਕੇਸ਼ਨ ਕੋਡ (4-Digit Delivery Verification Code) ਸਾਂਝਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ</b>—ਕੋਡ ਸਾਂਝਾ ਕਰਨ ਤੋਂ ਬਾਅਦ ਬਾਹਰੀ ਨੁਕਸਾਨ ਦਾ ਦਾਅਵਾ ਮੰਨਣਯੋਗ ਨਹੀਂ ਹੋਵੇਗਾ।</p>
+              <p>ਹਰ ਆਰਡਰ 'ਤੇ <b>4-ਫ਼ੋਟੋ ਜੀਓ-ਟੈਗ ਸਬੂਤ (ਪਿੱਕ-ਅੱਪ 'ਤੇ 2 ਫਰੰਟ ਤੇ ਬੈਕ + ਡਿਲੀਵਰੀ/ਰਿਟਰਨ 'ਤੇ 2 ਫਰੰਟ ਤੇ ਬੈਕ)</b> ਲਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਗਾਹਕ ਦੇ ਸਾਹਮਣੇ ਨੰਬਰ ਵਾਲੇ ਟੈਂਪਰ-ਪਰੂਫ਼ ਸੁਰੱਖਿਆ ਪਾਊਚ (<b>Seal ID</b>) ਵਿੱਚ ਸੀਲ ਕੀਤਾ ਜਾਂਦਾ ਹੈ (ਬੰਦ/ਲੌਕ ਫ਼ੋਨ ਦੇ ਖਾਲੀ ਬੈਕ ਪੈਨਲ 'ਤੇ ਨਾਨ-ਰੈਜ਼ੀਡਿਊ <b>FF-XXX</b> ਟੈਗ; ਬੈਕ ਕਵਰ ਘਰ ਰੱਖੋ)। ਡਿਲੀਵਰੀ ਸਮੇਂ ਗਾਹਕ ਨੂੰ ਰਾਈਡਰ ਦੇ ਸਾਹਮਣੇ ਪਾਊਚ ਸੀਲ ਦੀ ਜਾਂਚ ਕਰਕੇ ਅਤੇ ਫ਼ੋਨ ਅਨਲੌਕ ਕਰਕੇ ਡਿਸਪਲੇਅ, ਟੱਚ, <b>ਨੈੱਟਵਰਕ ਸਿਗਨਲ</b>, ਕੈਮਰਾ ਅਤੇ ਸਪੀਕਰ ਦੀ ਖ਼ੁਦ ਜਾਂਚ ਕਰਨੀ ਲਾਜ਼ਮੀ ਹੈ <b>4-ਅੰਕਾਂ ਦਾ ਡਿਲੀਵਰੀ ਵੈਰੀਫਿਕੇਸ਼ਨ ਕੋਡ ਸਾਂਝਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ</b>। ਜੇਕਰ ਲੌਕ ਡਿਵਾਈਸ 'ਤੇ ਸੈਲਫ਼-ਟੈਸਟ ਦੌਰਾਨ ਕੋਈ ਅਸੰਬੰਧਤ ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਡ੍ਰੌਪ ਨੁਕਸ (ਜਿਵੇਂ ਕੈਮਰਾ ਜਾਂ ਨੈੱਟਵਰਕ ਫੇਲ ਹੋਣਾ) ਸਾਹਮਣੇ ਆਉਂਦਾ ਹੈ, ਤਾਂ ਉਸ ਲਈ ਵੱਖਰਾ ਐਸਟੀਮੇਟ ਲੱਗੇਗਾ ਅਤੇ ਇਸ ਨਾਲ ਪੂਰੀ ਕੀਤੀ ਮਨਜ਼ੂਰ ਰਿਪੇਅਰ ਅਯੋਗ ਨਹੀਂ ਹੋਵੇਗੀ। ਕੋਡ ਸਾਂਝਾ ਕਰਨ ਨਾਲ ਸੰਤੋਖਜਨਕ ਹੈਂਡਓਵਰ ਦੀ ਪੁਸ਼ਟੀ ਹੁੰਦੀ ਹੈ ਅਤੇ ਬਾਹਰੀ ਨੁਕਸਾਨ ਦੇ ਦਾਅਵੇ ਬੰਦ ਹੋ ਜਾਂਦੇ ਹਨ।</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">5. ਕੋਟੇਸ਼ਨ ਮਨਜ਼ੂਰੀ, ₹0 ਮੁਫ਼ਤ ਵਾਪਸੀ (4-ਫ਼ੋਟੋ ਸਬੂਤ ਸਮੇਤ) ਅਤੇ 15-ਦਿਨ ਦੀ Bailment ਨੀਤੀ</div>
@@ -1368,21 +1406,21 @@
             </div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">6. ਸਮਾਰਟ ਮਲਟੀ-ਸ਼ਾਪ ਸਪਲਿਟ, ਅਧਿਕਾਰਤ ਪੇਮੈਂਟ ਅਤੇ 12-ਅੰਕਾਂ ਦਾ UTR ਐਂਟੀ-ਫਰਾਡ ਨਿਯਮ</div>
-              <p>ਵੱਖ-ਵੱਖ ਦੁਕਾਨਾਂ ਤੋਂ ਰਿਪੇਅਰ ਅਤੇ ਐਕਸੈਸਰੀ ਚੁਣਨ 'ਤੇ ਸਿਸਟਮ ਆਪਣੇ-ਆਪ ਵੱਖਰੇ ਆਰਡਰ ਬਣਾ ਦੇਵੇਗਾ; ਭੁਗਤਾਨ ਸਿਰਫ਼ ਅਧਿਕਾਰਤ ਕੰਪਨੀ UPI QR/VPA ਜਾਂ <b>₹5,000</b> ਤੱਕ ਦਰਜ COD ਰਾਹੀਂ ਹੀ ਮੰਨਣਯੋਗ ਹੈ; ਗਲਤ ਜਾਂ ਡੁਪਲੀਕੇਟ 12-ਅੰਕਾਂ ਦਾ UTR ਨੰਬਰ ਦਰਜ ਕਰਨ 'ਤੇ ਆਰਡਰ ਰੋਕਣ, ਵਾਰੰਟੀ ਰੱਦ ਕਰਨ ਅਤੇ ਕਾਨੂੰਨੀ ਰਿਕਵਰੀ ਦਾ ਪੂਰਾ ਅਧਿਕਾਰ ਹੋਵੇਗਾ।</p>
+              <p>ਵੱਖ-ਵੱਖ ਦੁਕਾਨਾਂ ਤੋਂ ਰਿਪੇਅਰ ਅਤੇ ਐਕਸੈਸਰੀ ਚੁਣਨ 'ਤੇ ਸਿਸਟਮ ਆਪਣੇ-ਆਪ ਵੱਖਰੇ ਆਰਡਰ ਬਣਾ ਦੇਵੇਗਾ; ਭੁਗਤਾਨ ਸਿਰਫ਼ ਅਧਿਕਾਰਤ ਕੰਪਨੀ UPI QR/VPA ਜਾਂ <b>₹5,000</b> ਤੱਕ ਦਰਜ COD ਰਾਹੀਂ ਹੀ ਮੰਨਣਯੋਗ ਹੈ; ਆਨਲਾਈਨ UPI ਭੁਗਤਾਨ 12-ਅੰਕਾਂ ਦੇ ਬੈਂਕ/UPI UTR ਦੇ ਅਸਲੀ ਬੈਂਕ ਕ੍ਰੈਡਿਟ ਨਾਲ ਮਿਲਣ ਤੱਕ Pending Verification ਰਹੇਗਾ; ਗਲਤ ਜਾਂ ਡੁਪਲੀਕੇਟ UTR ਦਰਜ ਕਰਨ 'ਤੇ ਆਰਡਰ ਰੋਕਣ, ਵਾਰੰਟੀ ਰੱਦ ਕਰਨ ਅਤੇ ਕਾਨੂੰਨੀ ਰਿਕਵਰੀ ਦਾ ਪੂਰਾ ਅਧਿਕਾਰ ਹੋਵੇਗਾ।</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
-              <div class="font-black text-[#0F172A]">7. ਪਾਰਟ-ਟੀਅਰ ਸੀਮਤ ਵਾਰੰਟੀ, ਸ਼ਰਤਾਂ ਅਤੇ ਪੁਰਾਣੇ ਪਾਰਟ ਦੀ ਵਾਪਸੀ</div>
-              <p><b>Original/OEM</b> ਪਾਰਟਸ 'ਤੇ <b>3 ਮਹੀਨੇ</b> ਅਤੇ <b>First Copy / Compatible</b> ਪਾਰਟਸ 'ਤੇ <b>15 ਦਿਨਾਂ</b> ਦੀ ਸੀਮਤ ਵਾਰੰਟੀ ਹੈ (ਐਕਸੈਸਰੀਜ਼ 'ਤੇ 7 ਦਿਨ ਤੋਂ 3 ਮਹੀਨੇ); ਡਿੱਗਣ, ਦਬਾਅ ਨਾਲ ਟੁੱਟਣ, ਪਾਣੀ ਜਾਣ ਜਾਂ ਬਾਹਰੋਂ ਖੁਲ੍ਹਵਾਉਣ 'ਤੇ ਵਾਰੰਟੀ ਤੁਰੰਤ ਖਤਮ ਹੋ ਜਾਵੇਗੀ; ਬੁਕਿੰਗ ਸਮੇਂ ਚੁਣਨ 'ਤੇ ਬਦਲਿਆ ਹੋਇਆ ਪੁਰਾਣਾ ਪਾਰਟ ਵਾਪਸ ਕੀਤਾ ਜਾਵੇਗਾ।</p>
+              <div class="font-black text-[#0F172A]">7. ਪਾਰਟ-ਟੀਅਰ ਸੀਮਤ ਵਾਰੰਟੀ, ਕੰਪੈਟੀਬਲ ਡਿਸਪਲੇਅ ਛੋਟਾਂ ਅਤੇ ਪੁਰਾਣੇ ਪਾਰਟ ਦੀ ਵਾਪਸੀ</div>
+              <p><b>Original/OEM</b> ਪਾਰਟਸ 'ਤੇ <b>3 ਮਹੀਨੇ</b> ਅਤੇ <b>First Copy / High-Grade Compatible</b> ਪਾਰਟਸ 'ਤੇ <b>15 ਦਿਨਾਂ</b> ਦੀ ਸੀਮਤ ਵਾਰੰਟੀ ਹੈ (ਐਕਸੈਸਰੀਜ਼ 'ਤੇ ਲਿਸਟਿੰਗ/ਇਨਵੌਇਸ ਅਨੁਸਾਰ 7 ਦਿਨ ਤੋਂ 3 ਮਹੀਨੇ); ਡਿੱਗਣ, ਦਬਾਅ ਨਾਲ ਟੁੱਟਣ, ਪਾਣੀ ਜਾਣ ਜਾਂ ਬਾਹਰੋਂ ਖੁਲ੍ਹਵਾਉਣ 'ਤੇ ਵਾਰੰਟੀ ਤੁਰੰਤ ਖ਼ਤਮ ਹੋ ਜਾਵੇਗੀ; ਬੁਕਿੰਗ ਸਮੇਂ ਚੁਣਨ 'ਤੇ ਬਦਲਿਆ ਹੋਇਆ ਪੁਰਾਣਾ ਪਾਰਟ ਵਾਪਸ ਕੀਤਾ ਜਾਵੇਗਾ (ਜੇ ਐਕਸਚੇਂਜ ਛੋਟ ਨਾ ਲਈ ਹੋਵੇ)। ਸੈਮਸੰਗ (Samsung) ਅਤੇ ਹੋਰ OLED/AMOLED ਡਿਵਾਈਸਾਂ ਲਈ First Copy / Compatible ਡਿਸਪਲੇਅ ਪੈਨਲਾਂ ਵਿੱਚ ਇਨ-ਡਿਸਪਲੇਅ ਫਿੰਗਰਪ੍ਰਿੰਟ (ਬਾਇਓਮੈਟ੍ਰਿਕਸ), ਫੈਕਟਰੀ-ਪੱਧਰ ਦੀ ਬ੍ਰਾਈਟਨੈੱਸ ਜਾਂ ਰਿਫਰੈੱਸ਼ ਰੇਟ, ਅਤੇ ਭਵਿੱਖ ਦੇ OS/ਸਾਫਟਵੇਅਰ ਅਪਡੇਟਸ ਨਾਲ ਅਨੁਕੂਲਤਾ (compatibility) ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ। ਕਿਸੇ ਵੀ ਤਰ੍ਹਾਂ ਦੇ ਪ੍ਰੈਸ਼ਰ ਸਪੌਟ, ਅੰਦਰੂਨੀ ਇੰਕ ਬਲੀਡ (ਸਿਆਹੀ ਫੈਲਣਾ), ਡਿੱਗਣ/ਸੱਟ ਲੱਗਣ (drop/impact) ਜਾਂ ਪਾਣੀ/ਨਮੀ (liquid ingress) ਜਾਣ 'ਤੇ ਵਾਰੰਟੀ ਤੁਰੰਤ ਖ਼ਤਮ ਹੋ ਜਾਵੇਗੀ।</p>
             </div>
             <div class="rounded-2xl bg-rose-50/70 border border-rose-200 p-3 space-y-1">
               <div class="font-black text-rose-900">8. ਐਂਟੀ-ਪੋਚਿੰਗ ਅਤੇ ਸਿੱਧੇ ਬਾਹਰੀ ਲੈਣ-ਦੇਣ ਦੀ ਮਨਾਹੀ</div>
-              <p>ਸਾਰੇ ਕੋਟੇਸ਼ਨ, ਮਨਜ਼ੂਰੀਆਂ ਅਤੇ ਭੁਗਤਾਨ ਸਿਰਫ਼ <b>topintownfonefixer.in</b> ਜਾਂ ਹੈਲਪਲਾਈਨ <b>8847483009</b> ਰਾਹੀਂ ਹੀ ਮੰਨਣਯੋਗ ਹਨ; ਰਾਈਡਰ ਜਾਂ ਦੁਕਾਨਦਾਰ ਨਾਲ ਐਪ ਤੋਂ ਬਾਹਰ ਸਿੱਧਾ ਲੈਣ-ਦੇਣ ਕਰਨ 'ਤੇ ਸਾਰੀ ਵਾਰੰਟੀ ਅਤੇ ਸੁਰੱਖਿਆ ਖਤਮ ਹੋ ਜਾਵੇਗੀ।</p>
+              <p>ਸਾਰੇ ਕੋਟੇਸ਼ਨ, ਮਨਜ਼ੂਰੀਆਂ ਅਤੇ ਭੁਗਤਾਨ ਸਿਰਫ਼ <b>topintownfonefixer.in</b> ਜਾਂ ਹੈਲਪਲਾਈਨ <b>+91-8847483009</b> ਰਾਹੀਂ ਹੀ ਮੰਨਣਯੋਗ ਹਨ; ਰਾਈਡਰ ਜਾਂ ਦੁਕਾਨਦਾਰ ਨਾਲ ਐਪ ਤੋਂ ਬਾਹਰ ਸਿੱਧਾ ਲੈਣ-ਦੇਣ ਕਰਨ 'ਤੇ ਸਾਰੀ ਵਾਰੰਟੀ ਅਤੇ ਸੁਰੱਖਿਆ ਖ਼ਤਮ ਹੋ ਜਾਵੇਗੀ।</p>
             </div>`
         }
       },
       privacy: {
         en: {
-          title: "2. Privacy Policy — DPDP Act, 2023 Compliant (V10.12.08)",
+          title: `2. Privacy Policy — DPDP Act, 2023 Compliant (${TERMS_VERSION})`,
           html: `
             <div class="text-[11px] font-bold text-emerald-700 mb-1">Digital Personal Data Protection (DPDP) Act, 2023 &amp; IT Act, 2000 Compliant</div>
             <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-3 space-y-1">
@@ -1403,7 +1441,7 @@
             </div>`
         },
         hi: {
-          title: "2. गोपनीयता नीति — DPDP Act, 2023 अनुरूप (V10.12.08)",
+          title: `2. गोपनीयता नीति — DPDP Act, 2023 अनुरूप (${TERMS_VERSION})`,
           html: `
             <div class="text-[11px] font-bold text-emerald-700 mb-1">डिजिटल पर्सनल डेटा प्रोटेक्शन (DPDP) एक्ट, 2023 एवं IT एक्ट, 2000 अनुरूप</div>
             <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-3 space-y-1">
@@ -1424,7 +1462,7 @@
             </div>`
         },
         pa: {
-          title: "2. ਗੋਪਨੀਯਤਾ ਨੀਤੀ — DPDP Act, 2023 ਅਨੁਸਾਰ (V10.12.08)",
+          title: `2. ਗੋਪਨੀਯਤਾ ਨੀਤੀ — DPDP Act, 2023 ਅਨੁਸਾਰ (${TERMS_VERSION})`,
           html: `
             <div class="text-[11px] font-bold text-emerald-700 mb-1">Digital Personal Data Protection (DPDP) Act, 2023 ਅਤੇ IT Act, 2000 ਅਨੁਸਾਰ</div>
             <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-3 space-y-1">
@@ -1447,9 +1485,9 @@
       },
       rider: {
         en: {
-          title: "Delivery Partner (Rider) Terms, Conditions & SLA (V10.17)",
+          title: `Delivery Partner (Rider) Terms, Conditions & SLA (${TERMS_VERSION})`,
           html: `
-            <div class="text-[11px] font-bold text-[#2563EB] mb-1">DELIVERY PARTNER TERMS &amp; SLA (V10.17 — IT ACT 2000 &amp; DPDP ACT 2023 COMPLIANT) • Nabha, District Patiala, Punjab</div>
+            <div class="text-[11px] font-bold text-[#2563EB] mb-1">DELIVERY PARTNER TERMS &amp; SLA (${TERMS_VERSION} — IT ACT 2000 &amp; DPDP ACT 2023 COMPLIANT) • Nabha, District Patiala, Punjab</div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">1. Minimum 10+2 Qualification, Basic KYC &amp; Trilingual Literacy Declaration</div>
               <p>Class 12 (10+2) pass, genuine identity &amp; Nabha residential address verification, and full comprehension of all terms in English, Hindi, and/or Punjabi.</p>
@@ -1489,12 +1527,16 @@
             <div class="rounded-2xl bg-amber-50 border border-amber-300 p-3 space-y-1 text-amber-950">
               <div class="font-black text-amber-900">10. Strict Service Level Agreement (SLA) — Timelines, Auto-Reassignment, Cooldown &amp; Breach Policy</div>
               <p><b>(a) 2-Minute Acceptance Window:</b> Accept or decline assigned orders within <b>2 minutes</b>; unanswered requests auto-reassign to the next online rider and trigger a <b>5-minute dispatch cooldown</b>. <b>(b) 30-Minute Doorstep Pickup SLA:</b> Reach the customer within <b>30 minutes</b> of acceptance (Nabha limits) and complete Seal ID + 2-photo pickup. <b>(c) 20-Minute Shop Handover SLA:</b> Deliver sealed devices to the assigned repair shop within <b>20 minutes</b> of pickup. <b>(d) 30-Minute Return / Accessory Delivery SLA:</b> Complete return or Accessory-Only delivery within <b>30 minutes</b> of dispatch readiness. <b>(e) SLA Breach &amp; Strike Policy:</b> Unexcused delays log an SLA strike (<b>3 strikes = temporary suspension / dispatch de-prioritization</b>); deliberate holding of a picked-up phone triggers immediate suspension and legal recovery under Clause 4.</p>
+            </div>
+            <div class="rounded-2xl bg-rose-50 border border-rose-300 p-3 space-y-1 text-rose-950">
+              <div class="font-black text-rose-900">11. Anti-Fraud, Fake Return Loops &amp; Collusion Policy</div>
+              <p>Creating or facilitating fake orders using personal, family, or acquaintance phone numbers, intentionally triggering quote rejections (&ldquo;Quote Declined&rdquo; / &ldquo;Unrepairable&rdquo;) to claim ₹0-return pickup/drop payouts, or colluding with any shopkeeper or customer is strictly prohibited. All ₹0-return payouts undergo a <b>T+1 (next-day 8:00 PM IST) Admin audit</b> and are subject to a daily cap (auto-hold beyond <b>2 returns/day</b>). If fraud or self-booking is detected via OTP, phone, GPS geotag, or Seal ID audit, the company reserves the right to forfeit the order payout (<b>₹0</b>), recover previously paid amounts from future settlements, and permanently terminate the rider account.</p>
             </div>`
         },
         hi: {
-          title: "डिलीवरी पार्टनर (राइडर) नियम, शर्तें एवं SLA (V10.17)",
+          title: `डिलीवरी पार्टनर (राइडर) नियम, शर्तें एवं SLA (${TERMS_VERSION})`,
           html: `
-            <div class="text-[11px] font-bold text-[#2563EB] mb-1">डिलीवरी पार्टनर नियम एवं SLA (V10.17 — IT Act 2000 एवं DPDP Act 2023 अनुरूप) • नाभा, जिला पटियाला, पंजाब</div>
+            <div class="text-[11px] font-bold text-[#2563EB] mb-1">डिलीवरी पार्टनर नियम एवं SLA (${TERMS_VERSION} — IT Act 2000 एवं DPDP Act 2023 अनुरूप) • नाभा, जिला पटियाला, पंजाब</div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">1. न्यूनतम 10+2 योग्यता, बेसिक KYC एवं त्रिभाषी साक्षरता घोषणा</div>
               <p>कक्षा 12 (10+2) उत्तीर्ण, सही पहचान व नाभा निवास सत्यापन, तथा अंग्रेजी, हिंदी और/या पंजाबी में सभी नियम पूरी तरह समझने की घोषणा।</p>
@@ -1534,12 +1576,16 @@
             <div class="rounded-2xl bg-amber-50 border border-amber-300 p-3 space-y-1 text-amber-950">
               <div class="font-black text-amber-900">10. सख्त सर्विस लेवल एग्रीमेंट (SLA) — समय-सीमा, ऑटो-रीअसाइनमेंट, कूलडाउन एवं उल्लंघन नीति</div>
               <p><b>(a) 2-मिनट एक्सेप्टेंस विंडो:</b> असाइन ऑर्डर <b>2 मिनट</b> में स्वीकार/अस्वीकार करें; टाइमआउट या रिजेक्ट पर ऑर्डर अगले राइडर को चला जाएगा और <b>5 मिनट का कूलडाउन</b> लगेगा। <b>(b) 30-मिनट डोरस्टेप पिकअप SLA:</b> स्वीकृति के <b>30 मिनट</b> के भीतर ग्राहक तक पहुँचकर Seal ID + 2-फोटो पिकअप पूरा करें। <b>(c) 20-मिनट शॉप हैंडओवर SLA:</b> पिकअप के <b>20 मिनट</b> के अंदर सील्ड फोन शॉप पर सौंपें। <b>(d) 30-मिनट रिटर्न/एक्सेसरी डिलीवरी SLA:</b> रेडी होने के <b>30 मिनट</b> में डिलीवरी पूरी करें। <b>(e) SLA उल्लंघन नीति:</b> अनावश्यक देरी पर स्ट्राइक दर्ज होगी (<b>3 स्ट्राइक = अस्थायी निलंबन</b>); पिकअप के बाद जानबूझकर फोन रोकने पर क्लॉज़ 4 के तहत तत्काल निलंबन व कानूनी कार्रवाई होगी।</p>
+            </div>
+            <div class="rounded-2xl bg-rose-50 border border-rose-300 p-3 space-y-1 text-rose-950">
+              <div class="font-black text-rose-900">11. एंटी-फ़्रॉड, फ़र्ज़ी रिटर्न लूप एवं मिलीभगत निषेध नीति</div>
+              <p>अपने व्यक्तिगत, पारिवारिक या परिचितों के मोबाइल नंबर से फ़र्ज़ी ऑर्डर बुक करना, ₹0 रिटर्न पिकअप/ड्रॉप शुल्क का अनुचित लाभ लेने के लिए जानबूझकर कोटेशन अस्वीकार करवाना (&ldquo;Quote Declined&rdquo; / &ldquo;Unrepairable&rdquo;), या किसी दुकानदार/ग्राहक के साथ मिलीभगत करना सख़्त वर्जित है। सभी ₹0 रिटर्न पेआउट <b>&ldquo;T+1&rdquo; (अगले दिन शाम 8:00 बजे IST)</b> Admin ऑडिट के बाद ही जारी होंगे और एक दिन में <b>2 से अधिक रिटर्न</b> होने पर भुगतान स्वतः होल्ड हो जाएगा। OTP, फ़ोन नंबर, GPS जियोटैग या Seal ID ऑडिट में फ़र्ज़ीवाड़ा पाए जाने पर कंपनी को संबंधित ऑर्डर का पेआउट जब्त (<b>₹0</b>) करने, पूर्व में भुगतान की गई राशि को अगले सेटलमेंट से काटने और राइडर अकाउंट को स्थायी रूप से बंद करने का पूर्ण अधिकार होगा।</p>
             </div>`
         },
         pa: {
-          title: "ਡਿਲੀਵਰੀ ਪਾਰਟਨਰ (ਰਾਈਡਰ) ਨਿਯਮ, ਸ਼ਰਤਾਂ ਅਤੇ SLA (V10.17)",
+          title: `ਡਿਲੀਵਰੀ ਪਾਰਟਨਰ (ਰਾਈਡਰ) ਨਿਯਮ, ਸ਼ਰਤਾਂ ਅਤੇ SLA (${TERMS_VERSION})`,
           html: `
-            <div class="text-[11px] font-bold text-[#2563EB] mb-1">ਡਿਲੀਵਰੀ ਪਾਰਟਨਰ ਨਿਯਮ ਅਤੇ SLA (V10.17 — IT Act 2000 ਅਤੇ DPDP Act 2023 ਅਨੁਸਾਰ) • ਨਾਭਾ, ਜ਼ਿਲ੍ਹਾ ਪਟਿਆਲਾ, ਪੰਜਾਬ</div>
+            <div class="text-[11px] font-bold text-[#2563EB] mb-1">ਡਿਲੀਵਰੀ ਪਾਰਟਨਰ ਨਿਯਮ ਅਤੇ SLA (${TERMS_VERSION} — IT Act 2000 ਅਤੇ DPDP Act 2023 ਅਨੁਸਾਰ) • ਨਾਭਾ, ਜ਼ਿਲ੍ਹਾ ਪਟਿਆਲਾ, ਪੰਜਾਬ</div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">1. ਘੱਟੋ-ਘੱਟ 10+2 ਯੋਗਤਾ, ਬੇਸਿਕ KYC ਅਤੇ English / हिन्दी / ਪੰਜਾਬੀ ਵਿੱਚ ਨਿਯਮ ਸਮਝਣ ਦੀ ਘੋਸ਼ਣਾ</div>
               <p>12ਵੀਂ (10+2) ਪਾਸ, ਅਸਲੀ ਪਛਾਣ ਪੱਤਰ ਅਤੇ ਨਾਭਾ ਰਿਹਾਇਸ਼ੀ ਪਤੇ ਦੀ ਤਸਦੀਕ, ਅਤੇ English, हिन्दी ਅਤੇ/ਜਾਂ ਪੰਜਾਬੀ ਵਿੱਚ ਸਾਰੇ ਨਿਯਮਾਂ ਦੀ ਪੂਰੀ ਸਮਝ ਦੀ ਘੋਸ਼ਣਾ।</p>
@@ -1579,14 +1625,18 @@
             <div class="rounded-2xl bg-amber-50 border border-amber-300 p-3 space-y-1 text-amber-950">
               <div class="font-black text-amber-900">10. ਸਖ਼ਤ ਸਰਵਿਸ ਲੈਵਲ ਐਗਰੀਮੈਂਟ (SLA) — ਸਮਾਂ-ਸੀਮਾ, ਆਟੋ-ਰੀਅਸਾਈਨਮੈਂਟ, ਕੂਲਡਾਊਨ ਅਤੇ ਉਲੰਘਣਾ ਨੀਤੀ</div>
               <p><b>(a) 2-ਮਿੰਟ ਸਵੀਕਾਰ ਵਿੰਡੋ:</b> ਅਸਾਈਨ ਆਰਡਰ <b>2 ਮਿੰਟ</b> ਵਿੱਚ ਸਵੀਕਾਰ/ਰੱਦ ਕਰੋ; ਟਾਈਮਆਊਟ ਜਾਂ ਰੱਦ ਕਰਨ 'ਤੇ ਆਰਡਰ ਅਗਲੇ ਰਾਈਡਰ ਨੂੰ ਜਾਵੇਗਾ ਅਤੇ <b>5 ਮਿੰਟ ਦਾ ਕੂਲਡਾਊਨ</b> ਲੱਗੇਗਾ। <b>(b) 30-ਮਿੰਟ ਡੋਰਸਟੈਪ ਪਿੱਕ-ਅੱਪ SLA:</b> ਸਵੀਕਾਰ ਕਰਨ ਤੋਂ <b>30 ਮਿੰਟ</b> ਅੰਦਰ ਗਾਹਕ ਕੋਲ ਪਹੁੰਚ ਕੇ Seal ID + 2-ਫ਼ੋਟੋ ਪਿੱਕ-ਅੱਪ ਪੂਰਾ ਕਰੋ। <b>(c) 20-ਮਿੰਟ ਦੁਕਾਨ ਹੈਂਡਓਵਰ SLA:</b> ਪਿੱਕ-ਅੱਪ ਤੋਂ <b>20 ਮਿੰਟ</b> ਅੰਦਰ ਸੀਲਡ ਫ਼ੋਨ ਦੁਕਾਨ 'ਤੇ ਸੌਂਪੋ। <b>(d) 30-ਮਿੰਟ ਰਿਟਰਨ/ਐਕਸੈਸਰੀ ਡਿਲੀਵਰੀ SLA:</b> ਤਿਆਰ ਹੋਣ ਤੋਂ <b>30 ਮਿੰਟ</b> ਅੰਦਰ ਡਿਲੀਵਰੀ ਪੂਰੀ ਕਰੋ। <b>(e) SLA ਉਲੰਘਣਾ ਨੀਤੀ:</b> ਬਿਨਾਂ ਕਾਰਨ ਦੇਰੀ 'ਤੇ ਸਟ੍ਰਾਈਕ ਦਰਜ ਹੋਵੇਗੀ (<b>3 ਸਟ੍ਰਾਈਕ = ਅਸਥਾਈ ਸਸਪੈਂਸ਼ਨ</b>); ਪਿੱਕ-ਅੱਪ ਤੋਂ ਬਾਅਦ ਜਾਣਬੁੱਝ ਕੇ ਫ਼ੋਨ ਰੋਕਣ 'ਤੇ ਕਲਾਜ਼ 4 ਤਹਿਤ ਤੁਰੰਤ ਸਸਪੈਂਸ਼ਨ ਤੇ ਕਾਨੂੰਨੀ ਕਾਰਵਾਈ ਹੋਵੇਗੀ।</p>
+            </div>
+            <div class="rounded-2xl bg-rose-50 border border-rose-300 p-3 space-y-1 text-rose-950">
+              <div class="font-black text-rose-900">11. ਐਂਟੀ-ਫਰਾਡ, ਫ਼ਰਜ਼ੀ ਰਿਟਰਨ ਲੂਪ ਅਤੇ ਮਿਲੀਭਗਤ ਰੋਕ ਨੀਤੀ</div>
+              <p>ਆਪਣੇ ਨਿੱਜੀ, ਪਰਿਵਾਰਕ ਜਾਂ ਜਾਣ-ਪਛਾਣ ਵਾਲਿਆਂ ਦੇ ਮੋਬਾਈਲ ਨੰਬਰ ਤੋਂ ਫ਼ਰਜ਼ੀ ਆਰਡਰ ਬੁੱਕ ਕਰਨਾ, ₹0 ਰਿਟਰਨ ਪਿਕਅੱਪ/ਡ੍ਰੌਪ ਫ਼ੀਸ ਦਾ ਗ਼ਲਤ ਫ਼ਾਇਦਾ ਲੈਣ ਲਈ ਜਾਣਬੁੱਝ ਕੇ ਕੋਟੇਸ਼ਨ ਰੱਦ ਕਰਵਾਉਣਾ (&ldquo;Quote Declined&rdquo; / &ldquo;Unrepairable&rdquo;), ਜਾਂ ਕਿਸੇ ਦੁਕਾਨਦਾਰ/ਗਾਹਕ ਨਾਲ ਮਿਲੀਭਗਤ ਕਰਨਾ ਸਖ਼ਤ ਮਨ੍ਹਾ ਹੈ। ਸਾਰੇ ₹0 ਰਿਟਰਨ ਪੇਆਊਟ <b>&ldquo;T+1&rdquo; (ਅਗਲੇ ਦਿਨ ਸ਼ਾਮ 8:00 ਵਜੇ IST)</b> Admin ਆਡਿਟ ਤੋਂ ਬਾਅਦ ਹੀ ਜਾਰੀ ਹੋਣਗੇ ਅਤੇ ਇੱਕ ਦਿਨ ਵਿੱਚ <b>2 ਤੋਂ ਵੱਧ ਰਿਟਰਨ</b> ਹੋਣ 'ਤੇ ਭੁਗਤਾਨ ਆਪਣੇ-ਆਪ ਹੋਲਡ ਹੋ ਜਾਵੇਗਾ। OTP, ਫ਼ੋਨ ਨੰਬਰ, GPS ਜੀਓਟੈਗ ਜਾਂ Seal ID ਆਡਿਟ ਵਿੱਚ ਧੋਖਾਧੜੀ ਫੜੇ ਜਾਣ 'ਤੇ ਕੰਪਨੀ ਨੂੰ ਸਬੰਧਤ ਆਰਡਰ ਦਾ ਪੇਆਊਟ ਜ਼ਬਤ (<b>₹0</b>) ਕਰਨ, ਪਹਿਲਾਂ ਦਿੱਤੀ ਗਈ ਰਕਮ ਅਗਲੇ ਸੈਟਲਮੈਂਟ ਵਿੱਚੋਂ ਕੱਟਣ ਅਤੇ ਰਾਈਡਰ ਅਕਾਊਂਟ ਨੂੰ ਪੱਕੇ ਤੌਰ 'ਤੇ ਬੰਦ ਕਰਨ ਦਾ ਪੂਰਾ ਅਧਿਕਾਰ ਹੋਵੇਗਾ।</p>
             </div>`
         }
       },
       shopkeeper: {
         en: {
-          title: "Shopkeeper Partner Terms, Conditions & SLA (V10.17)",
+          title: `Shopkeeper Partner Terms, Conditions & SLA (${TERMS_VERSION})`,
           html: `
-            <div class="text-[11px] font-bold text-[#2563EB] mb-1">SHOPKEEPER PARTNER TERMS &amp; SLA (V10.17 — IT ACT 2000 &amp; DPDP ACT 2023 COMPLIANT) • Nabha, District Patiala, Punjab</div>
+            <div class="text-[11px] font-bold text-[#2563EB] mb-1">SHOPKEEPER PARTNER TERMS &amp; SLA (${TERMS_VERSION} — IT ACT 2000 &amp; DPDP ACT 2023 COMPLIANT) • Nabha, District Patiala, Punjab</div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">1. Independent Partner Status, Pricing, Part Authenticity &amp; Tiered Warranty Liability</div>
               <p>Independent business entity setting own repair rates; must disclose <b>Original / OEM (3-Month limited warranty)</b> vs. <b>First Copy / High-Grade Compatible (15-Day limited warranty; accessories 7 days to 3 months)</b> prior to quote approval; strictly prohibited from substituting compatible parts when OEM is billed; bears full financial and service liability for part defects and promised warranties.</p>
@@ -1622,12 +1672,16 @@
             <div class="rounded-2xl bg-amber-50 border border-amber-300 p-3 space-y-1 text-amber-950">
               <div class="font-black text-amber-900">9. Strict Service Level Agreement (SLA) — Diagnosis, Quote, Repair Turnaround &amp; Packing Timelines</div>
               <p><b>(a) 30-Minute Inspection &amp; Quote SLA:</b> Inspect sealed devices and submit the final itemized quote within <b>30 minutes</b> of verified rider handover (<b>AT_SHOP</b>). <b>(b) 2–4 Hour Standard Repair Turnaround SLA:</b> Complete standard screen, battery, charging port, mic, or speaker repairs within <b>2–4 hours</b> of customer <b>"Accept Price"</b> approval (same-day delivery target before <b>7:30 PM IST</b>; complex motherboard/IC repairs max <b>24–48 hours</b> with explicit customer &amp; Admin consent). <b>(c) 15-Minute Accessory Packing SLA:</b> Pack and mark standalone Accessory-Only orders <b>Shop Packed</b> within <b>15 minutes</b>. <b>(d) 30-Minute Unrepaired Return SLA:</b> Hand back quote-declined or unrepairable devices sealed and intact to the rider within <b>30 minutes</b> at <b>₹0 charge</b>. <b>(e) SLA Breach &amp; Routing Policy:</b> Repeated unexcused delays or unexplained device holds log an SLA strike (<b>3 strikes = priority-routing downgrade or account suspension</b> by Admin).</p>
+            </div>
+            <div class="rounded-2xl bg-rose-50 border border-rose-300 p-3 space-y-1 text-rose-950">
+              <div class="font-black text-rose-900">10. Anti-Fraud &amp; Fake/Dead-Phone Booking Prohibition</div>
+              <p>Booking fake, intentionally dead, or pre-known unrepairable phones through personal, family, staff, or acquaintance numbers to misuse the platform's ₹0 free-return policy or rider network is strictly prohibited. Repeated orders near the shop's GPS location, duplicate device/IMEI returns within <b>30 days</b>, or a high Unrepairable/Declined ratio (<b>above 35%</b>) will trigger an Admin audit. If misuse or collusion is confirmed, the company reserves the right to deduct the round-trip rider pickup/drop fee (<b>₹60 or applicable rate</b>) from the shopkeeper's settlement and permanently terminate the partner account for serious or repeated violations.</p>
             </div>`
         },
         hi: {
-          title: "शॉपकीपर पार्टनर नियम, शर्तें एवं SLA (V10.17)",
+          title: `शॉपकीपर पार्टनर नियम, शर्तें एवं SLA (${TERMS_VERSION})`,
           html: `
-            <div class="text-[11px] font-bold text-[#2563EB] mb-1">शॉपकीपर पार्टनर नियम एवं SLA (V10.17 — IT Act 2000 एवं DPDP Act 2023 अनुरूप) • नाभा, जिला पटियाला, पंजाब</div>
+            <div class="text-[11px] font-bold text-[#2563EB] mb-1">शॉपकीपर पार्टनर नियम एवं SLA (${TERMS_VERSION} — IT Act 2000 एवं DPDP Act 2023 अनुरूप) • नाभा, जिला पटियाला, पंजाब</div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">1. स्वतंत्र पार्टनर स्थिति, मूल्य निर्धारण, पार्ट प्रामाणिकता एवं टियर वारंटी देनदारी</div>
               <p>स्वतंत्र व्यवसाय इकाई जो अपने रिपेयर रेट तय करती है; कोट मंजूरी से पहले <b>Original / OEM (3 माह सीमित वारंटी)</b> बनाम <b>First Copy / Compatible (15 दिन सीमित वारंटी; एक्सेसरी 7 दिन से 3 माह)</b> स्पष्ट बताना अनिवार्य है; OEM बिल पर First Copy पार्ट लगाना सख्त मना है।</p>
@@ -1663,12 +1717,16 @@
             <div class="rounded-2xl bg-amber-50 border border-amber-300 p-3 space-y-1 text-amber-950">
               <div class="font-black text-amber-900">9. सख्त सर्विस लेवल एग्रीमेंट (SLA) — जांच, कोटेशन, रिपेयर समय-सीमा एवं पैकिंग नियम</div>
               <p><b>(a) 30-मिनट जांच व कोटेशन SLA:</b> राइडर से फोन प्राप्त होने (<b>AT_SHOP</b>) के <b>30 मिनट</b> के भीतर जांच कर अंतिम कोटेशन भेजें। <b>(b) 2–4 घंटे स्टैंडर्ड रिपेयर SLA:</b> ग्राहक के <b>"Accept Price"</b> के <b>2–4 घंटे</b> के भीतर स्क्रीन, बैटरी, चार्जिंग, माइक/स्पीकर रिपेयर पूरा करें (उसी दिन शाम <b>7:30 PM IST</b> से पहले डिलीवरी लक्ष्य; जटिल मदरबोर्ड/IC रिपेयर ग्राहक व Admin की सहमति से अधिकतम <b>24–48 घंटे</b>)। <b>(c) 15-मिनट एक्सेसरी पैकिंग SLA:</b> एक्सेसरी-ओनली ऑर्डर <b>15 मिनट</b> में पैक कर <b>Shop Packed</b> मार्क करें। <b>(d) 30-मिनट ₹0 रिटर्न SLA:</b> अस्वीकृत/अनरिपेयर्ड फोन <b>30 मिनट</b> के अंदर सुरक्षित सील कर <b>₹0 शुल्क</b> पर राइडर को लौटाएं। <b>(e) SLA उल्लंघन नीति:</b> बार-बार देरी पर स्ट्राइक दर्ज होगी (<b>3 स्ट्राइक = प्रायोरिटी राउटिंग डाउनग्रेड या अकाउंट निलंबन</b>)।</p>
+            </div>
+            <div class="rounded-2xl bg-rose-50 border border-rose-300 p-3 space-y-1 text-rose-950">
+              <div class="font-black text-rose-900">10. एंटी-फ़्रॉड एवं फ़र्ज़ी/डेड फोन बुकिंग निषेध (शॉपकीपर नीति)</div>
+              <p>किसी भी शॉपकीपर द्वारा अपने व्यक्तिगत, पारिवारिक, कर्मचारी या परिचितों के माध्यम से फ़र्ज़ी, जानबूझकर डेड (Dead) या पहले से अनुपयोगी (Unrepairable) फोन बुक करवाकर प्लेटफ़ॉर्म की ₹0 मुफ्त वापसी या राइडर नेटवर्क का दुरुपयोग करना सख़्त वर्जित है। शॉप की GPS लोकेशन के पास से बार-बार आने वाले ऑर्डर, <b>30 दिनों के भीतर</b> एक ही डिवाइस/IMEI के रिपीटेड रिटर्न, या किसी शॉप का उच्च Unrepairable/Declined अनुपात (<b>35% से अधिक</b>) Admin ऑडिट के अधीन होगा। दुरुपयोग या मिलीभगत पाए जाने पर उस ऑर्डर के राइडर पिकअप/ड्रॉप शुल्क (<b>₹60 या लागू दर</b>) की कटौती शॉपकीपर के सेटलमेंट से की जा सकेगी और गंभीर उल्लंघन पर पार्टनर अकाउंट स्थायी रूप से बंद किया जा सकता है।</p>
             </div>`
         },
         pa: {
-          title: "ਦੁਕਾਨਦਾਰ ਪਾਰਟਨਰ ਨਿਯਮ, ਸ਼ਰਤਾਂ ਅਤੇ SLA (V10.17)",
+          title: `ਦੁਕਾਨਦਾਰ ਪਾਰਟਨਰ ਨਿਯਮ, ਸ਼ਰਤਾਂ ਅਤੇ SLA (${TERMS_VERSION})`,
           html: `
-            <div class="text-[11px] font-bold text-[#2563EB] mb-1">ਦੁਕਾਨਦਾਰ ਪਾਰਟਨਰ ਨਿਯਮ ਅਤੇ SLA (V10.17 — IT Act 2000 ਅਤੇ DPDP Act 2023 ਅਨੁਸਾਰ) • ਨਾਭਾ, ਜ਼ਿਲ੍ਹਾ ਪਟਿਆਲਾ, ਪੰਜਾਬ</div>
+            <div class="text-[11px] font-bold text-[#2563EB] mb-1">ਦੁਕਾਨਦਾਰ ਪਾਰਟਨਰ ਨਿਯਮ ਅਤੇ SLA (${TERMS_VERSION} — IT Act 2000 ਅਤੇ DPDP Act 2023 ਅਨੁਸਾਰ) • ਨਾਭਾ, ਜ਼ਿਲ੍ਹਾ ਪਟਿਆਲਾ, ਪੰਜਾਬ</div>
             <div class="rounded-2xl bg-slate-50 border p-3 space-y-1">
               <div class="font-black text-[#0F172A]">1. ਸੁਤੰਤਰ ਪਾਰਟਨਰ ਸਥਿਤੀ, ਰੇਟ, ਪਾਰਟ ਪ੍ਰਮਾਣਿਕਤਾ ਅਤੇ ਟੀਅਰ ਵਾਰੰਟੀ ਜ਼ਿੰਮੇਵਾਰੀ</div>
               <p>ਸੁਤੰਤਰ ਕਾਰੋਬਾਰੀ ਇਕਾਈ ਜੋ ਆਪਣੇ ਰਿਪੇਅਰ ਰੇਟ ਤੈਅ ਕਰਦੀ ਹੈ; ਕੋਟੇਸ਼ਨ ਮਨਜ਼ੂਰੀ ਤੋਂ ਪਹਿਲਾਂ <b>Original / OEM (3 ਮਹੀਨੇ ਵਾਰੰਟੀ)</b> ਅਤੇ <b>First Copy (15 ਦਿਨ ਵਾਰੰਟੀ; ਐਕਸੈਸਰੀ 7 ਦਿਨ ਤੋਂ 3 ਮਹੀਨੇ)</b> ਸਪਸ਼ਟ ਦੱਸਣਾ ਲਾਜ਼ਮੀ ਹੈ; <b>OEM ਦਾ ਬਿੱਲ ਲੈ ਕੇ First Copy ਪਾਰਟ ਲਗਾਉਣਾ ਸਖ਼ਤ ਮਨ੍ਹਾ ਹੈ</b>।</p>
@@ -1704,6 +1762,10 @@
             <div class="rounded-2xl bg-amber-50 border border-amber-300 p-3 space-y-1 text-amber-950">
               <div class="font-black text-amber-900">9. ਸਖ਼ਤ ਸਰਵਿਸ ਲੈਵਲ ਐਗਰੀਮੈਂਟ (SLA) — ਜਾਂਚ, ਕੋਟੇਸ਼ਨ, ਰਿਪੇਅਰ ਸਮਾਂ-ਸੀਮਾ ਅਤੇ ਪੈਕਿੰਗ ਨਿਯਮ</div>
               <p><b>(a) 30-ਮਿੰਟ ਜਾਂਚ ਤੇ ਕੋਟੇਸ਼ਨ SLA:</b> ਰਾਈਡਰ ਤੋਂ ਫ਼ੋਨ ਮਿਲਣ (<b>AT_SHOP</b>) ਤੋਂ <b>30 ਮਿੰਟ</b> ਅੰਦਰ ਜਾਂਚ ਕਰਕੇ ਅੰਤਿਮ ਕੋਟੇਸ਼ਨ ਭੇਜੋ। <b>(b) 2–4 ਘੰਟੇ ਸਟੈਂਡਰਡ ਰਿਪੇਅਰ SLA:</b> ਗਾਹਕ ਵੱਲੋਂ <b>"Accept Price"</b> ਕਰਨ ਤੋਂ <b>2–4 ਘੰਟੇ</b> ਅੰਦਰ ਸਕ੍ਰੀਨ, ਬੈਟਰੀ, ਚਾਰਜਿੰਗ, ਮਾਈਕ/ਸਪੀਕਰ ਰਿਪੇਅਰ ਪੂਰੀ ਕਰੋ (ਉਸੇ ਦਿਨ ਸ਼ਾਮ <b>7:30 PM IST</b> ਤੋਂ ਪਹਿਲਾਂ ਡਿਲੀਵਰੀ ਟੀਚਾ; ਗੁੰਝਲਦਾਰ ਮਦਰਬੋਰਡ/IC ਰਿਪੇਅਰ ਗਾਹਕ ਤੇ ਐਡਮਿਨ ਦੀ ਸਹਿਮਤੀ ਨਾਲ ਵੱਧ ਤੋਂ ਵੱਧ <b>24–48 ਘੰਟੇ</b>)। <b>(c) 15-ਮਿੰਟ ਐਕਸੈਸਰੀ ਪੈਕਿੰਗ SLA:</b> ਐਕਸੈਸਰੀ-ਓਨਲੀ ਆਰਡਰ <b>15 ਮਿੰਟ</b> ਅੰਦਰ ਪੈਕ ਕਰਕੇ <b>Shop Packed</b> ਮਾਰਕ ਕਰੋ। <b>(d) 30-ਮਿੰਟ ₹0 ਰਿਟਰਨ SLA:</b> ਰੱਦ/ਅਣ-ਰਿਪੇਅਰ ਫ਼ੋਨ <b>30 ਮਿੰਟ</b> ਅੰਦਰ ਸੁਰੱਖਿਅਤ ਸੀਲ ਕਰਕੇ <b>₹0 ਚਾਰਜ</b> 'ਤੇ ਰਾਈਡਰ ਨੂੰ ਵਾਪਸ ਸੌਂਪੋ। <b>(e) SLA ਉਲੰਘਣਾ ਨੀਤੀ:</b> ਵਾਰ-ਵਾਰ ਦੇਰੀ 'ਤੇ ਸਟ੍ਰਾਈਕ ਦਰਜ ਹੋਵੇਗੀ (<b>3 ਸਟ੍ਰਾਈਕ = ਪ੍ਰਾਇਓਰਿਟੀ ਰਾਊਟਿੰਗ ਡਾਊਨਗ੍ਰੇਡ ਜਾਂ ਅਕਾਊਂਟ ਸਸਪੈਂਸ਼ਨ</b>)।</p>
+            </div>
+            <div class="rounded-2xl bg-rose-50 border border-rose-300 p-3 space-y-1 text-rose-950">
+              <div class="font-black text-rose-900">10. ਐਂਟੀ-ਫਰਾਡ ਅਤੇ ਫ਼ਰਜ਼ੀ/ਡੈੱਡ ਫ਼ੋਨ ਬੁਕਿੰਗ ਰੋਕ (ਦੁਕਾਨਦਾਰ ਨੀਤੀ)</div>
+              <p>ਕਿਸੇ ਵੀ ਦੁਕਾਨਦਾਰ ਵੱਲੋਂ ਆਪਣੇ ਨਿੱਜੀ, ਪਰਿਵਾਰਕ, ਸਟਾਫ਼ ਜਾਂ ਜਾਣ-ਪਛਾਣ ਵਾਲਿਆਂ ਰਾਹੀਂ ਫ਼ਰਜ਼ੀ, ਜਾਣਬੁੱਝ ਕੇ ਡੈੱਡ (Dead) ਜਾਂ ਪਹਿਲਾਂ ਤੋਂ ਖ਼ਰਾਬ (Unrepairable) ਫ਼ੋਨ ਬੁੱਕ ਕਰਵਾ ਕੇ ਪਲੇਟਫ਼ਾਰਮ ਦੀ ₹0 ਮੁਫ਼ਤ ਵਾਪਸੀ ਜਾਂ ਰਾਈਡਰ ਨੈੱਟਵਰਕ ਦੀ ਦੁਰਵਰਤੋਂ ਕਰਨਾ ਸਖ਼ਤ ਮਨ੍ਹਾ ਹੈ। ਦੁਕਾਨ ਦੀ GPS ਲੋਕੇਸ਼ਨ ਦੇ ਨੇੜਿਓਂ ਵਾਰ-ਵਾਰ ਆਉਣ ਵਾਲੇ ਆਰਡਰ, <b>30 ਦਿਨਾਂ ਦੇ ਅੰਦਰ</b> ਇੱਕ ਹੀ ਡਿਵਾਈਸ/IMEI ਦੇ ਰਿਪੀਟਿਡ ਰਿਟਰਨ, ਜਾਂ ਕਿਸੇ ਦੁਕਾਨ ਦਾ ਉੱਚ Unrepairable/Declined ਅਨੁਪਾਤ (<b>35% ਤੋਂ ਵੱਧ</b>) Admin ਆਡਿਟ ਦੇ ਅਧੀਨ ਹੋਵੇਗਾ। ਦੁਰਵਰਤੋਂ ਜਾਂ ਮਿਲੀਭਗਤ ਸਾਬਤ ਹੋਣ 'ਤੇ ਉਸ ਆਰਡਰ ਦੀ ਰਾਈਡਰ ਪਿਕਅੱਪ/ਡ੍ਰੌਪ ਫ਼ੀਸ (<b>₹60 ਜਾਂ ਲਾਗੂ ਦਰ</b>) ਦੀ ਕਟੌਤੀ ਦੁਕਾਨਦਾਰ ਦੇ ਸੈਟਲਮੈਂਟ ਵਿੱਚੋਂ ਕੀਤੀ ਜਾ ਸਕੇਗੀ ਅਤੇ ਗੰਭੀਰ ਉਲੰਘਣਾ 'ਤੇ ਪਾਰਟਨਰ ਅਕਾਊਂਟ ਪੱਕੇ ਤੌਰ 'ਤੇ ਬੰਦ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।</p>
             </div>`
         }
       }
@@ -1729,8 +1791,8 @@
       const PARTNER_LAYER1_RULES = {
         rider: {
           en: {
-            heading: "🛵 6 Simple Golden Rules & SLA for Riders (V10.17)",
-            accordionTitle: "📜 Read Full Legal Agreement & SLA (V10.17 — IT Act & DPDP Act Compliant) ▼",
+            heading: `🛵 6 Simple Golden Rules & SLA for Riders (${TERMS_VERSION})`,
+            accordionTitle: `📜 Read Full Legal Agreement & SLA (${TERMS_VERSION} — IT Act & DPDP Act Compliant) ▼`,
             rules: [
               "<b>1. Never Ask for Passwords or Touch Settings:</b> Keep Your Phone Locked — No Password Needed. Never demand customer PINs/passcodes, touch phone settings, or eject SIM trays.",
               "<b>2. Seal Pouch in Front of Customer &amp; Capture 4-Photo Geo-Tagged Proof:</b> Seal every phone in a numbered <b>Seal ID</b> pouch in front of the customer and take <b>4-Photo Geo-Tagged Proof</b> (2 Front &amp; Back at Pickup + 2 Front &amp; Back at Delivery/Return).",
@@ -1741,8 +1803,8 @@
             ]
           },
           hi: {
-            heading: "🛵 राइडर्स के लिए 6 आसान गोल्डन नियम एवं SLA (V10.17)",
-            accordionTitle: "📜 पूरा कानूनी समझौता व SLA पढ़ें (V10.17 — IT Act एवं DPDP Act अनुरूप) ▼",
+            heading: `🛵 राइडर्स के लिए 6 आसान गोल्डन नियम एवं SLA (${TERMS_VERSION})`,
+            accordionTitle: `📜 पूरा कानूनी समझौता व SLA पढ़ें (${TERMS_VERSION} — IT Act एवं DPDP Act अनुरूप) ▼`,
             rules: [
               "<b>1. कभी पासवर्ड न मांगें और सेटिंग्स न छुएं:</b> फोन लॉक रहने दें—कभी ग्राहक का PIN/पासकोड न मांगें, सेटिंग्स न छेड़ें और SIM ट्रे न निकालें।",
               "<b>2. ग्राहक के सामने पाउच सील करें और 4-फोटो जियोटैग प्रूफ लें:</b> नंबर वाले <b>Seal ID</b> पाउच में सील करें और <b>4-फोटो जियोटैग प्रूफ</b> (पिकअप पर 2 फ्रंट व बैक + डिलीवरी/रिटर्न पर 2 फ्रंट व बैक) लें।",
@@ -1753,8 +1815,8 @@
             ]
           },
           pa: {
-            heading: "🛵 ਰਾਈਡਰਾਂ ਲਈ 6 ਆਸਾਨ ਗੋਲਡਨ ਨਿਯਮ ਅਤੇ SLA (V10.17)",
-            accordionTitle: "📜 ਪੂਰਾ ਕਾਨੂੰਨੀ ਸਮਝੌਤਾ ਤੇ SLA ਪੜ੍ਹੋ (V10.17 — IT Act ਅਤੇ DPDP Act ਅਨੁਸਾਰ) ▼",
+            heading: `🛵 ਰਾਈਡਰਾਂ ਲਈ 6 ਆਸਾਨ ਗੋਲਡਨ ਨਿਯਮ ਅਤੇ SLA (${TERMS_VERSION})`,
+            accordionTitle: `📜 ਪੂਰਾ ਕਾਨੂੰਨੀ ਸਮਝੌਤਾ ਤੇ SLA ਪੜ੍ਹੋ (${TERMS_VERSION} — IT Act ਅਤੇ DPDP Act ਅਨੁਸਾਰ) ▼`,
             rules: [
               "<b>1. ਕਦੇ ਪਾਸਵਰਡ ਨਾ ਮੰਗੋ ਤੇ ਸੈਟਿੰਗਜ਼ ਨਾ ਛੂਹੋ:</b> ਫ਼ੋਨ ਲੌਕ ਰਹਿਣ ਦਿਓ—ਕਦੇ ਗਾਹਕ ਦਾ PIN/ਪਾਸਕੋਡ ਨਾ ਮੰਗੋ, ਸੈਟਿੰਗਜ਼ ਨਾ ਛੂਹੋ ਅਤੇ SIM ਟ੍ਰੇ ਨਾ ਕੱਢੋ।",
               "<b>2. ਗਾਹਕ ਦੇ ਸਾਹਮਣੇ ਪਾਊਚ ਸੀਲ ਕਰੋ ਅਤੇ 4-ਫ਼ੋਟੋ ਜੀਓ-ਟੈਗ ਸਬੂਤ ਲਓ:</b> ਨੰਬਰ ਵਾਲੇ <b>Seal ID</b> ਪਾਊਚ ਵਿੱਚ ਸੀਲ ਕਰੋ ਅਤੇ <b>4-ਫ਼ੋਟੋ ਜੀਓ-ਟੈਗ ਸਬੂਤ</b> (ਪਿੱਕ-ਅੱਪ 'ਤੇ 2 + ਡਿਲੀਵਰੀ/ਰਿਟਰਨ 'ਤੇ 2) ਖਿੱਚੋ।",
@@ -1767,8 +1829,8 @@
         },
         shopkeeper: {
           en: {
-            heading: "🏪 6 Simple Partner Rules & SLA for Shopkeepers (V10.17)",
-            accordionTitle: "📜 Read Full Legal Agreement & SLA (V10.17 — IT Act & DPDP Act Compliant) ▼",
+            heading: `🏪 6 Simple Partner Rules & SLA for Shopkeepers (${TERMS_VERSION})`,
+            accordionTitle: `📜 Read Full Legal Agreement & SLA (${TERMS_VERSION} — IT Act & DPDP Act Compliant) ▼`,
             rules: [
               "<b>1. Guaranteed Daily 8:00 PM IST UTR Payout:</b> Never collect cash from riders or customers; Admin settles net payouts electronically after <b>8:00 PM IST daily</b> with a 12-digit Bank UTR.",
               "<b>2. Never Open Screws Before Customer &ldquo;Accept Price&rdquo;:</b> Strictly zero screw-opening or repair before in-app quote approval; return declined/unrepairable phones safely at <b>₹0 charge</b>.",
@@ -1779,8 +1841,8 @@
             ]
           },
           hi: {
-            heading: "🏪 शॉपकीपर्स के लिए 6 आसान पार्टनर नियम एवं SLA (V10.17)",
-            accordionTitle: "📜 पूरा कानूनी समझौता व SLA पढ़ें (V10.17 — IT Act एवं DPDP Act अनुरूप) ▼",
+            heading: `🏪 शॉपकीपर्स के लिए 6 आसान पार्टनर नियम एवं SLA (${TERMS_VERSION})`,
+            accordionTitle: `📜 पूरा कानूनी समझौता व SLA पढ़ें (${TERMS_VERSION} — IT Act एवं DPDP Act अनुरूप) ▼`,
             rules: [
               "<b>1. गारंटीड दैनिक रात 8:00 PM IST UTR पेआउट:</b> राइडर या ग्राहक से सीधे कैश कभी न लें; Admin प्रतिदिन रात <b>8:00 PM IST</b> के बाद 12-अंकीय UTR के साथ नेट पेआउट भेजता है।",
               "<b>2. ग्राहक के &ldquo;Accept Price&rdquo; से पहले पेंच न खोलें:</b> ऐप में कोटेशन मंजूरी से पहले फोन न खोलें; अस्वीकार या अनरिपेयर्ड फोन <b>₹0 चार्ज</b> पर सुरक्षित लौटाएं।",
@@ -1791,8 +1853,8 @@
             ]
           },
           pa: {
-            heading: "🏪 ਦੁਕਾਨਦਾਰਾਂ ਲਈ 6 ਆਸਾਨ ਪਾਰਟਨਰ ਨਿਯਮ ਅਤੇ SLA (V10.17)",
-            accordionTitle: "📜 ਪੂਰਾ ਕਾਨੂੰਨੀ ਸਮਝੌਤਾ ਤੇ SLA ਪੜ੍ਹੋ (V10.17 — IT Act ਅਤੇ DPDP Act ਅਨੁਸਾਰ) ▼",
+            heading: `🏪 ਦੁਕਾਨਦਾਰਾਂ ਲਈ 6 ਆਸਾਨ ਪਾਰਟਨਰ ਨਿਯਮ ਅਤੇ SLA (${TERMS_VERSION})`,
+            accordionTitle: `📜 ਪੂਰਾ ਕਾਨੂੰਨੀ ਸਮਝੌਤਾ ਤੇ SLA ਪੜ੍ਹੋ (${TERMS_VERSION} — IT Act ਅਤੇ DPDP Act ਅਨੁਸਾਰ) ▼`,
             rules: [
               "<b>1. ਗਾਰੰਟੀਸ਼ੁਦਾ ਰੋਜ਼ਾਨਾ ਰਾਤ 8:00 PM IST UTR ਪੇਆਊਟ:</b> ਰਾਈਡਰ ਜਾਂ ਗਾਹਕ ਤੋਂ ਸਿੱਧਾ ਕੈਸ਼ ਕਦੇ ਨਾ ਲਓ; Admin ਰੋਜ਼ਾਨਾ ਰਾਤ <b>8:00 PM IST</b> ਤੋਂ ਬਾਅਦ 12-ਅੰਕਾਂ ਦੇ UTR ਨਾਲ ਨੈੱਟ ਪੇਆਊਟ ਭੇਜਦਾ ਹੈ।",
               "<b>2. ਗਾਹਕ ਦੇ &ldquo;Accept Price&rdquo; ਤੋਂ ਪਹਿਲਾਂ ਪੇਚ ਨਾ ਖੋਲ੍ਹੋ:</b> ਐਪ ਵਿੱਚ ਕੋਟੇਸ਼ਨ ਮਨਜ਼ੂਰੀ ਤੋਂ ਪਹਿਲਾਂ ਫ਼ੋਨ ਨਾ ਖੋਲ੍ਹੋ; ਰੱਦ ਜਾਂ ਅਣ-ਰਿਪੇਅਰ ਫ਼ੋਨ <b>₹0 ਚਾਰਜ</b> 'ਤੇ ਸੁਰੱਖਿਅਤ ਵਾਪਸ ਭੇਜੋ।",
@@ -1822,7 +1884,20 @@
           </details>`;
       }
 
+    function syncBoundVersionLabels() {
+      const eye = document.getElementById("legalModalEyebrow");
+      if (eye) eye.textContent = `LEGAL, TERMS & PRIVACY (${TERMS_VERSION} — IT ACT & DPDP ACT COMPLIANT)`;
+      const banner = document.getElementById("pwaUpdateBanner");
+      if (banner) banner.textContent = `🔄 New Version Ready (${APP_VERSION}) — Tap to Update`;
+      const rc = document.getElementById("rateCardVersionBadge");
+      if (rc) rc.textContent = `${APP_VERSION} Rate Card`;
+      const fp = document.getElementById("footerPrivacyPolicyBtn");
+      if (fp) fp.textContent = `Privacy Policy (${TERMS_VERSION})`;
+    }
+    window.syncBoundVersionLabels = syncBoundVersionLabels;
+
     function openLegalModal(tab, langOverride) {
+      syncBoundVersionLabels();
       const safeTab = LEGAL_DOCS[tab] ? tab : "customer";
       window._activeLegalTab = safeTab;
       const lang = (langOverride && (langOverride === "en" || langOverride === "hi" || langOverride === "pa"))
@@ -1889,6 +1964,249 @@
         req.onerror = () => rej();
       });
     }
+
+    // ==================== v10.26.3 RIDER TOMBSTONE, LIFECYCLE & UNIVERSAL LOCKOUT GUARD ====================
+    window._revealedRiderPins = window._revealedRiderPins || new Set();
+    window._riderActionBusy = window._riderActionBusy || false;
+
+    function _normRiderPhone10(p) {
+      return String(p || "").replace(/\D/g, "").slice(-10);
+    }
+
+    function mergeRiderTombstones(target = {}, source = {}) {
+      const out = {};
+      [target, source].forEach((obj) => {
+        if (!obj || typeof obj !== "object" || Array.isArray(obj)) return;
+        Object.keys(obj).forEach((k) => {
+          const entry = obj[k];
+          if (!entry || typeof entry !== "object") return;
+          const prev = out[k];
+          if (!prev || Number(entry.deletedAtMs || 0) >= Number(prev.deletedAtMs || 0)) {
+            out[k] = Object.assign({}, entry);
+          }
+        });
+      });
+      return out;
+    }
+
+    function findRiderTombstoneIn(st, riderId, phone) {
+      const tMap = (st && st.deletedRiderTombstones && typeof st.deletedRiderTombstones === "object")
+        ? st.deletedRiderTombstones
+        : {};
+      const rid = riderId ? String(riderId).trim() : "";
+      const ph = _normRiderPhone10(phone);
+      if (rid && tMap["id:" + rid]) return tMap["id:" + rid];
+      if (ph.length === 10 && tMap["ph:" + ph]) return tMap["ph:" + ph];
+      const vals = Object.values(tMap);
+      for (const e of vals) {
+        if (!e || typeof e !== "object") continue;
+        if (rid && e.riderId && String(e.riderId) === rid) return e;
+        if (ph.length === 10 && e.phone && _normRiderPhone10(e.phone) === ph) return e;
+      }
+      return null;
+    }
+
+    function findRiderTombstone(riderId, phone) {
+      return findRiderTombstoneIn(appState, riderId, phone);
+    }
+
+    function isRiderTombstonedIn(st, riderId, phone) {
+      return Boolean(findRiderTombstoneIn(st, riderId, phone));
+    }
+
+    function getRiderAccountStatus(rider) {
+      if (!rider) return "DELETED";
+      if (isRiderTombstonedIn(appState, rider.id, rider.phone) || rider.deleted === true) return "DELETED";
+      const raw = String(rider.accountStatus || "").toUpperCase();
+      if (raw === "DELETED") return "DELETED";
+      if (raw === "SUSPENDED" || rider.isSuspended === true) return "SUSPENDED";
+      if (raw === "ACTIVE" && rider.isApproved !== false && rider.legalVerified === true) return "ACTIVE";
+      if (rider.legalVerified === true && rider.isApproved !== false && raw !== "PENDING_VERIFICATION") return "ACTIVE";
+      return "PENDING_VERIFICATION";
+    }
+
+    function normalizeRiderRecord(r) {
+      if (!r || typeof r !== "object") return r;
+      const raw = String(r.accountStatus || "").toUpperCase();
+      let status = "PENDING_VERIFICATION";
+      if (r.deleted === true || raw === "DELETED") {
+        status = "DELETED";
+      } else if (r.isSuspended === true || raw === "SUSPENDED") {
+        status = "SUSPENDED";
+      } else if (raw === "ACTIVE" || (r.legalVerified === true && r.isApproved !== false && raw !== "PENDING_VERIFICATION")) {
+        status = "ACTIVE";
+      }
+      r.accountStatus = status;
+      r.isApproved = (status === "ACTIVE");
+      r.isSuspended = (status === "SUSPENDED");
+      r.deleted = (status === "DELETED");
+      if (!Number.isFinite(Number(r.sessionVersion)) || Number(r.sessionVersion) < 1) r.sessionVersion = 1;
+      if (r.phone) r.phone = _normRiderPhone10(r.phone) || r.phone;
+      if (status !== "ACTIVE") {
+        r.status = "offline";
+        r.availability = "Offline";
+        r.isOnline = false;
+      } else {
+        const curSt = String(r.status || r.availability || "offline").toLowerCase();
+        r.status = (curSt === "online" || curSt === "busy") ? curSt : "offline";
+        r.availability = r.status === "online" ? "Online" : (r.status === "busy" ? "Busy" : "Offline");
+        r.isOnline = (r.status === "online");
+      }
+      return r;
+    }
+
+    function canRiderOperate(rider) {
+      if (!rider || typeof rider !== "object") return false;
+      if (isRiderTombstonedIn(appState, rider.id, rider.phone)) return false;
+      if (rider.deleted === true || rider.locked === true) return false;
+      if (rider.isSuspended === true) return false;
+      if (rider.isApproved !== true) return false;
+      return String(rider.accountStatus || "").toUpperCase() === "ACTIVE";
+    }
+    window.canRiderOperate = canRiderOperate;
+
+    function getHistoricalRiderLabel(riderId, fallbackName) {
+      const rid = String(riderId || "");
+      const live = (appState.riders || []).find((r) => String(r.id) === rid);
+      if (live) {
+        if (getRiderAccountStatus(live) === "SUSPENDED") return `${live.name || fallbackName || rid} (Suspended)`;
+        return live.name || fallbackName || rid;
+      }
+      if (isRiderTombstonedIn(appState, rid, "")) return `${fallbackName || rid} (Deleted)`;
+      return fallbackName || rid;
+    }
+
+    async function syncRiderTombstoneToCloud(tombstone, riderId) {
+      const base = getFirebaseBaseUrl();
+      if (!base || !navigator.onLine) return;
+      try {
+        if (tombstone && riderId) {
+          await fetch(`${base}/deletedRiderTombstones/${encodeURIComponent("id:" + riderId)}.json`, {
+            method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(tombstone)
+          }).catch(() => {});
+          if (tombstone.phone) {
+            await fetch(`${base}/deletedRiderTombstones/${encodeURIComponent("ph:" + tombstone.phone)}.json`, {
+              method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(tombstone)
+            }).catch(() => {});
+          }
+          await fetch(`${base}/riders/${encodeURIComponent(riderId)}.json`, { method: "DELETE" }).catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function clearRiderSessionState(lockoutMsg = "") {
+      roleAuth.riderId = null;
+      roleAuth.riderSessionVersion = null;
+      roleAuth.riderAuthToken = null;
+      try {
+        localStorage.removeItem("fonefixer_rider_session");
+        sessionStorage.removeItem("fonefixer_rider_session");
+      } catch (e) {}
+      updateBellBadge();
+      const dash = document.getElementById("riderDashboardContainer");
+      const gate = document.getElementById("riderLoginGate");
+      const err = document.getElementById("riderLoginError");
+      if (dash) {
+        dash.innerHTML = lockoutMsg
+          ? `<div class="bg-rose-50 border-2 border-rose-300 rounded-3xl p-5 text-center space-y-2.5">
+               <div class="text-2xl">🚫</div>
+               <div class="text-sm font-black text-rose-900">Account Suspended or Deactivated</div>
+               <p class="text-xs text-rose-800 font-semibold">${esc(lockoutMsg)}</p>
+               <button type="button" id="riderLockoutBackBtn" class="px-4 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-black">Back to Login</button>
+             </div>`
+          : "";
+        if (!lockoutMsg) dash.classList.add("hidden");
+        const backBtn = document.getElementById("riderLockoutBackBtn");
+        if (backBtn) backBtn.addEventListener("click", () => { dash.innerHTML = ""; dash.classList.add("hidden"); if (gate) gate.classList.remove("hidden"); });
+      }
+      if (!lockoutMsg && gate) gate.classList.remove("hidden");
+      if (err && lockoutMsg) { err.textContent = lockoutMsg; err.classList.remove("hidden"); }
+    }
+
+    function enforceActiveRiderSessionLockout() {
+      if (!roleAuth.riderId) return true;
+      const rid = String(roleAuth.riderId);
+      const rider = (appState.riders || []).find((r) => String(r.id) === rid);
+      if (!rider || isRiderTombstonedIn(appState, rid, "")) {
+        clearRiderSessionState("Account suspended or deactivated. Contact Admin.");
+        return false;
+      }
+      const st = getRiderAccountStatus(rider);
+      if (st === "SUSPENDED" || st === "DELETED") {
+        clearRiderSessionState("Account suspended or deactivated. Contact Admin.");
+        return false;
+      }
+      if (roleAuth.riderSessionVersion != null && Number(rider.sessionVersion || 1) !== Number(roleAuth.riderSessionVersion)) {
+        clearRiderSessionState("Your session was revoked by Admin. Please contact Admin.");
+        return false;
+      }
+      return true;
+    }
+
+    function unassignRiderFromActiveOrders(riderId, riderName, reasonLabel) {
+      const rid = String(riderId || "");
+      let reassignedCount = 0;
+      (appState.orders || []).forEach((o) => {
+        if (!o || isOrderClosedStage(o.stage)) return;
+        const holdsPickup = !isPickupCompleted(o) && (String(o.riderId || "") === rid || String(o.assignedRiderId || "") === rid || String(o.pickupRiderId || "") === rid);
+        const isDropPhase = o.repairStatus === "READY_FOR_DROP" || o.dropAssignmentStatus === "ASSIGNED";
+        const holdsDrop = isDropPhase && (String(o.dropRiderId || "") === rid || String(o.assignedRiderId || "") === rid);
+        if (!holdsPickup && !holdsDrop) return;
+        if (holdsPickup) {
+          o.riderId = ""; o.assignedRiderId = null; o.pickupRiderId = "";
+          o.riderName = "Unassigned"; o.assignedRiderName = "Unassigned";
+          o.riderPhone = ""; o.assignedRiderPhone = "";
+          o.riderAcceptStatus = `Needs Reassignment (${reasonLabel})`;
+          o.needsAdminAssign = true;
+          o.updatedAt = Date.now();
+          assignFairRider(o);
+          reassignedCount++;
+        } else if (holdsDrop) {
+          o.dropRiderId = ""; o.dropRiderName = "Unassigned"; o.dropRiderPhone = "";
+          o.riderId = ""; o.assignedRiderId = null; o.riderName = "Unassigned"; o.assignedRiderName = "Unassigned";
+          o.needsAdminAssign = true;
+          o.updatedAt = Date.now();
+          assignDropRiderOnMarkReady(o);
+          reassignedCount++;
+        }
+      });
+      return reassignedCount;
+    }
+
+    function openAdminRiderConfirmModal({ title, bodyHtml, confirmLabel, confirmClass, showReasonInput = false, reasonPlaceholder = "Optional reason", onConfirm }) {
+      let existing = document.getElementById("adminRiderConfirmModal");
+      if (existing) existing.remove();
+      const wrap = document.createElement("div");
+      wrap.id = "adminRiderConfirmModal";
+      wrap.className = "fixed inset-0 z-[1300] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4";
+      wrap.innerHTML = `
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-3 border border-slate-200">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-base font-black text-[#0F172A]">${esc(title)}</h3>
+            <button type="button" id="arcCloseBtn" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold text-sm shrink-0">✕</button>
+          </div>
+          <div class="text-xs text-slate-700 leading-relaxed space-y-2">${bodyHtml}</div>
+          ${showReasonInput ? `<input id="arcReasonInp" type="text" maxlength="120" placeholder="${esc(reasonPlaceholder)}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />` : ""}
+          <div class="flex gap-2 pt-1">
+            <button type="button" id="arcCancelBtn" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">Cancel</button>
+            <button type="button" id="arcConfirmBtn" class="flex-1 py-2.5 rounded-xl text-xs font-black ${confirmClass || "bg-rose-600 text-white"}">${esc(confirmLabel || "Confirm")}</button>
+          </div>
+        </div>`;
+      document.body.appendChild(wrap);
+      const close = () => wrap.remove();
+      wrap.addEventListener("click", (ev) => { if (ev.target === wrap) close(); });
+      wrap.querySelector("#arcCloseBtn").addEventListener("click", close);
+      wrap.querySelector("#arcCancelBtn").addEventListener("click", close);
+      wrap.querySelector("#arcConfirmBtn").addEventListener("click", async (ev) => {
+        const btn = ev.currentTarget;
+        if (btn.disabled) return;
+        btn.disabled = true;
+        const reason = showReasonInput ? (wrap.querySelector("#arcReasonInp")?.value || "").trim() : "";
+        try { await onConfirm(reason); } finally { close(); }
+      });
+    }
+    // ====================================================================================================
+
     function normalizeStateArrays(st) {
       if (!st || typeof st !== "object") return st;
       st.shops = Array.isArray(st.shops) ? st.shops : [];
@@ -1906,6 +2224,14 @@
         const delShopSet = new Set(st.deletedShopIds.map(String));
         st.shops = st.shops.filter((s) => s && (String(s.id) === "shop-1" || !delShopSet.has(String(s.id))));
       }
+      if (!st.deletedRiderTombstones || typeof st.deletedRiderTombstones !== "object" || Array.isArray(st.deletedRiderTombstones)) {
+        st.deletedRiderTombstones = {};
+      }
+      if (!Array.isArray(st.riderAuditLog)) st.riderAuditLog = [];
+      // Filter tombstoned riders & normalize mutually exclusive accountStatus on EVERY read/merge/render
+      st.riders = st.riders
+        .filter((r) => r && r.id && !isRiderTombstonedIn(st, r.id, r.phone))
+        .map((r) => normalizeRiderRecord(r));
       if (st.deletedItemIds.length) {
         const delItemSet = new Set(st.deletedItemIds.map(String));
         st.shops.forEach((s) => {
@@ -2040,7 +2366,7 @@
       if (isAccOrd) {
         return String(o.assignedRiderId || o.riderId || "") === rid;
       }
-      // v10.24 Dynamic Per-Leg Phone Privacy Sync:
+      // v10.25 Dynamic Per-Leg Phone Privacy Sync:
       // Leg 1 (Pickup): R_pickup sees customer phone ONLY until handed over to shop.
       // Shop Repair Phase: Neither rider sees customer phone while phone is at shop.
       // Leg 2 (Drop): R_drop sees customer phone ONLY after Mark Ready assigns Leg 2 until final delivery.
@@ -2057,7 +2383,7 @@
       return false;
     }
 
-    // ==================== v10.24 TWO-LEG SPLIT PAYOUTS, SOFT DELAY & HANDOVER MISMATCH HELPERS ====================
+    // ==================== v10.25 TWO-LEG SPLIT PAYOUTS, SOFT DELAY & HANDOVER MISMATCH HELPERS ====================
     function getRiderOrderLegBreakdown(o) {
       if (!o) return { isSplit: false, totalDeliveryPayout: 0, legs: [] };
       const isAccOrd = o.orderType === "ACCESSORY_ONLY" || o.category === "Accessories";
@@ -2077,21 +2403,33 @@
       const rDrop = String(o.dropRiderId || o.deliveredByRiderId || o.assignedRiderId || o.riderId || "");
       if (rPickup && rDrop && rPickup !== rDrop) {
         // Case 2: Different riders complete Pickup and Drop (Rs. 30 + Rs. 30 = Rs. 60 invariant)
+        const isZeroRetS = isZeroReturnOrder(o);
+        const t1ReadyS = !isZeroRetS || (o.adminAuditApproved === true && todayISTKey() >= (o.t1EligibleDateIST || addDaysToISTKey(o.deliveredDateIST || todayISTKey(), 1)));
+        const holdReasonS = o.riderFraudForfeited ? "FORFEITED (₹0)" : (isZeroRetS && !t1ReadyS ? (o.antiFraudHoldStatus || "HOLD — T+1 Admin Audit") : "");
+        const amtFactorS = o.riderFraudForfeited ? 0 : 1;
         return {
           isSplit: true,
-          totalDeliveryPayout: 60,
+          totalDeliveryPayout: 60 * amtFactorS,
+          isZeroReturn: isZeroRetS,
+          holdReason: holdReasonS,
           legs: [
-            { riderId: rPickup, amount: 30, legType: "PICKUP_ONLY", settled: o.pickupRiderSettled === true || o.riderSettled === true },
-            { riderId: rDrop, amount: 30, legType: "DROP_ONLY", settled: o.dropRiderSettled === true || o.riderSettled === true }
+            { riderId: rPickup, amount: 30 * amtFactorS, legType: "PICKUP_ONLY", settled: o.pickupRiderSettled === true || o.riderSettled === true, holdReason: holdReasonS, forfeited: Boolean(o.riderFraudForfeited) },
+            { riderId: rDrop, amount: 30 * amtFactorS, legType: "DROP_ONLY", settled: o.dropRiderSettled === true || o.riderSettled === true, holdReason: holdReasonS, forfeited: Boolean(o.riderFraudForfeited) }
           ]
         };
       }
+      const isZeroRet = isZeroReturnOrder(o);
+      const t1Ready = !isZeroRet || (o.adminAuditApproved === true && todayISTKey() >= (o.t1EligibleDateIST || addDaysToISTKey(o.deliveredDateIST || todayISTKey(), 1)));
+      const holdReason = o.riderFraudForfeited ? "FORFEITED (₹0)" : (isZeroRet && !t1Ready ? (o.antiFraudHoldStatus || "HOLD — T+1 Admin Audit") : "");
+      const amtFactor = o.riderFraudForfeited ? 0 : 1;
       // Case 1: Same rider completes both legs (Rs. 30 + Rs. 30 = Rs. 60)
       const singleRider = rDrop || rPickup;
       return {
         isSplit: false,
-        totalDeliveryPayout: 60,
-        legs: singleRider ? [{ riderId: singleRider, amount: 60, legType: "PICKUP_AND_DROP", settled: o.riderSettled === true || (o.pickupRiderSettled === true && o.dropRiderSettled === true) }] : []
+        totalDeliveryPayout: 60 * amtFactor,
+        isZeroReturn: isZeroRet,
+        holdReason,
+        legs: singleRider ? [{ riderId: singleRider, amount: 60 * amtFactor, legType: "PICKUP_AND_DROP", settled: o.riderSettled === true || (o.pickupRiderSettled === true && o.dropRiderSettled === true), holdReason, forfeited: Boolean(o.riderFraudForfeited) }] : []
       };
     }
     window.getRiderOrderLegBreakdown = getRiderOrderLegBreakdown;
@@ -2104,13 +2442,206 @@
         const br = getRiderOrderLegBreakdown(o);
         br.legs.forEach((leg) => {
           if (String(leg.riderId) === rid) {
-            entries.push({ order: o, amount: leg.amount, legType: leg.legType, settled: leg.settled });
+            entries.push({ order: o, amount: leg.amount, legType: leg.legType, settled: leg.settled, holdReason: leg.holdReason || "", forfeited: Boolean(leg.forfeited) });
           }
         });
       });
       return entries;
     }
     window.getRiderSettlementEntries = getRiderSettlementEntries;
+
+    // ==================== v10.26.1.1 RIDER & SHOPKEEPER ANTI-FRAUD ENGINE ====================
+    function addDaysToISTKey(dateKey, days) {
+      try {
+        const base = new Date((dateKey || todayISTKey()) + "T12:00:00+05:30");
+        base.setUTCDate(base.getUTCDate() + (Number(days) || 0));
+        return base.toISOString().slice(0, 10);
+      } catch (e) {
+        return todayISTKey();
+      }
+    }
+    function haversineMeters(lat1, lng1, lat2, lng2) {
+      const a1 = Number(lat1), o1 = Number(lng1), a2 = Number(lat2), o2 = Number(lng2);
+      if (![a1, o1, a2, o2].every((v) => Number.isFinite(v) && v !== 0)) return Infinity;
+      const R = 6371000;
+      const dLat = (a2 - a1) * Math.PI / 180;
+      const dLng = (o2 - o1) * Math.PI / 180;
+      const x = Math.sin(dLat / 2) ** 2 + Math.cos(a1 * Math.PI / 180) * Math.cos(a2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)));
+    }
+    function getEntityPhonesSet(ent) {
+      const set = new Set();
+      if (!ent) return set;
+      const addP = (v) => {
+        if (!v) return;
+        if (Array.isArray(v)) { v.forEach(addP); return; }
+        String(v).split(/[,;\s]+/).forEach((tok) => {
+          const d = tok.replace(/\D/g, "").slice(-10);
+          if (d.length === 10) set.add(d);
+        });
+      };
+      addP(ent.phone);
+      addP(ent.altPhone);
+      addP(ent.altKycPhone);
+      addP(ent.staffPhones);
+      return set;
+    }
+    function isZeroReturnOrder(o) {
+      if (!o) return false;
+      const st = String(o.stage || "").toLowerCase();
+      const ps = String(o.paymentStatus || "").toLowerCase();
+      return o.quoteStatus === "Declined" ||
+        o.repairOutcome === "UNREPAIRABLE" ||
+        o.isUnrepairable === true ||
+        st.includes("free return") ||
+        st.includes("returned to customer") ||
+        ps.includes("free return");
+    }
+    function getCustomerDeclineCooldown(phone, excludeOrderId = "") {
+      const p10 = String(phone || "").replace(/\D/g, "").slice(-10);
+      if (p10.length !== 10) return { onCooldown: false, daysLeft: 0 };
+      const nowMs = Date.now();
+      const windowMs = 14 * 86400000;
+      const hit = (appState.orders || []).find((o) => {
+        if (!o || (excludeOrderId && o.orderId === excludeOrderId)) return false;
+        const op = String(o.customerPhone || "").replace(/\D/g, "").slice(-10);
+        if (op !== p10) return false;
+        if (!isZeroReturnOrder(o)) return false;
+        const ts = Number(o.declinedAtMs || o.unrepairableAtMs || o.updatedAt || o.createdTs || 0);
+        return ts > 0 && (nowMs - ts) <= windowMs;
+      });
+      if (!hit) return { onCooldown: false, daysLeft: 0 };
+      const hitTs = Number(hit.declinedAtMs || hit.unrepairableAtMs || hit.updatedAt || hit.createdTs || nowMs);
+      const daysLeft = Math.max(1, Math.ceil((windowMs - (nowMs - hitTs)) / 86400000));
+      return { onCooldown: true, lastOrderId: hit.orderId, daysLeft };
+    }
+    function findDuplicateImeiReturn30d(imeiRaw, excludeOrderId = "") {
+      const dig = String(imeiRaw || "").replace(/\D/g, "");
+      if (dig.length < 4) return { found: false };
+      const suffix = dig.slice(-6);
+      const suffix4 = dig.slice(-4);
+      const nowMs = Date.now();
+      const windowMs = 30 * 86400000;
+      const hit = (appState.orders || []).find((o) => {
+        if (!o || (excludeOrderId && o.orderId === excludeOrderId)) return false;
+        if (!isZeroReturnOrder(o)) return false;
+        const od = String(o.imeiLast4 || o.imei || "").replace(/\D/g, "");
+        if (od.length < 4) return false;
+        const sameImei = (suffix.length >= 6 && od.length >= 6 && od.slice(-6) === suffix) || od.slice(-4) === suffix4;
+        if (!sameImei) return false;
+        const ts = Number(o.unrepairableAtMs || o.declinedAtMs || o.updatedAt || o.createdTs || 0);
+        return ts > 0 && (nowMs - ts) <= windowMs;
+      });
+      if (!hit) return { found: false };
+      const ts = Number(hit.unrepairableAtMs || hit.declinedAtMs || hit.updatedAt || hit.createdTs || nowMs);
+      return { found: true, matchedOrderId: hit.orderId, matchedPhone: hit.customerPhone || "", daysAgo: Math.max(0, Math.floor((nowMs - ts) / 86400000)) };
+    }
+    function getRiderZeroReturnCountToday(riderId, dateKey, excludeOrderId = "") {
+      const rid = String(riderId || "");
+      const dk = dateKey || todayISTKey();
+      if (!rid) return 0;
+      return (appState.orders || []).filter((o) => {
+        if (!o || (excludeOrderId && o.orderId === excludeOrderId)) return false;
+        if (!isZeroReturnOrder(o)) return false;
+        const oDate = o.deliveredDateIST || o.declinedDateIST || todayISTKey();
+        if (oDate !== dk) return false;
+        const sameRider = String(o.pickupRiderId || o.riderId || o.assignedRiderId || "") === rid ||
+          String(o.dropRiderId || o.deliveredByRiderId || "") === rid;
+        return sameRider;
+      }).length;
+    }
+    function evaluateOrderAntiFraud(ord) {
+      const flags = [];
+      if (!ord) return { flags };
+      const cPhone = String(ord.customerPhone || "").replace(/\D/g, "").slice(-10);
+      const rider = (appState.riders || []).find((r) => String(r.id) === String(ord.riderId || ord.assignedRiderId || ord.pickupRiderId || ""));
+      const shop = (appState.shops || []).find((s) => String(s.id) === String(ord.shopId || ord.assignedShopId || ""));
+      const selfRider = Boolean(rider && cPhone.length === 10 && getEntityPhonesSet(rider).has(cPhone));
+      const selfShop = Boolean(shop && cPhone.length === 10 && getEntityPhonesSet(shop).has(cPhone));
+      if (selfRider) flags.push("Self-Booking (Rider Phone)");
+      if (selfShop) flags.push("Self-Booking (Shop Phone)");
+
+      // GPS Proximity checks
+      const rLat = rider ? (rider.kycLat || rider.lat) : null;
+      const rLng = rider ? (rider.kycLng || rider.lng) : null;
+      const rDist = (rLat && rLng && ord.lat && ord.lng) ? haversineMeters(ord.lat, ord.lng, rLat, rLng) : Infinity;
+      const repeatLocOrders = (ord.lat && ord.lng) ? (appState.orders || []).filter((x) => x.orderId !== ord.orderId && isZeroReturnOrder(x) && haversineMeters(ord.lat, ord.lng, x.lat, x.lng) <= 120).length : 0;
+      const repeatLocationAlert = rDist <= 200 || repeatLocOrders >= 1;
+      if (repeatLocationAlert) flags.push("Repeat Location Alert");
+
+      const sDist = (shop && shop.lat && shop.lng && ord.lat && ord.lng) ? haversineMeters(ord.lat, ord.lng, shop.lat, shop.lng) : Infinity;
+      const shopProximityAlert = sDist <= 200;
+      if (shopProximityAlert) flags.push("Shop Proximity Alert");
+
+      const imeiDup = (ord.imeiLast4 || ord.imei) ? findDuplicateImeiReturn30d(ord.imeiLast4 || ord.imei, ord.orderId) : { found: false };
+      if (imeiDup.found) flags.push(`HOLD — Admin Manual Review (IMEI ${imeiDup.matchedOrderId})`);
+
+      if (ord.requiresAdminCooldownApproval && !ord.cooldownAdminApproved) flags.push("14-Day Cooldown (Admin Approval)");
+      if (ord.antiFraudHoldStatus) flags.push(ord.antiFraudHoldStatus);
+      return { flags, selfRider, selfShop, repeatLocationAlert, shopProximityAlert, rDist, sDist, imeiDup };
+    }
+    function applyZeroReturnHold(ord, sourceLabel) {
+      if (!ord) return;
+      const dk = ord.deliveredDateIST || todayISTKey();
+      ord.declinedDateIST = dk;
+      ord.declinedAtMs = ord.declinedAtMs || Date.now();
+      ord.t1EligibleDateIST = addDaysToISTKey(dk, 1);
+      const rid = ord.pickupRiderId || ord.riderId || ord.assignedRiderId || "";
+      const priorReturns = getRiderZeroReturnCountToday(rid, dk, ord.orderId);
+      const imeiDup = findDuplicateImeiReturn30d(ord.imeiLast4 || ord.imei, ord.orderId);
+      ord.adminAuditApproved = false;
+      if (imeiDup.found) {
+        ord.antiFraudHoldStatus = "HOLD — Admin Manual Review";
+        ord.imeiDuplicateMatch = imeiDup.matchedOrderId;
+        pushAlert(`🚨 IMEI 30-Day Duplicate: ${ord.orderId} matches ${imeiDup.matchedOrderId}. Flagged HOLD — Admin Manual Review.`, { scope: "admin", orderId: ord.orderId });
+      } else if (priorReturns >= 2) {
+        ord.antiFraudHoldStatus = "HOLD — Daily Return Cap Exceeded";
+        pushAlert(`🚨 Daily Return Cap Exceeded (>${2}/day): ${ord.orderId} (${ord.riderName || "Rider"}) auto-held.`, { scope: "admin", orderId: ord.orderId });
+      } else {
+        ord.antiFraudHoldStatus = "HOLD — T+1 Admin Audit";
+        pushAlert(`⏳ ${ord.orderId} (${sourceLabel}) placed in HOLD — T+1 Admin Audit (Eligible ${ord.t1EligibleDateIST} 8:00 PM IST).`, { scope: "admin", orderId: ord.orderId });
+      }
+      const ev = evaluateOrderAntiFraud(ord);
+      ord.repeatLocationAlert = ev.repeatLocationAlert;
+      ord.shopProximityAlert = ev.shopProximityAlert;
+    }
+    function appendFraudAuditLog(entry) {
+      if (!Array.isArray(appState.fraudAuditLogs)) appState.fraudAuditLogs = [];
+      appState.fraudAuditLogs.unshift(Object.assign({ id: "fa-" + Date.now(), timestamp: nowIST(), ts: Date.now() }, entry));
+    }
+    function getPartnerDeclineMetrics() {
+      const orders = (appState.orders || []).filter((o) => o && o.orderType !== "ACCESSORY_ONLY" && o.category !== "Accessories");
+      const riderStats = {}, shopStats = {}, pairStats = {};
+      const bump = (map, key, label, isDecl) => {
+        if (!key) return;
+        if (!map[key]) map[key] = { key, label, total: 0, declined: 0 };
+        map[key].total++;
+        if (isDecl) map[key].declined++;
+      };
+      orders.forEach((o) => {
+        const isDecl = isZeroReturnOrder(o);
+        const rid = String(o.pickupRiderId || o.riderId || o.assignedRiderId || "");
+        const rName = o.riderName || o.assignedRiderName || rid;
+        const sid = String(o.shopId || o.assignedShopId || "");
+        const sName = o.shopName || o.assignedShopName || sid;
+        if (rid) bump(riderStats, rid, rName, isDecl);
+        if (sid) bump(shopStats, sid, sName, isDecl);
+        if (rid && sid) bump(pairStats, `${rid}__${sid}`, `${rName} ↔ ${sName}`, isDecl);
+      });
+      const finalize = (map) => Object.values(map).map((x) => {
+        const ratio = x.total > 0 ? Math.round((x.declined / x.total) * 1000) / 10 : 0;
+        return Object.assign({}, x, { ratio, alert: ratio > 35 });
+      }).sort((a, b) => b.ratio - a.ratio || b.declined - a.declined);
+      return { riders: finalize(riderStats), shops: finalize(shopStats), pairs: finalize(pairStats) };
+    }
+    window.addDaysToISTKey = addDaysToISTKey;
+    window.haversineMeters = haversineMeters;
+    window.isZeroReturnOrder = isZeroReturnOrder;
+    window.getCustomerDeclineCooldown = getCustomerDeclineCooldown;
+    window.findDuplicateImeiReturn30d = findDuplicateImeiReturn30d;
+    window.evaluateOrderAntiFraud = evaluateOrderAntiFraud;
+    window.applyZeroReturnHold = applyZeroReturnHold;
+    window.getPartnerDeclineMetrics = getPartnerDeclineMetrics;
 
     function evaluateShopkeeperSoftDelay(o) {
       if (!o || o.orderType === "ACCESSORY_ONLY" || o.category === "Accessories") return { isDelayed: false, elapsedMins: 0, thresholdMins: 120 };
@@ -2140,7 +2671,7 @@
     }
     window.evaluateShopkeeperSoftDelay = evaluateShopkeeperSoftDelay;
 
-    // ==================== v10.24 SOFT DELAY REMINDER PANEL ENGINE ====================
+    // ==================== v10.25 SOFT DELAY REMINDER PANEL ENGINE ====================
     function formatElapsedHMS(totalSec) {
       const s = Math.max(0, Math.floor(Number(totalSec) || 0));
       const hh = String(Math.floor(s / 3600)).padStart(2, "0");
@@ -2230,7 +2761,7 @@
       appState.softDelayThresholdMins = val;
       appState.updatedAt = Date.now();
       const curRules = getLiveRules();
-      const updatedRules = Object.assign({}, curRules, { version: "v10.24", softDelayThresholdMins: val });
+      const updatedRules = Object.assign({}, curRules, { version: APP_VERSION, softDelayThresholdMins: val });
       applyLiveRules(updatedRules, "admin:local");
       // Re-run evaluateShopkeeperSoftDelay across all active orders immediately
       (appState.orders || []).forEach((o) => {
@@ -2341,13 +2872,13 @@
     }
 
     // --- v10.12.08: CEO Conversion Funnel Telemetry & MD SLA / Trust Scorecard ---
-    const SW_CACHE_VERSION = "fonefixer-v10.24";
+    // SW_CACHE_VERSION is linked to APP_VERSION at the top of this script.
 
     // ==================== v10.22 FIREBASE LIVE RULES (/config/liveRules.json) & SELF-HEALING ENGINE ====================
     const LIVE_RULES_LS_KEY = "fonefixer_live_rules_v10_22";
     const INCIDENTS_LS_KEY = "fonefixer_incidents_v10_22";
     const DEFAULT_LIVE_RULES = Object.freeze({
-      version: "v10.24",
+      version: APP_VERSION,
       marginThreshold: 5000,
       softDelayThresholdMins: 120,
       marginFixedLow: 150,
@@ -2399,7 +2930,7 @@
           id: "INC-" + now.toString(36).toUpperCase(),
           ts: now,
           istTime: new Date(now).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", hour12: true }),
-          version: "v10.24",
+          version: APP_VERSION,
           code: codeStr,
           detail: detailStr,
           context
@@ -2482,7 +3013,7 @@
 
     async function pushLiveRulesToCloud(customRules) {
       const payload = sanitizeLiveRules(customRules || {
-        version: "v10.24",
+        version: APP_VERSION,
         marginThreshold: appState && appState.marginThreshold != null ? appState.marginThreshold : DEFAULT_LIVE_RULES.marginThreshold,
         marginFixedLow: appState && appState.marginFixedLow != null ? appState.marginFixedLow : DEFAULT_LIVE_RULES.marginFixedLow,
         marginPercentHigh: appState && appState.marginPercentHigh != null ? appState.marginPercentHigh : DEFAULT_LIVE_RULES.marginPercentHigh,
@@ -2604,7 +3135,7 @@
     async function copyIncidentReport() {
       const report = {
         app: "TOP IN TOWN FONEFIXER PWA",
-        version: "v10.24",
+        version: APP_VERSION,
         generatedAtIST: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", hour12: true }),
         firebaseUrl: (localStorage.getItem("fonefixer_firebase_url") || DEFAULT_FIREBASE_URL),
         liveRulesMeta: window.LIVE_RULES_META,
@@ -2969,6 +3500,7 @@
       const localDelItems = Array.isArray(appState && appState.deletedItemIds) ? appState.deletedItemIds.map(String) : [];
       cloudData.deletedShopIds = Array.from(new Set([...(Array.isArray(cloudData.deletedShopIds) ? cloudData.deletedShopIds.map(String) : []), ...localDelShops]));
       cloudData.deletedItemIds = Array.isArray(cloudData.deletedItemIds) ? Array.from(new Set([...cloudData.deletedItemIds.map(String), ...localDelItems])) : localDelItems;
+      cloudData.deletedRiderTombstones = mergeRiderTombstones(appState && appState.deletedRiderTombstones, cloudData.deletedRiderTombstones);
       normalizeStateArrays(cloudData);
       const serialized = JSON.stringify(cloudData);
       if (serialized === window._lastStateHash) return false;
@@ -3060,7 +3592,7 @@
     function refreshActiveViews() {
       renderHomeServices(); renderBookingView();
       updateBellBadge();
-      if (roleAuth.riderId) renderRiderPortal();
+      if (roleAuth.riderId && enforceActiveRiderSessionLockout()) renderRiderPortal();
       if (roleAuth.shopkeeperId) renderShopkeeperPortal();
       if (roleAuth.admin) renderAdminPortal();
       const tv = document.getElementById("trackView"), trc = document.getElementById("trackResultContainer");
@@ -3166,7 +3698,8 @@
             const remoteResetNewer = Number(remote.productionResetAt || 0) > Number(appState.productionResetAt || 0);
             if (remoteResetNewer) {
               appState.orders = [...remote.orders];
-              appState.riders = [...remote.riders];
+              appState.deletedRiderTombstones = mergeRiderTombstones(appState.deletedRiderTombstones, remote.deletedRiderTombstones);
+              appState.riders = [...remote.riders].filter((r) => r && r.id && !isRiderTombstonedIn(appState, r.id, r.phone)).map((r) => normalizeRiderRecord(r));
               appState.riderSettlements = [...remote.riderSettlements];
               appState.shopSettlements = [...remote.shopSettlements];
               appState.notifications = [...remote.notifications];
@@ -3185,7 +3718,10 @@
                   s.accessories = s.accessories.filter((a) => a && !delItemSet.has(String(a.id)));
                 }
               });
-              appState.riders = mergeById(appState.riders, remote.riders, "id");
+              appState.deletedRiderTombstones = mergeRiderTombstones(appState.deletedRiderTombstones, remote.deletedRiderTombstones);
+              appState.riders = mergeById(appState.riders, remote.riders, "id")
+                .filter((r) => r && r.id && !isRiderTombstonedIn(appState, r.id, r.phone))
+                .map((r) => normalizeRiderRecord(r));
             }
             if (Number(remote.updatedAt || 0) > Number(appState.updatedAt || 0)) {
               if (remote.companyUpi) appState.companyUpi = remote.companyUpi;
@@ -3639,7 +4175,7 @@
     function showToast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.remove("hidden"); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add("hidden"), 3400); }
     function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
     const escapeHtml = esc;
-    const CURRENT_AGREEMENT_VERSION = "v10.17";
+    const CURRENT_AGREEMENT_VERSION = APP_VERSION;
     let RIDER_ACCEPT_TIMEOUT_MS = 2 * 60 * 1000; // 2-minute ride acceptance window (live-configurable via /config/liveRules.json)
     const RIDER_REMINDER_INTERVAL_MS = 45 * 1000; // periodic rider SLA reminders during 2-min window
     let SHOP_QUOTE_DEFAULT_SLA_MS = 5 * 60 * 1000; // 5-minute default shopkeeper quote SLA (live-configurable via /config/liveRules.json)
@@ -4060,6 +4596,40 @@
       const past = ["PICKED UP", "IN_TRANSIT", "AT_SHOP", "AT SHOP", "INSPECTING", "QUOTE SENT", "QUOTE_PENDING", "QUOTE ACCEPTED", "QUOTE_APPROVED", "REPAIRING", "REPAIR COMPLETE", "REPAIRED", "READY_FOR_DELIVERY", "OUT FOR DELIVERY", "OUT_FOR_DELIVERY", "DELIVERED", "UNREPAIRED", "RETURN PICKUP", "RETURNED", "HUB_HOLD", "CANCELLED_AT_PICKUP"];
       return past.some((p) => st.includes(p));
     }
+    // v10.25: Read-Only 5-Step Customer Lifecycle Milestone Tracker & Warranty Bar (Non-Mutating)
+    function renderV1025MilestoneTracker(o) {
+      if (!o) return "";
+      const stU = String(o.stage || "").toUpperCase();
+      if (stU.includes("CANCELLED") || stU === "HUB_HOLD" || stU.includes("RETURN") || o.quoteStatus === "Declined") return "";
+      const steps = ["Booked", "Quote Approved", "Pickup / Shop In-Progress", "Ready / Out for Delivery", "Delivered / Warranty"];
+      let idx = 0;
+      if (stU === "DELIVERED") idx = 4;
+      else if (stU.includes("READY_FOR_DELIVERY") || stU.includes("REPAIR COMPLETE") || stU.includes("OUT FOR DELIVERY") || stU.includes("OUT_FOR_DELIVERY")) idx = 3;
+      else if (o.pickupConfirmed === true || stU.includes("PICKED") || stU.includes("IN_TRANSIT") || stU.includes("AT SHOP") || stU.includes("AT_SHOP") || stU.includes("INSPECTING") || stU.includes("REPAIRING")) idx = 2;
+      else if (o.quoteApproved === true || o.quoteStatus === "Accepted" || stU.includes("QUOTE_APPROVED") || o.orderType === "ACCESSORY_ONLY") idx = 1;
+      const isDelivered = stU === "DELIVERED";
+      return `
+        <div id="v1025OrderMilestoneCard" class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-black text-[#0F172A]">📍 Live Milestone Tracker</span>
+            <span class="text-[10px] font-bold text-[#2563EB]">${steps[idx]}</span>
+          </div>
+          <div class="grid grid-cols-5 gap-1">
+            ${steps.map((lbl, i) => `
+              <div class="flex flex-col items-center text-center gap-1">
+                <div class="w-full h-1.5 rounded-full ${i <= idx ? "bg-[#22C55E]" : "bg-slate-200"}"></div>
+                <span class="text-[9px] leading-tight ${i <= idx ? "font-black text-[#0F172A]" : "font-semibold text-slate-400"}">${i < idx ? "✓ " : ""}${lbl}</span>
+              </div>`).join("")}
+          </div>
+          <div id="v1025WarrantyActionBar" class="pt-1.5 border-t border-slate-200 flex flex-wrap items-center gap-1.5">
+            ${isDelivered
+              ? `<button type="button" data-v1025-pdf="${esc(o.orderId)}" class="v1025-warranty-pdf-btn px-2.5 py-1 rounded-lg bg-[#0F172A] text-[#22C55E] text-[10.5px] font-black">📄 PDF Warranty Card</button>`
+              : `<span class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[10px] font-bold text-slate-600">🛡️ Warranty activates on delivery</span>`}
+            <button type="button" class="v1025-help-warranty-btn px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-[#2563EB] text-[10.5px] font-extrabold">Help &amp; Warranty</button>
+            <a href="tel:+918847483009" class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-[10.5px] font-extrabold">📞 +91-8847483009</a>
+          </div>
+        </div>`;
+    }
     function renderStageTimeline(o) {
       const st = o.stage || "Ready for Pickup";
       if (o.orderType === "ACCESSORY_ONLY") {
@@ -4092,6 +4662,7 @@
 
     function switchBottomTab(tab) {
       if (tab === "helpWarranty") {
+        if (typeof renderCustomerFaqAccordion === "function") { try { renderCustomerFaqAccordion(getActiveAppLang()); } catch (e) {} }
         const hw = document.getElementById("helpWarrantyModal");
         if (hw) hw.classList.remove("hidden");
         return;
@@ -4107,14 +4678,42 @@
     document.getElementById("heroBookBtn").addEventListener("click", () => switchBottomTab("book"));
 
     // ==================== HOME & FULL APPLE IPHONE 6-17 CATALOG ====================
+    window._v1025ServiceFilter = window._v1025ServiceFilter || "all";
+    window._v1025ServiceQuery = window._v1025ServiceQuery || "";
     function renderHomeServices() {
       const grid = document.getElementById("tenServicesGrid");
-      grid.innerHTML = TEN_SERVICES.map((s) => `
+      const cat = String(window._v1025ServiceFilter || "all").toLowerCase();
+      const q = String(window._v1025ServiceQuery || "").trim().toLowerCase();
+      const filtered = TEN_SERVICES.filter((s) => {
+        const hay = `${s.title} ${s.desc} ${s.id}`.toLowerCase();
+        const catOk = cat === "all"
+          || (cat === "screen" && /screen|display|glass|c1/.test(hay))
+          || (cat === "battery" && /battery|c4/.test(hay))
+          || (cat === "charging" && /charg|port|c7/.test(hay));
+        const qOk = !q || hay.includes(q);
+        return catOk && qOk;
+      });
+      grid.innerHTML = filtered.length ? filtered.map((s) => `
         <button type="button" data-sid="${esc(s.id)}" class="home-svc-card text-left p-3 rounded-2xl border border-slate-200 bg-slate-50 hover:border-[#2563EB] transition flex flex-col justify-between gap-1.5">
           <div class="flex items-center justify-between"><span class="text-lg">${s.icon}</span><span class="text-[10px] font-extrabold text-[#2563EB]">Book →</span></div>
           <div><div class="text-xs font-extrabold text-[#0F172A]">${esc(s.title)}</div><div class="text-[10px] text-slate-500 mt-0.5">${esc(s.desc)}</div></div>
-        </button>`).join("");
+        </button>`).join("")
+        : `<div class="col-span-2 rounded-2xl border border-slate-200 bg-slate-50 p-3 text-center text-xs text-slate-600">No matching repair service. <button type="button" id="v1025ResetFilterBtn" class="font-black text-[#2563EB] underline ml-1">Show All</button></div>`;
       grid.querySelectorAll(".home-svc-card").forEach((b) => b.addEventListener("click", () => { selectedServiceId = b.getAttribute("data-sid"); switchBottomTab("book"); }));
+      const rstBtn = document.getElementById("v1025ResetFilterBtn");
+      if (rstBtn) rstBtn.addEventListener("click", () => {
+        window._v1025ServiceFilter = "all";
+        window._v1025ServiceQuery = "";
+        const qi = document.getElementById("v1025QuickSearchInput");
+        if (qi) qi.value = "";
+        document.querySelectorAll(".v1025-filter-pill").forEach((p) => {
+          const isAll = p.getAttribute("data-v1025-cat") === "all";
+          p.className = isAll
+            ? "v1025-filter-pill px-2.5 py-1 rounded-full text-[11px] font-black bg-[#0F172A] text-[#22C55E] border border-[#0F172A] transition"
+            : "v1025-filter-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:border-[#2563EB] transition";
+        });
+        renderHomeServices();
+      });
       renderHomeMsmeCard();
     }
 
@@ -4249,7 +4848,7 @@
       }
       document.getElementById("companyUpiUtrInp").value = "";
       document.getElementById("companyUpiModal").classList.add("hidden");
-      if (roleAuth.riderId) renderRiderPortal();
+      if (roleAuth.riderId && enforceActiveRiderSessionLockout()) renderRiderPortal();
       showToast("🟡 UTR submitted for Admin verification!");
     });
 
@@ -4962,6 +5561,22 @@
           returnOldPart: Boolean(document.getElementById("returnOldPartChk")?.checked), pouchSealId: "",
           createdTs: Date.now(), assignedAt: Date.now(), updatedAt: Date.now(), createdAt: nowIST(), legalConsentTimestamp: nowIST(), legalConsentDevice: getDeviceLog()
         };
+        // v10.26.1.1: Anti-Fraud booking checks (14-day cooldown, GPS proximity, shop hold)
+        const cdCheck = getCustomerDeclineCooldown(phone);
+        if (cdCheck.onCooldown) {
+          rOrder.requiresAdminCooldownApproval = true;
+          rOrder.cooldownAdminApproved = false;
+          rOrder.cooldownSourceOrderId = cdCheck.lastOrderId;
+          rOrder.antiFraudHoldStatus = `HOLD — 14-Day Cooldown (${cdCheck.daysLeft}d left)`;
+          pushAlert(`⏳ ${rOrderId} flagged: Customer had Quote Declined (${cdCheck.lastOrderId}). Manual Admin approval required before dispatch.`, { scope: "admin", orderId: rOrderId });
+        }
+        const bEval = evaluateOrderAntiFraud(rOrder);
+        rOrder.repeatLocationAlert = bEval.repeatLocationAlert;
+        rOrder.shopProximityAlert = bEval.shopProximityAlert;
+        if (shop && shop.pickupsOnHold) {
+          rOrder.antiFraudHoldStatus = rOrder.antiFraudHoldStatus || "HOLD — Shop Pickups Paused";
+          rOrder.requiresAdminCooldownApproval = true;
+        }
         const rRider = assignFairRider(rOrder);
         appState.orders.unshift(rOrder);
         trackFunnelEvent("bookingsSubmitted");
@@ -5160,16 +5775,27 @@
         order.needsAdminAssign = true;
         return null;
       }
+      // v10.26.1.1: 14-day Decline Cooldown requires manual Admin approval before auto-dispatch
+      if (order.requiresAdminCooldownApproval && !order.cooldownAdminApproved) {
+        order.riderId = "";
+        order.assignedRiderId = null;
+        order.riderName = "Unassigned";
+        order.assignedRiderName = "Unassigned";
+        order.riderPhone = "";
+        order.assignedRiderPhone = "";
+        order.riderAcceptStatus = "HOLD — 14-Day Cooldown (Admin Approval)";
+        order.needsAdminAssign = true;
+        return null;
+      }
+      const cPhoneNorm = String(order.customerPhone || "").replace(/\D/g, "").slice(-10);
       const isCodOrd = (order.paymentMode || "").includes("Cash");
       const codLim = Number(appState.maxCodLimit) || 5000;
       const baseEligible = riders.filter((r) =>
-        r &&
-        r.deleted !== true &&
-        r.locked !== true &&
-        r.legalVerified === true &&
+        canRiderOperate(r) &&
         String(r.status || "").toLowerCase() === "online" &&
         r.isOnline !== false &&
         !skipRiderIds.has(String(r.id)) &&
+        !(cPhoneNorm.length === 10 && getEntityPhonesSet(r).has(cPhoneNorm)) &&
         (!isCodOrd || getRiderCashDue(r.id) < codLim)
       );
       const eligible = baseEligible.filter((r) => getRiderCooldownRemainingMs(r) === 0);
@@ -5214,7 +5840,7 @@
       order.assignedRiderId = chosen.id;
       order.assignedRiderName = chosen.name;
       order.assignedRiderPhone = cleanRPh;
-      // v10.24 Two-Leg Dispatch: Track Leg 1 (Pickup) separately; keep Leg 2 (Drop) unassigned until Shopkeeper "Mark Ready"
+      // v10.25 Two-Leg Dispatch: Track Leg 1 (Pickup) separately; keep Leg 2 (Drop) unassigned until Shopkeeper "Mark Ready"
       const isAccLeg = order.orderType === "ACCESSORY_ONLY" || order.category === "Accessories";
       if (!isAccLeg && !order.handedToShop && order.repairStatus !== "READY_FOR_DROP") {
         order.pickupRiderId = chosen.id;
@@ -5232,7 +5858,7 @@
       return chosen;
     }
 
-    // v10.24 Leg 2 Drop Rider Dispatch — Triggered STRICTLY on Shopkeeper "Mark Ready"
+    // v10.25 Leg 2 Drop Rider Dispatch — Triggered STRICTLY on Shopkeeper "Mark Ready"
     function assignDropRiderOnMarkReady(order) {
       if (!order) return null;
       order.repairStatus = "READY_FOR_DROP";
@@ -5241,10 +5867,7 @@
       const codLim = Number(appState.maxCodLimit) || 5000;
       const skipDropIds = new Set((order.dropRejectedByRiderIds || []).map((id) => String(id)));
       const eligible = riders.filter((r) =>
-        r &&
-        r.deleted !== true &&
-        r.locked !== true &&
-        r.legalVerified === true &&
+        canRiderOperate(r) &&
         String(r.status || "").toLowerCase() === "online" &&
         r.isOnline !== false &&
         !skipDropIds.has(String(r.id)) &&
@@ -5592,6 +6215,7 @@
             <span class="px-3 py-1 rounded-full bg-[#22C55E] text-[#0F172A] text-xs font-black self-start">${esc(match.stage)}</span>
           </div>
           ${renderStageTimeline(match)}
+          ${renderV1025MilestoneTracker(match)}
           ${renderAssignedRiderCard(match, false)}
           ${(() => {
             const cw = getReferralWallet(match.customerPhone, true);
@@ -5703,6 +6327,7 @@
         match.paymentStatus = tAfter.grandTotal > 0 ? "UNPAID" : "₹0 Free Return";
         match.stage = "Return Pickup Ready — Free Return (₹0)";
         match.updatedAt = Date.now();
+        applyZeroReturnHold(match, "Quote Declined");
         pushAlert(`Quote declined for ${match.orderId}. ₹0 Free Return assigned to ${match.riderName}.`, { scope: "customer", orderId: match.orderId, customerPhone: match.customerPhone, shopId: match.shopId, riderId: match.riderId });
         await saveState(); renderTrackResult();
       });
@@ -5807,7 +6432,7 @@
         pushAlert(`❌ Order ${match.orderId} was cancelled by customer before pickup.`, { scope: "admin", orderId: match.orderId, riderId: match.riderId, shopId: match.shopId });
         await saveState();
         renderTrackResult();
-        if (roleAuth.riderId) renderRiderPortal();
+        if (roleAuth.riderId && enforceActiveRiderSessionLockout()) renderRiderPortal();
         showToast(`Order ${match.orderId} cancelled.`);
       });
       const revBtn = document.getElementById("submitReviewBtn");
@@ -5878,10 +6503,23 @@
       e.preventDefault();
       const err = document.getElementById("riderLoginError");
       const rCred = document.getElementById("riderPinInput").value.trim(), rPh10 = normPhone10(rCred);
+      if (rPh10 && findRiderTombstone(null, rPh10)) {
+        err.textContent = "Account suspended or deactivated. Contact Admin.";
+        err.classList.remove("hidden");
+        return;
+      }
       const rider = appState.riders.find((r) => r.pin === rCred || (rPh10 && normPhone10(r.phone) === rPh10));
       if (!rider) { err.textContent = "Invalid 6+ digit Rider Passcode."; err.classList.remove("hidden"); return; }
+      const rAcctStatus = getRiderAccountStatus(rider);
+      if (rAcctStatus === "SUSPENDED" || rAcctStatus === "DELETED" || isRiderTombstonedIn(appState, rider.id, rider.phone)) {
+        err.textContent = "Account suspended or deactivated. Contact Admin.";
+        err.classList.remove("hidden");
+        return;
+      }
       err.classList.add("hidden"); document.getElementById("riderPinInput").value = "";
       roleAuth.riderId = rider.id;
+      roleAuth.riderSessionVersion = Number(rider.sessionVersion || 1);
+      roleAuth.riderAuthToken = "rtok_" + Date.now();
       try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch (e) {}
       document.getElementById("riderLoginGate").classList.add("hidden");
       document.getElementById("riderDashboardContainer").classList.remove("hidden");
@@ -5891,8 +6529,10 @@
     });
 
     function renderRiderPortal() {
+      if (!enforceActiveRiderSessionLockout()) return;
       const rider = appState.riders.find((r) => r.id === roleAuth.riderId);
-      if (!rider) return;
+      if (!rider) return clearRiderSessionState("Account suspended or deactivated. Contact Admin.");
+      const riderCanOp = canRiderOperate(rider);
       const c = document.getElementById("riderDashboardContainer");
       const jobs = appState.orders
         .filter((o) => {
@@ -5926,10 +6566,10 @@
               ${getRiderCooldownRemainingMs(rider) > 0 ? `<div class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-sky-100 border border-sky-300 text-sky-900 text-[11px] font-black">❄️ 5-Min Cooling Period Active: <span class="font-mono" data-deadline-ms="${Number(rider.cooldownUntil)}">${formatMmSs(getRiderCooldownRemainingMs(rider))}</span> left</div>` : ""}
             </div>
             <div class="flex items-center gap-1.5">
-              <select id="riderStatusSel" class="rounded-xl border px-2.5 py-1.5 text-xs font-bold bg-slate-50">
-                <option value="online" ${rider.status === "online" ? "selected" : ""}>🟢 Online</option>
-                <option value="busy" ${rider.status === "busy" ? "selected" : ""}>🟡 Busy</option>
-                <option value="offline" ${rider.status === "offline" ? "selected" : ""}>🔴 Offline</option>
+              <select id="riderStatusSel" ${!riderCanOp ? "disabled" : ""} class="rounded-xl border px-2.5 py-1.5 text-xs font-bold ${!riderCanOp ? "bg-slate-200 text-slate-500 cursor-not-allowed" : "bg-slate-50"}">
+                ${riderCanOp ? `<option value="online" ${rider.status === "online" ? "selected" : ""}>🟢 Online</option>
+                <option value="busy" ${rider.status === "busy" ? "selected" : ""}>🟡 Busy</option>` : ""}
+                <option value="offline" ${(!riderCanOp || rider.status === "offline") ? "selected" : ""}>🔴 ${riderCanOp ? "Offline" : "Offline (Locked)"}</option>
               </select>
               <button id="lockRiderBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#0F172A] text-white text-xs font-bold">🔒 Lock</button>
             </div>
@@ -5980,7 +6620,7 @@
             <button type="button" data-legal-open="rider" class="text-[#2563EB] underline font-extrabold">Open Full-Screen Rider Legal Modal (EN / हिं / ਪੰ) ↗</button>
             <label class="flex items-start gap-2 bg-white rounded-xl border p-2.5 cursor-pointer">
               <input id="rOtpAgreeChk" type="checkbox" ${rider.tcChecked ? "checked" : ""} class="mt-0.5 w-4 h-4 accent-[#2563EB]" />
-              <span class="font-semibold">I confirm I have read, understood, and agreed (in English, Hindi, or Punjabi) to the Delivery Partner Terms (V10.12.08), including 10+2 qualification, sole transport/traffic responsibility, device custody liability, ₹5,000 COD cap, and DPDP Act 2023 privacy rules.</span>
+              <span class="font-semibold">I confirm I have read, understood, and agreed (in English, Hindi, or Punjabi) to the Delivery Partner Terms (${TERMS_VERSION}), including 10+2 qualification, sole transport/traffic responsibility, device custody liability, ₹5,000 COD cap, and DPDP Act 2023 privacy rules.</span>
             </label>
             ${!/^\d{10}$/.test(rider.phone || "") ? `<input id="rSelfPhoneInp" type="tel" maxlength="10" placeholder="Enter your 10-digit Mobile / WhatsApp *" class="w-full rounded-xl border bg-white px-3 py-2 font-mono font-bold" />` : `<div class="text-[11px] font-bold text-slate-600">Rider Mobile: +91 ${esc(rider.phone)}</div>`}
             <button id="rSendWaLegalBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#22C55E] text-[#0F172A] font-black">📲 Send Legal Consent via WhatsApp</button>
@@ -6202,8 +6842,13 @@
         });
       }
       document.getElementById("riderStatusSel").addEventListener("change", (e) => {
+        if (!enforceActiveRiderSessionLockout() || !canRiderOperate(rider)) {
+          e.target.value = "offline";
+          rider.status = "offline"; rider.availability = "Offline"; rider.isOnline = false;
+          return showToast("Account locked — only Active Approved riders can go Online.");
+        }
         rider.status = e.target.value;
-        rider.availability = e.target.value;
+        rider.availability = e.target.value === "online" ? "Online" : (e.target.value === "busy" ? "Busy" : "Offline");
         rider.isOnline = (e.target.value === "online");
         rider.updatedAt = Date.now();
         saveState();
@@ -6235,6 +6880,9 @@
           const expected = rider.activationCode || rider.pendingActivationCode;
           if (!expected || entered !== expected) return showToast("Invalid 6-digit Activation Code from Admin.");
           rider.legalVerified = true;
+          rider.isApproved = true;
+          rider.isSuspended = false;
+          rider.accountStatus = "ACTIVE";
           rider.tcChecked = true;
           rider.activationCode = "";
           rider.pendingActivationCode = "";
@@ -6251,10 +6899,10 @@
           renderRiderPortal();
         });
       }
-      document.getElementById("lockRiderBtn").addEventListener("click", () => { roleAuth.riderId = null; updateBellBadge(); c.innerHTML = ""; c.classList.add("hidden"); document.getElementById("riderLoginGate").classList.remove("hidden"); });
-      c.querySelectorAll(".r-acc-btn").forEach((b) => b.addEventListener("click", async () => { const o = appState.orders.find((x) => x.orderId === b.getAttribute("data-racc")); if (o) { o.riderAcceptStatus = "Accepted"; pushAlert(`Rider ${rider.name} accepted ${o.orderId}.`); await saveState(); renderRiderPortal(); } }));
-      c.querySelectorAll(".r-rej-btn").forEach((b) => b.addEventListener("click", async () => { if (b.disabled) return; b.disabled = true; const o = appState.orders.find((x) => x.orderId === b.getAttribute("data-rrej")); if (o) { await reassignNextRider(o); renderRiderPortal(); } }));
-      c.querySelectorAll(".r-p-btn").forEach((b) => b.addEventListener("click", () => openGeotagModal(b.getAttribute("data-roid"), b.getAttribute("data-rt"))));
+      document.getElementById("lockRiderBtn").addEventListener("click", () => clearRiderSessionState(""));
+      c.querySelectorAll(".r-acc-btn").forEach((b) => b.addEventListener("click", async () => { if (!enforceActiveRiderSessionLockout() || !canRiderOperate(rider)) return showToast("Account suspended or deactivated. Contact Admin."); const o = appState.orders.find((x) => x.orderId === b.getAttribute("data-racc")); if (o) { o.riderAcceptStatus = "Accepted"; pushAlert(`Rider ${rider.name} accepted ${o.orderId}.`); await saveState(); renderRiderPortal(); } }));
+      c.querySelectorAll(".r-rej-btn").forEach((b) => b.addEventListener("click", async () => { if (!enforceActiveRiderSessionLockout() || !canRiderOperate(rider)) return showToast("Account suspended or deactivated. Contact Admin."); if (b.disabled) return; b.disabled = true; const o = appState.orders.find((x) => x.orderId === b.getAttribute("data-rrej")); if (o) { await reassignNextRider(o); renderRiderPortal(); } }));
+      c.querySelectorAll(".r-p-btn").forEach((b) => b.addEventListener("click", () => { if (!enforceActiveRiderSessionLockout() || !canRiderOperate(rider)) return showToast("Account suspended or deactivated. Contact Admin."); openGeotagModal(b.getAttribute("data-roid"), b.getAttribute("data-rt")); }));
       c.querySelectorAll(".r-hm-inp").forEach((inp) => inp.addEventListener("change", (e) => {
         const f = e.target.files && e.target.files[0];
         const oid = inp.getAttribute("data-hm-photo");
@@ -6630,7 +7278,7 @@
           acc.warrantyRefId = ac.warrantyRefId;
         });
       }
-      appState.appVersion = "v10.24";
+      appState.appVersion = APP_VERSION;
     }
 
     function exportShopkeeperWarrantyLedgerExcel(shop) {
@@ -6734,13 +7382,13 @@
 
       // Sheet 3: Digital Sign-Off & Binding (Shopkeeper Identity & Legal Warranty Commitment)
       const legalRef = shop.legalVerified
-        ? `VERIFIED (OTP e-Signed • ${shop.verificationMethod || "OTP"} • ${shop.agreementVersion || "V10.12.08"} • ${shop.legalConsentTimestamp || shop.verifiedTimestamp || "Recorded"})`
+        ? `VERIFIED (OTP e-Signed • ${shop.verificationMethod || "OTP"} • ${shop.agreementVersion || TERMS_VERSION} • ${shop.legalConsentTimestamp || shop.verifiedTimestamp || "Recorded"})`
         : "PENDING OTP e-SIGN VERIFICATION";
       const sheet3Rows = [
         ["TOP IN TOWN FONEFIXER — SHOPKEEPER WARRANTY LEDGER DIGITAL SIGN-OFF", ""],
         ["Field", "Verified Record"],
         ["Platform & Jurisdiction", "TOP IN TOWN FONEFIXER (https://topintownfonefixer.in/ • Nabha, District Patiala, Punjab 147201 • Helpline: +91-8847483009)"],
-        ["PWA Release Version", "v10.22"],
+        ["PWA Release Version", APP_VERSION],
         ["Shopkeeper ID", String(shop.id || "")],
         ["Shop Name", String(shop.shopName || "")],
         ["OTP e-Sign / Legal Consent Verification Reference", legalRef],
@@ -6755,7 +7403,7 @@
         ]
       ];
 
-      const filenameXlsx = `FoneFixer-Shop-Warranty-Ledger-${safeShopSlug}-${todayISTKey()}-v10.22.xlsx`;
+      const filenameXlsx = `FoneFixer-Shop-Warranty-Ledger-${safeShopSlug}-${todayISTKey()}-${APP_VERSION}.xlsx`;
 
       if (window.XLSX && window.XLSX.utils) {
         const wb = window.XLSX.utils.book_new();
@@ -6791,6 +7439,108 @@
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
       showToast("📊 PII-Free 3-Sheet Warranty Ledger (.xls offline fallback) exported!");
+    }
+
+    // ==================== v10.26.1 SHOPKEEPER PROTECTION, NO-PIN CHECK & PRE-GLUE SOP CARD ====================
+    function renderShopkeeperProtectionCard(lang) {
+      const l = (lang === "hi" || lang === "pa") ? lang : "en";
+      const copy = {
+        en: {
+          title: "🛡️ Shopkeeper Protection & No-PIN Check Rules",
+          r1Title: "1. Approved Scope Liability Only:",
+          r1Body: "Shopkeepers are responsible strictly for the approved part/repair in the accepted quote—not for pre-existing or drop-impact internal faults (camera, network IC, speaker, motherboard) discovered later.",
+          r2Title: "2. No-PIN Lock-Screen Pre-Closure Check:",
+          r2Body: "Without asking for customer PINs, verify display touch, top-bar network signal, charging indicator, and lock-screen camera before final pasting/sealing. If a hidden fault (e.g., no network/camera) is spotted on the lock screen before sealing, log/notify via quote update before dispatch.",
+          sop: "Always perform an open-frame test (touch, display, brightness, lock-screen signal) BEFORE applying glue/pasting; defects discovered after pasting are the shopkeeper's responsibility."
+        },
+        hi: {
+          title: "🛡️ शॉपकीपर सुरक्षा और No-PIN जांच नियम",
+          r1Title: "1. केवल स्वीकृत कार्य की जिम्मेदारी:",
+          r1Body: "शॉपकीपर केवल स्वीकृत कोटेशन में शामिल पार्ट/रिपेयर के लिए उत्तरदायी हैं—बाद में सामने आने वाली पूर्व-मौजूदा या ड्रॉप-जनित आंतरिक खराबियों (कैमरा, नेटवर्क IC, स्पीकर, मदरबोर्ड) के लिए नहीं।",
+          r2Title: "2. No-PIN लॉक-स्क्रीन प्री-क्लोज़र जांच:",
+          r2Body: "ग्राहक का PIN मांगे बिना, अंतिम पेस्टिंग/सीलिंग से पहले डिस्प्ले टच, टॉप-बार नेटवर्क सिग्नल, चार्जिंग इंडिकेटर और लॉक-स्क्रीन कैमरा जांच लें। यदि सीलिंग से पहले कोई छिपी खराबी (जैसे नेटवर्क/कैमरा बंद) दिखे, तो डिस्पैच से पहले कोट अपडेट के माध्यम से सूचित करें।",
+          sop: "ग्लू/पेस्टिंग लगाने से पहले हमेशा ओपन-फ्रेम टेस्ट (टच, डिस्प्ले, ब्राइटनेस, लॉक-स्क्रीन सिग्नल) करें; पेस्टिंग के बाद पाई गई खराबी शॉपकीपर की जिम्मेदारी होगी।"
+        },
+        pa: {
+          title: "🛡️ ਸ਼ਾਪਕੀਪਰ ਸੁਰੱਖਿਆ ਅਤੇ No-PIN ਜਾਂਚ ਨਿਯਮ",
+          r1Title: "1. ਸਿਰਫ਼ ਮਨਜ਼ੂਰ ਕੰਮ ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ:",
+          r1Body: "ਦੁਕਾਨਦਾਰ ਸਿਰਫ਼ ਮਨਜ਼ੂਰ ਕੋਟੇਸ਼ਨ ਵਿੱਚ ਸ਼ਾਮਲ ਪਾਰਟ/ਰਿਪੇਅਰ ਲਈ ਜ਼ਿੰਮੇਵਾਰ ਹਨ—ਬਾਅਦ ਵਿੱਚ ਸਾਹਮਣੇ ਆਉਣ ਵਾਲੇ ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਜਾਂ ਡ੍ਰੌਪ-ਕਾਰਨ ਅੰਦਰੂਨੀ ਨੁਕਸ (ਕੈਮਰਾ, ਨੈੱਟਵਰਕ IC, ਸਪੀਕਰ, ਮਦਰਬੋਰਡ) ਲਈ ਨਹੀਂ।",
+          r2Title: "2. No-PIN ਲੌਕ-ਸਕ੍ਰੀਨ ਪ੍ਰੀ-ਕਲੋਜ਼ਰ ਜਾਂਚ:",
+          r2Body: "ਗਾਹਕ ਦਾ PIN ਮੰਗੇ ਬਿਨਾਂ, ਅੰਤਿਮ ਪੇਸਟਿੰਗ/ਸੀਲਿੰਗ ਤੋਂ ਪਹਿਲਾਂ ਡਿਸਪਲੇਅ ਟੱਚ, ਟਾਪ-ਬਾਰ ਨੈੱਟਵਰਕ ਸਿਗਨਲ, ਚਾਰਜਿੰਗ ਇੰਡੀਕੇਟਰ ਅਤੇ ਲੌਕ-ਸਕ੍ਰੀਨ ਕੈਮਰਾ ਚੈੱਕ ਕਰੋ। ਜੇਕਰ ਸੀਲਿੰਗ ਤੋਂ ਪਹਿਲਾਂ ਕੋਈ ਲੁਕਵੀਂ ਖਰਾਬੀ (ਜਿਵੇਂ ਨੈੱਟਵਰਕ/ਕੈਮਰਾ ਬੰਦ) ਦਿਖੇ, ਤਾਂ ਡਿਸਪੈਚ ਤੋਂ ਪਹਿਲਾਂ ਕੋਟ ਅਪਡੇਟ ਰਾਹੀਂ ਸੂਚਿਤ ਕਰੋ।",
+          sop: "ਗਲੂ/ਪੇਸਟਿੰਗ ਲਗਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਹਮੇਸ਼ਾ ਓਪਨ-ਫ੍ਰੇਮ ਟੈਸਟ (ਟੱਚ, ਡਿਸਪਲੇਅ, ਬ੍ਰਾਈਟਨੈੱਸ, ਲੌਕ-ਸਕ੍ਰੀਨ ਸਿਗਨਲ) ਕਰੋ; ਪੇਸਟਿੰਗ ਤੋਂ ਬਾਅਦ ਲੱਭੇ ਨੁਕਸ ਦੁਕਾਨਦਾਰ ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਹੋਣਗੇ।"
+        }
+      }[l];
+      return `
+        <details id="skProtectionSopCard" class="rounded-3xl bg-indigo-50/80 border border-indigo-200 p-3.5 text-xs shadow-sm">
+          <summary class="font-black text-[#0F172A] cursor-pointer select-none flex items-center justify-between gap-2">
+            <span>${copy.title}</span>
+            <span class="text-[10px] font-bold text-[#2563EB] shrink-0">Tap to view ▾</span>
+          </summary>
+          <div class="mt-2.5 pt-2.5 border-t border-indigo-200/80 space-y-2 text-slate-700 leading-relaxed">
+            <div class="rounded-xl bg-white border border-indigo-100 p-2.5">
+              <div class="font-black text-[#0F172A]">${copy.r1Title}</div>
+              <p class="mt-0.5 text-[11px]">${copy.r1Body}</p>
+            </div>
+            <div class="rounded-xl bg-white border border-indigo-100 p-2.5">
+              <div class="font-black text-[#0F172A]">${copy.r2Title}</div>
+              <p class="mt-0.5 text-[11px]">${copy.r2Body}</p>
+            </div>
+            <div class="rounded-xl bg-amber-50 border border-amber-300 px-3 py-2 text-[11px] font-extrabold text-amber-950 leading-snug break-words">
+              ⚠️ ${copy.sop}
+            </div>
+          </div>
+        </details>`;
+    }
+
+    // ==================== v10.26.1 TRILINGUAL 8-QUESTION CUSTOMER FAQ ACCORDION (HELP & WARRANTY) ====================
+    function renderCustomerFaqAccordion(lang) {
+      const container = document.getElementById("customerFaqAccordion");
+      if (!container) return;
+      const l = (lang === "hi" || lang === "pa") ? lang : "en";
+      const headings = {
+        en: "❓ Frequently Asked Questions (Q1–Q8)",
+        hi: "❓ अक्सर पूछे जाने वाले प्रश्न (Q1–Q8)",
+        pa: "❓ ਅਕਸਰ ਪੁੱਛੇ ਜਾਣ ਵਾਲੇ ਸਵਾਲ (Q1–Q8)"
+      };
+      const faqs = {
+        en: [
+          ["Q1. Will my phone be opened or repaired without my price approval?", "No; the technician inspects first, repair starts only after clicking \"Accept Price\", and declined or unrepairable phones return at ₹0 repair and ₹0 pickup/delivery charge with 4-photo geo-tagged proof."],
+          ["Q2. How is my phone protected during pickup/delivery, and what about internal drop damage?", "Protected by 4-photo geo-tagged proof, a tamper-evident numbered pouch (Seal ID), a 4-digit delivery code self-test (display, touch, network signal, camera, speaker), doorstep return of SIM/SD card and back cover at pickup, and clear protection against pre-existing internal drop faults outside the approved repair."],
+          ["Q3. Do I have to share my phone password, or is my phone number shared with shops?", "No; keep your screen PIN/lock active (App Lock on WhatsApp, Gallery, and UPI is enough), and your mobile number stays masked from shopkeepers—visible only to Admin and your assigned transit rider per active leg."],
+          ["Q4. How do I get my warranty card and how are UPI payments verified?", "Download your Digital Warranty Card (PDF) in Track Job / Help & Warranty (3 Months on Original/OEM, 15 Days on First Copy/Compatible). Payments are accepted only via official Company UPI QR/VPA (verified via 12-digit UTR) or logged COD up to ₹5,000."],
+          ["Q5. How does the ₹50 + ₹50 Refer & Earn program work?", "Share your referral code via WhatsApp; your friend gets ₹50 OFF their first repair order (minimum ₹499), and you receive ₹50 wallet credit once their order is delivered."],
+          ["Q6. What happens if an unrelated internal fault (camera, network signal, speaker, motherboard) appears after a drop?", "Dead, locked, bent, dropped, or liquid-damaged phones carry inherent pre-existing internal risks. Platform and hub liability covers strictly the approved quotation scope; unrelated internal faults require a separate estimate."],
+          ["Q7. What charges apply if I decline a quote, cancel after part procurement, or leave a device unclaimed?", "Declined or unrepairable quotes return at ₹0 repair and ₹0 pickup/delivery charge with 4-photo proof. Cancelling after approval and part procurement may incur diagnostic/restocking charges. Unclaimed devices past 15 days follow Indian Bailment Law (Sections 148–171, Indian Contract Act, 1872)."],
+          ["Q8. Which payment methods are valid and what happens if I pay a rider or shopkeeper directly?", "Only official Company UPI QR/VPA or logged COD up to ₹5,000 are valid. Online UPI requires 12-digit Bank/UPI UTR verification against actual bank credit; fabricated or duplicate UTRs lead to hold/warranty cancellation/recovery. Direct off-app side deals void all platform protection."]
+        ],
+        hi: [
+          ["Q1. क्या मेरी कीमत मंजूरी के बिना मेरा फोन खोला या रिपेयर किया जाएगा?", "नहीं; टेक्नीशियन पहले जांच करता है, ऐप में \"Accept Price\" पर क्लिक करने के बाद ही रिपेयर शुरू होती है, और अस्वीकार/नॉन-रिपेयरेबल फोन 4-फोटो जियोटैग प्रूफ के साथ ₹0 रिपेयर और ₹0 पिकअप/डिलीवरी शुल्क पर वापस किए जाते हैं।"],
+          ["Q2. पिकअप/डिलीवरी के दौरान मेरा फोन कैसे सुरक्षित है, और अंदरूनी ड्रॉप डैमेज का क्या नियम है?", "4-फोटो जियोटैग प्रूफ, टैंपर-प्रूफ नंबर वाले पाउच (Seal ID), 4-अंकीय डिलीवरी कोड सेल्फ-टेस्ट (डिस्प्ले, टच, नेटवर्क सिग्नल, कैमरा, स्पीकर), पिकअप पर SIM/SD कार्ड व बैक कवर की वापसी और स्वीकृत रिपेयर से बाहर पूर्व-मौजूदा आंतरिक ड्रॉप खराबियों की स्पष्ट सीमा द्वारा सुरक्षित।"],
+          ["Q3. क्या मुझे फोन पासवर्ड देना होगा, या मेरा मोबाइल नंबर शॉपकीपर को दिखाया जाता है?", "नहीं; अपना स्क्रीन PIN/लॉक चालू रखें (WhatsApp, Gallery और UPI पर सामान्य App Lock पर्याप्त है)। आपका मोबाइल नंबर शॉपकीपर से छिपा (masked) रहता है—केवल Admin और सक्रिय लेग के राइडर को दिखता है।"],
+          ["Q4. मुझे वारंटी कार्ड कैसे मिलेगा और UPI भुगतान कैसे वेरिफाई होता है?", "अपना डिजिटल वारंटी कार्ड (PDF) Track Job / Help & Warranty से डाउनलोड करें (Original/OEM पर 3 महीने, First Copy/Compatible पर 15 दिन)। भुगतान केवल आधिकारिक कंपनी UPI QR/VPA (12-अंकीय UTR वेरिफाइड) या ₹5,000 तक दर्ज COD द्वारा मान्य है।"],
+          ["Q5. ₹50 + ₹50 Refer & Earn प्रोग्राम कैसे काम करता है?", "अपना रेफरल कोड WhatsApp पर शेयर करें; आपके दोस्त को पहले रिपेयर ऑर्डर (न्यूनतम ₹499) पर ₹50 की छूट मिलेगी, और ऑर्डर डिलीवर होने पर आपको ₹50 वॉलेट क्रेडिट मिलेगा।"],
+          ["Q6. अगर गिरने के बाद कोई अन्य आंतरिक खराबी (कैमरा, नेटवर्क सिग्नल, स्पीकर, मदरबोर्ड) दिखती है तो क्या होगा?", "बंद, लॉक्ड, मुड़े हुए, गिरे या पानी गए फोन में पूर्व-मौजूदा आंतरिक जोखिम रहता है। प्लेटफॉर्म और हब की देनदारी केवल स्वीकृत कोटेशन तक सीमित है; असंबद्ध आंतरिक खराबियों के लिए अलग एस्टीमेट की आवश्यकता होगी।"],
+          ["Q7. कोट अस्वीकार करने, पार्ट मंगवाने के बाद रद्द करने या फोन न लेने पर क्या शुल्क लगेगा?", "अस्वीकार या नॉन-रिपेयरेबल कोट पर 4-फोटो प्रूफ के साथ ₹0 रिपेयर व ₹0 पिकअप/डिलीवरी वापसी। मंजूरी और पार्ट मंगवाने के बाद रद्द करने पर डायग्नोस्टिक/रीस्टॉकिंग शुल्क लागू हो सकता है। 15 दिन से अधिक अनक्लेम्ड फोन पर Indian Bailment Law (Indian Contract Act, 1872 की धाराएं 148–171) लागू होगा।"],
+          ["Q8. कौन से भुगतान तरीके मान्य हैं और राइडर/शॉपकीपर को सीधे भुगतान करने पर क्या होगा?", "केवल आधिकारिक कंपनी UPI QR/VPA या ₹5,000 तक दर्ज COD मान्य हैं। ऑनलाइन UPI के लिए वास्तविक बैंक क्रेडिट के साथ 12-अंकीय UTR सत्यापन अनिवार्य है; फर्जी/डुप्लीकेट UTR पर ऑर्डर होल्ड, वारंटी रद्द और रिकवरी होगी। ऐप से बाहर सीधे लेनदेन पर सभी प्लेटफॉर्म सुरक्षा समाप्त हो जाएगी।"]
+        ],
+        pa: [
+          ["Q1. ਕੀ ਮੇਰੀ ਕੀਮਤ ਮਨਜ਼ੂਰੀ ਤੋਂ ਬਿਨਾਂ ਮੇਰਾ ਫ਼ੋਨ ਖੋਲ੍ਹਿਆ ਜਾਂ ਰਿਪੇਅਰ ਕੀਤਾ ਜਾਵੇਗਾ?", "ਨਹੀਂ; ਟੈਕਨੀਸ਼ੀਅਨ ਪਹਿਲਾਂ ਜਾਂਚ ਕਰਦਾ ਹੈ, ਐਪ ਵਿੱਚ \"Accept Price\" ਦਬਾਉਣ ਤੋਂ ਬਾਅਦ ਹੀ ਰਿਪੇਅਰ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ, ਅਤੇ ਰੱਦ ਜਾਂ ਨਾ-ਰਿਪੇਅਰ ਹੋਣ ਵਾਲੇ ਫ਼ੋਨ 4-ਫ਼ੋਟੋ ਜੀਓ-ਟੈਗ ਸਬੂਤ ਨਾਲ ₹0 ਰਿਪੇਅਰ ਤੇ ₹0 ਪਿੱਕ-ਅੱਪ/ਡਿਲੀਵਰੀ ਚਾਰਜ 'ਤੇ ਵਾਪਸ ਕੀਤੇ ਜਾਂਦੇ ਹਨ।"],
+          ["Q2. ਪਿੱਕ-ਅੱਪ/ਡਿਲੀਵਰੀ ਦੌਰਾਨ ਮੇਰਾ ਫ਼ੋਨ ਕਿਵੇਂ ਸੁਰੱਖਿਅਤ ਹੈ, ਅਤੇ ਅੰਦਰੂਨੀ ਡ੍ਰੌਪ ਨੁਕਸਾਨ ਬਾਰੇ ਕੀ ਨਿਯਮ ਹੈ?", "4-ਫ਼ੋਟੋ ਜੀਓ-ਟੈਗ ਸਬੂਤ, ਟੈਂਪਰ-ਪਰੂਫ਼ ਨੰਬਰ ਵਾਲੇ ਪਾਊਚ (Seal ID), 4-ਅੰਕਾਂ ਦੇ ਡਿਲੀਵਰੀ ਕੋਡ ਸੈਲਫ਼-ਟੈਸਟ (ਡਿਸਪਲੇਅ, ਟੱਚ, ਨੈੱਟਵਰਕ ਸਿਗਨਲ, ਕੈਮਰਾ, ਸਪੀਕਰ), ਪਿੱਕ-ਅੱਪ 'ਤੇ SIM/SD ਕਾਰਡ ਤੇ ਬੈਕ ਕਵਰ ਦੀ ਵਾਪਸੀ ਅਤੇ ਮਨਜ਼ੂਰ ਰਿਪੇਅਰ ਤੋਂ ਬਾਹਰ ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਅੰਦਰੂਨੀ ਡ੍ਰੌਪ ਨੁਕਸ ਦੀ ਸਪਸ਼ਟ ਸੀਮਾ ਰਾਹੀਂ ਸੁਰੱਖਿਅਤ।"],
+          ["Q3. ਕੀ ਮੈਨੂੰ ਫ਼ੋਨ ਦਾ ਪਾਸਵਰਡ ਦੇਣਾ ਪਵੇਗਾ, ਜਾਂ ਮੇਰਾ ਨੰਬਰ ਦੁਕਾਨਦਾਰਾਂ ਨਾਲ ਸਾਂਝਾ ਹੁੰਦਾ ਹੈ?", "ਨਹੀਂ; ਆਪਣਾ ਸਕ੍ਰੀਨ PIN/ਲੌਕ ਚਾਲੂ ਰੱਖੋ (WhatsApp, Gallery ਅਤੇ UPI 'ਤੇ ਆਮ App Lock ਕਾਫ਼ੀ ਹੈ)। ਤੁਹਾਡਾ ਮੋਬਾਈਲ ਨੰਬਰ ਦੁਕਾਨਦਾਰਾਂ ਤੋਂ ਲੁਕਿਆ (masked) ਰਹਿੰਦਾ ਹੈ—ਸਿਰਫ਼ Admin ਅਤੇ ਸਰਗਰਮ ਲੈਗ ਦੇ ਰਾਈਡਰ ਨੂੰ ਹੀ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ।"],
+          ["Q4. ਮੈਨੂੰ ਵਾਰੰਟੀ ਕਾਰਡ ਕਿਵੇਂ ਮਿਲੇਗਾ ਅਤੇ UPI ਭੁਗਤਾਨ ਕਿਵੇਂ ਤਸਦੀਕ ਹੁੰਦਾ ਹੈ?", "ਆਪਣਾ ਡਿਜੀਟਲ ਵਾਰੰਟੀ ਕਾਰਡ (PDF) Track Job / Help & Warranty ਤੋਂ ਡਾਊਨਲੋਡ ਕਰੋ (Original/OEM 'ਤੇ 3 ਮਹੀਨੇ, First Copy/Compatible 'ਤੇ 15 ਦਿਨ)। ਭੁਗਤਾਨ ਸਿਰਫ਼ ਅਧਿਕਾਰਤ ਕੰਪਨੀ UPI QR/VPA (12-ਅੰਕਾਂ ਦੇ UTR ਰਾਹੀਂ ਤਸਦੀਕ) ਜਾਂ ₹5,000 ਤੱਕ ਦਰਜ COD ਰਾਹੀਂ ਮੰਨਣਯੋਗ ਹੈ।"],
+          ["Q5. ₹50 + ₹50 Refer & Earn ਪ੍ਰੋਗਰਾਮ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ?", "ਆਪਣਾ ਰੈਫਰਲ ਕੋਡ WhatsApp 'ਤੇ ਸਾਂਝਾ ਕਰੋ; ਤੁਹਾਡੇ ਦੋਸਤ ਨੂੰ ਪਹਿਲੇ ਰਿਪੇਅਰ ਆਰਡਰ (ਘੱਟੋ-ਘੱਟ ₹499) 'ਤੇ ₹50 ਦੀ ਛੋਟ ਮਿਲੇਗੀ, ਅਤੇ ਆਰਡਰ ਡਿਲੀਵਰ ਹੋਣ 'ਤੇ ਤੁਹਾਨੂੰ ₹50 ਵਾਲਿਟ ਕ੍ਰੈਡਿਟ ਮਿਲੇਗਾ।"],
+          ["Q6. ਜੇਕਰ ਡਿੱਗਣ ਤੋਂ ਬਾਅਦ ਕੋਈ ਹੋਰ ਅੰਦਰੂਨੀ ਖਰਾਬੀ (ਕੈਮਰਾ, ਨੈੱਟਵਰਕ ਸਿਗਨਲ, ਸਪੀਕਰ, ਮਦਰਬੋਰਡ) ਆਉਂਦੀ ਹੈ ਤਾਂ ਕੀ ਹੋਵੇਗਾ?", "ਬੰਦ, ਲੌਕ, ਮੁੜੇ ਹੋਏ, ਡਿੱਗੇ ਜਾਂ ਪਾਣੀ ਗਏ ਫ਼ੋਨਾਂ ਵਿੱਚ ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਅੰਦਰੂਨੀ ਜੋਖਮ ਹੁੰਦਾ ਹੈ। ਪਲੇਟਫਾਰਮ ਅਤੇ ਹੱਬ ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਸਿਰਫ਼ ਮਨਜ਼ੂਰ ਕੋਟੇਸ਼ਨ ਤੱਕ ਸੀਮਤ ਹੈ; ਅਸੰਬੰਧਤ ਅੰਦਰੂਨੀ ਨੁਕਸ ਲਈ ਵੱਖਰਾ ਐਸਟੀਮੇਟ ਲੱਗੇਗਾ।"],
+          ["Q7. ਕੋਟੇਸ਼ਨ ਰੱਦ ਕਰਨ, ਪਾਰਟ ਮੰਗਵਾਉਣ ਤੋਂ ਬਾਅਦ ਕੈਂਸਲ ਕਰਨ ਜਾਂ ਫ਼ੋਨ ਨਾ ਲੈਣ 'ਤੇ ਕੀ ਖਰਚਾ ਲੱਗੇਗਾ?", "ਰੱਦ ਜਾਂ ਨਾ-ਰਿਪੇਅਰ ਹੋਣ ਵਾਲੇ ਕੋਟੇਸ਼ਨ 'ਤੇ 4-ਫ਼ੋਟੋ ਸਬੂਤ ਨਾਲ ₹0 ਰਿਪੇਅਰ ਤੇ ₹0 ਪਿੱਕ-ਅੱਪ/ਡਿਲੀਵਰੀ ਵਾਪਸੀ। ਮਨਜ਼ੂਰੀ ਅਤੇ ਪਾਰਟ ਮੰਗਵਾਉਣ ਤੋਂ ਬਾਅਦ ਰੱਦ ਕਰਨ 'ਤੇ ਜਾਂਚ/ਰੀਸਟੌਕਿੰਗ ਚਾਰਜ ਲੱਗ ਸਕਦਾ ਹੈ। 15 ਦਿਨ ਤੋਂ ਵੱਧ ਨਾ ਲਏ ਫ਼ੋਨਾਂ 'ਤੇ Indian Bailment Law (Indian Contract Act, 1872 ਦੀਆਂ ਧਾਰਾਵਾਂ 148–171) ਲਾਗੂ ਹੋਵੇਗਾ।"],
+          ["Q8. ਕਿਹੜੇ ਭੁਗਤਾਨ ਤਰੀਕੇ ਮੰਨਣਯੋਗ ਹਨ ਅਤੇ ਰਾਈਡਰ ਜਾਂ ਦੁਕਾਨਦਾਰ ਨੂੰ ਸਿੱਧੇ ਪੈਸੇ ਦੇਣ 'ਤੇ ਕੀ ਹੋਵੇਗਾ?", "ਸਿਰਫ਼ ਅਧਿਕਾਰਤ ਕੰਪਨੀ UPI QR/VPA ਜਾਂ ₹5,000 ਤੱਕ ਦਰਜ COD ਮੰਨਣਯੋਗ ਹਨ। ਆਨਲਾਈਨ UPI ਲਈ ਅਸਲੀ ਬੈਂਕ ਕ੍ਰੈਡਿਟ ਨਾਲ 12-ਅੰਕਾਂ ਦਾ UTR ਤਸਦੀਕ ਲਾਜ਼ਮੀ ਹੈ; ਗਲਤ/ਡੁਪਲੀਕੇਟ UTR 'ਤੇ ਆਰਡਰ ਹੋਲਡ, ਵਾਰੰਟੀ ਰੱਦ ਅਤੇ ਰਿਕਵਰੀ ਹੋਵੇਗੀ। ਐਪ ਤੋਂ ਬਾਹਰ ਸਿੱਧੇ ਲੈਣ-ਦੇਣ 'ਤੇ ਸਾਰੀ ਪਲੇਟਫਾਰਮ ਸੁਰੱਖਿਆ ਖ਼ਤਮ ਹੋ ਜਾਵੇਗੀ।"]
+        ]
+      }[l];
+      container.innerHTML = `
+        <div class="text-[11px] font-black text-[#0F172A] pt-1">${headings[l]}</div>
+        ${faqs.map(([q, a]) => `
+          <details class="rounded-2xl bg-slate-50 border border-slate-200 px-3 py-2 text-[11px] text-slate-700">
+            <summary class="font-extrabold text-[#0F172A] cursor-pointer select-none leading-snug">${escapeHtml(q)}</summary>
+            <p class="mt-1.5 pt-1.5 border-t border-slate-200/80 leading-relaxed text-slate-600">${escapeHtml(a)}</p>
+          </details>`).join("")}`;
     }
 
     function renderShopkeeperPortal() {
@@ -6860,7 +7610,7 @@
             <button type="button" data-legal-open="shopkeeper" class="text-[#2563EB] underline font-extrabold">Open Full-Screen Shopkeeper Legal Modal (EN / हिं / ਪੰ) ↗</button>
             <label class="flex items-start gap-2 bg-white rounded-xl border p-2.5 cursor-pointer">
               <input id="skOtpAgreeChk" type="checkbox" ${shop.tcChecked ? "checked" : ""} class="mt-0.5 w-4 h-4 accent-[#2563EB]" />
-              <span class="font-semibold">I confirm I have read, understood, and agreed (in English, Hindi, or Punjabi) to the Shopkeeper Partner Terms (V10.12.08), including OEM/First Copy warranty liability, pre-approval screw-lock, Admin-locked catalog, masked phone privacy, and anti-circumvention rules.</span>
+              <span class="font-semibold">I confirm I have read, understood, and agreed (in English, Hindi, or Punjabi) to the Shopkeeper Partner Terms (${TERMS_VERSION}), including OEM/First Copy warranty liability, pre-approval screw-lock, Admin-locked catalog, masked phone privacy, and anti-circumvention rules.</span>
             </label>
             ${!/^\d{10}$/.test(shop.phone || "") ? `<input id="skSelfPhoneInp" type="tel" maxlength="10" placeholder="Enter your 10-digit Mobile / WhatsApp *" class="w-full rounded-xl border bg-white px-3 py-2 font-mono font-bold" />` : `<div class="text-[11px] font-bold text-slate-600">Shop Mobile: +91 ${esc(shop.phone)}</div>`}
             <button id="skSendWaLegalBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#22C55E] text-[#0F172A] font-black">📲 Send Legal Consent via WhatsApp</button>
@@ -6869,6 +7619,8 @@
               <button id="skVerifyOtpBtn" type="button" class="px-4 py-2 rounded-xl bg-[#0F172A] text-[#22C55E] font-black">Verify &amp; Activate</button>
             </div>
           </div>` : ""}
+
+        ${renderShopkeeperProtectionCard(getActiveAppLang())}
 
         <!-- Today's Ready-for-Payout Balance Card -->
         <div class="rounded-3xl bg-gradient-to-r from-[#0F172A] to-slate-800 text-white p-4 space-y-2 shadow-sm">
@@ -7133,6 +7885,17 @@
                     ${o.partAvailabilityCheckExtended
                       ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-black">✓ 10-Min Part Check Active</span>`
                       : `<button type="button" data-partcheck="${esc(o.orderId)}" class="sk-partcheck-btn px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-extrabold">🔍 Original Part Availability Check (up to 10 mins)</button>`}
+                  </div>
+                  <div class="rounded-xl bg-rose-50/70 border border-rose-200 p-2 space-y-1.5 text-[11px]">
+                    <div class="font-extrabold text-rose-900">🛡️ Diagnostic Gate (Required for Unrepairable / ₹0 Return)</div>
+                    <input type="text" data-diag-note="${esc(o.orderId)}" value="${esc(o.diagnosticNote || "")}" placeholder="Technical note (e.g. Motherboard Short / IC Dead)" class="w-full rounded-lg border bg-white px-2.5 py-1.5 text-xs" />
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      <input type="text" inputmode="numeric" maxlength="6" data-diag-imei="${esc(o.orderId)}" value="${esc(o.imeiLast4 || "")}" placeholder="IMEI last 4–6 digits (dead phone)" class="rounded-lg border bg-white px-2.5 py-1.5 font-mono text-xs" />
+                      <label class="px-2.5 py-1.5 rounded-lg bg-white border border-rose-300 text-rose-800 font-bold text-center cursor-pointer">
+                        📷 ${o.unrepFaultPhotoKey ? "Fault Photo Attached ✓" : "Upload Fault Photo (or note)"}
+                        <input type="file" accept="image/*" capture="environment" data-diag-photo="${esc(o.orderId)}" class="sk-diag-photo sr-only" />
+                      </label>
+                    </div>
                   </div>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <button type="button" data-sendq="${esc(o.orderId)}" class="sk-sendq-btn py-2.5 rounded-xl bg-[#2563EB] text-white text-xs font-black">📤 Send Quote to Customer</button>
@@ -7672,10 +8435,37 @@
         pushAlert(`Quote ₹${ord.totalPrice} (${ord.estimatedReturnTime}) shared for ${oid}. Waiting your approval.`, { scope: "customer", orderId: ord.orderId, customerPhone: ord.customerPhone, shopId: ord.shopId, riderId: ord.riderId });
         saveStateBg(); renderShopkeeperPortal();
       }));
+      c.querySelectorAll(".sk-diag-photo").forEach((inp) => inp.addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        const oid = inp.getAttribute("data-diag-photo");
+        if (!f || !oid) return;
+        const ord = appState.orders.find((o) => o.orderId === oid);
+        if (!ord) return;
+        compressImageToBase64(f, `FONEFIXER | ${oid} | FAULT DIAGNOSTIC`, `IST: ${nowIST()}`, async (url) => {
+          const fk = `ord_${oid}_unrepFault`;
+          await saveMediaToCloud(fk, url);
+          ord.unrepFaultPhotoKey = fk;
+          ord.updatedAt = Date.now();
+          await saveState();
+          renderShopkeeperPortal();
+          showToast("📷 Fault diagnostic photo uploaded!");
+        });
+      }));
       c.querySelectorAll(".sk-unrep-btn").forEach((b) => b.addEventListener("click", async () => {
         const oid = b.getAttribute("data-unrep"), ord = appState.orders.find((o) => o.orderId === oid);
         if (!ord) return;
+        const diagNote = (c.querySelector(`input[data-diag-note="${oid}"]`)?.value || "").trim();
+        const diagImei = (c.querySelector(`input[data-diag-imei="${oid}"]`)?.value || "").replace(/\D/g, "").slice(-6);
+        if (diagNote.length < 5 && !ord.unrepFaultPhotoKey) {
+          showToast("⚠️ Diagnostic Gate: Enter a technical note (min 5 chars) OR upload 1 fault photo!");
+          return;
+        }
+        if (diagNote) ord.diagnosticNote = diagNote;
+        if (diagImei.length >= 4) ord.imeiLast4 = diagImei;
         ord.quoteStatus = "Declined";
+        ord.repairOutcome = "UNREPAIRABLE";
+        ord.isUnrepairable = true;
+        ord.unrepairableAtMs = Date.now();
         ord.repairQuoteAmount = 0;
         ord.quoteAmount = 0;
         ord.shopBaseRate = 0;
@@ -7686,7 +8476,8 @@
         ord.paymentStatus = tUnrep.grandTotal > 0 ? "UNPAID" : "₹0 Free Return";
         ord.stage = "Return Pickup Ready — Free Return (₹0)";
         ord.updatedAt = Date.now();
-        appendCustodyLog(ord, "Marked Unrepairable (₹0 Return)", "Shop", shop.shopName, ord.riderName || "Rider");
+        applyZeroReturnHold(ord, "Unrepairable");
+        appendCustodyLog(ord, `Marked Unrepairable (₹0 Return)${diagNote ? ` — ${diagNote}` : ""}`, "Shop", shop.shopName, ord.riderName || "Rider");
         pushAlert(`❌ ${ord.orderId} marked Unrepairable (₹0 Free Return). Rider ${ord.riderName || ""} alerted.`, { scope: "customer", orderId: ord.orderId, customerPhone: ord.customerPhone, shopId: ord.shopId, riderId: ord.riderId });
         await saveState(); renderShopkeeperPortal();
       }));
@@ -8509,7 +9300,7 @@
         <!-- v10.22 Live Rules (/config/liveRules.json) & Self-Healing Incident Monitor -->
         <div class="bg-white rounded-3xl border p-4 space-y-2 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-sm font-black">🛡️ Live Rules &amp; Self-Healing Monitor (v10.24)</div>
+            <div class="text-sm font-black">🛡️ Live Rules &amp; Self-Healing Monitor (${APP_VERSION})</div>
             <span class="px-2.5 py-0.5 rounded-full ${window.LIVE_RULES_META && window.LIVE_RULES_META.source.startsWith("firebase:") ? "bg-emerald-100 text-emerald-800" : "bg-blue-100 text-blue-800"} text-[10px] font-black">${esc((window.LIVE_RULES_META && window.LIVE_RULES_META.source) || "built-in defaults")}</span>
           </div>
           <div class="text-[11px] text-slate-600">
@@ -8597,7 +9388,9 @@
                 </div>
                 ${appState.shops.map((sh) => {
                   const dueOrders = allOrders.filter((o) => o.shopId === sh.id && o.stage === "Delivered" && o.quoteStatus !== "Declined" && (o.paymentStatus === "VERIFIED_PAID" || o.paymentStatus === "Paid by Customer (Cash Deposited)") && o.shopSettled !== true);
-                  const dueAmt = dueOrders.reduce((sum, o) => sum + (Number(o.shopNetPayable) || 0), 0);
+                  const grossDueAmt = dueOrders.reduce((sum, o) => sum + (Number(o.shopNetPayable) || 0), 0);
+                  const pendingRecov = Number(sh.pendingRecoveryDeductions || 0);
+                  const dueAmt = Math.max(0, grossDueAmt - pendingRecov);
                   const todayShopSett = (appState.shopSettlements || []).slice().reverse().find((s) => s.shopId === sh.id && s.dateIST === todayISTKey());
                   return `
                     <div class="rounded-2xl border bg-slate-50 p-3 space-y-2 text-xs">
@@ -8654,7 +9447,8 @@
                 ${!appState.riders.length ? `<div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4 text-center text-xs text-slate-500 font-semibold">No riders registered yet.</div>` : ""}
                 ${appState.riders.map((rd) => {
                   const legEntries = getRiderSettlementEntries(rd.id, riderDateKey);
-                  const unsettled = legEntries.filter((e) => !e.settled);
+                  const unsettled = legEntries.filter((e) => !e.settled && !e.holdReason && !e.forfeited);
+                  const heldLegs = legEntries.filter((e) => !e.settled && (e.holdReason || e.forfeited));
                   const dueAmt = unsettled.reduce((s, e) => s + (Number(e.amount) || 0), 0);
                   const codCash = getRiderCashDue(rd.id);
                   const settledRec = (appState.riderSettlements || []).find((s) => s.riderId === rd.id && s.dateIST === riderDateKey);
@@ -8662,7 +9456,7 @@
                     <div class="rounded-2xl border bg-slate-50 p-3 space-y-2">
                       <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <b>🛵 ${esc(rd.name)}</b> • Completed Legs: <b>${legEntries.length}</b> • COD Collected: <b>₹${codCash.toLocaleString("en-IN")}</b>
+                          <b>🛵 ${esc(getHistoricalRiderLabel(rd.id, rd.name))}</b> • Completed Legs: <b>${legEntries.length}</b> • COD Collected: <b>₹${codCash.toLocaleString("en-IN")}</b>
                           <div class="mt-0.5">${dueAmt > 0 ? `<span class="text-amber-700 font-black">🟠 Payout Due: ₹${dueAmt.toLocaleString("en-IN")}</span>` : (legEntries.length > 0 && settledRec ? `<span class="text-emerald-700 font-black">✅ Settled ₹${Number(settledRec.amount || 0).toLocaleString("en-IN")} (UTR: <span class="font-mono">${esc(settledRec.utr)}</span>)</span>` : `<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-bold">₹0 Due</span>`)}</div>
                         </div>
                       </div>
@@ -8670,7 +9464,7 @@
                       <details class="rounded-xl bg-white border px-2.5 py-1.5">
                         <summary class="cursor-pointer text-[11px] font-bold text-[#2563EB]">Audit Leg Payouts (${legEntries.length})</summary>
                         <div class="mt-1.5 space-y-1">
-                          ${legEntries.map((e) => `<div class="flex justify-between items-center text-[11px] border-t pt-1 gap-2"><span><b>${esc(e.order.orderId)}</b> <span class="px-1.5 py-0.5 rounded bg-slate-100 text-[9px] font-mono font-bold">${esc(e.legType)}</span> • ${esc(formatAssignedIST(e.order.deliveredAtMs || e.order.deliveredAt))}</span><span class="font-black shrink-0">₹${Number(e.amount)} ${e.settled ? "✅" : "⏳"}</span></div>`).join("")}
+                          ${legEntries.map((e) => `<div class="flex justify-between items-center text-[11px] border-t pt-1 gap-2"><span><b>${esc(e.order.orderId)}</b> <span class="px-1.5 py-0.5 rounded bg-slate-100 text-[9px] font-mono font-bold">${esc(e.legType)}</span>${e.holdReason ? ` <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[9px] font-black">${esc(e.holdReason)}</span>` : ""} • ${esc(formatAssignedIST(e.order.deliveredAtMs || e.order.deliveredAt))}</span><span class="font-black shrink-0">₹${Number(e.amount)} ${e.settled ? "✅" : (e.holdReason ? "🛑" : "⏳")}</span></div>`).join("")}
                         </div>
                       </details>` : ""}
                       ${dueAmt > 0 ? `
@@ -8686,7 +9480,62 @@
         </div>
 
         <div class="${admTab === "orders" ? "" : "hidden"} space-y-3">
-        <!-- v10.24 Dedicated Soft Delay Reminder Panel (Admin Desk) -->
+        <!-- v10.26.1.1 Anti-Fraud Audit Queue & Decline Ratio Monitor (Admin Desk) -->
+        ${(() => {
+          const dm = getPartnerDeclineMetrics();
+          const flaggedOrders = allOrders.filter((o) => {
+            if (!o) return false;
+            const ev = evaluateOrderAntiFraud(o);
+            return ev.flags.length > 0 || (isZeroReturnOrder(o) && !o.adminAuditApproved && !o.riderFraudForfeited);
+          });
+          return `
+            <div id="antiFraudAdminPanel" class="bg-white rounded-3xl border-2 ${flaggedOrders.length > 0 ? "border-rose-400" : "border-slate-200"} p-4 space-y-3 shadow-sm text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-black text-[#0F172A] flex items-center gap-1.5">
+                    <span>🛡️ Anti-Fraud Audit &amp; Decline Ratio</span>
+                    <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black">${APP_VERSION}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-500">T+1 ₹0 return hold • Max 2/day cap • 14d cooldown • 30d IMEI check • Decline Ratio = (Declined + Unrepairable) ÷ Total</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full ${flaggedOrders.length ? "bg-rose-100 text-rose-800" : "bg-emerald-100 text-emerald-800"} font-black">${flaggedOrders.length} Flagged</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                <div class="rounded-2xl bg-slate-50 border p-2.5 space-y-1">
+                  <div class="font-black text-[#0F172A] text-[11px]">🛵 Rider Decline Ratios</div>
+                  ${dm.riders.length ? dm.riders.map((r) => `<div class="flex justify-between items-center text-[11px] ${r.alert ? "text-rose-700 font-black bg-rose-50 px-1.5 py-0.5 rounded" : "text-slate-700"}"><span>${esc(r.label)} (${r.declined}/${r.total})</span><span>${r.ratio}% ${r.alert ? "🚨" : ""}</span></div>`).join("") : `<div class="text-[10px] text-slate-500">No repair orders yet.</div>`}
+                </div>
+                <div class="rounded-2xl bg-slate-50 border p-2.5 space-y-1">
+                  <div class="font-black text-[#0F172A] text-[11px]">🏪 Shop Decline Ratios (&gt;35% Highlight)</div>
+                  ${dm.shops.length ? dm.shops.map((s) => {
+                    const shObj = (appState.shops || []).find((x) => String(x.id) === String(s.key));
+                    const isPaused = Boolean(shObj && shObj.pickupsOnHold);
+                    return `<div class="flex justify-between items-center gap-2 text-[11px] ${s.alert ? "text-rose-700 font-black bg-rose-50 px-1.5 py-0.5 rounded" : "text-slate-700"}"><span>${esc(s.label)} (${s.declined}/${s.total})</span><span class="flex items-center gap-1.5">${s.ratio}% ${s.alert ? "🚨" : ""}<button type="button" data-af-hold-shop="${esc(s.key)}" class="af-hold-shop-btn px-1.5 py-0.5 rounded border text-[9px] font-black ${isPaused ? "bg-emerald-600 text-white border-emerald-700" : "bg-white text-slate-800 border-slate-300"}">${isPaused ? "Resume" : "Hold"}</button></span></div>`;
+                  }).join("") : `<div class="text-[10px] text-slate-500">No repair orders yet.</div>`}
+                </div>
+              </div>
+              ${flaggedOrders.length ? `
+                <div class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                  ${flaggedOrders.map((o) => {
+                    const ev = evaluateOrderAntiFraud(o);
+                    return `
+                      <div class="rounded-2xl border border-rose-200 bg-rose-50/50 p-2.5 space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5">
+                          <div><b>${esc(o.orderId)}</b> • ${esc(o.deviceModel || "")} • ${esc(o.shopName || "")} • 🛵 ${esc(o.riderName || "Unassigned")}${o.imeiLast4 ? ` • IMEI: <span class="font-mono font-bold">${esc(o.imeiLast4)}</span>` : ""}</div>
+                          <div class="flex flex-wrap gap-1">${ev.flags.map((f) => `<span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px] font-black">${esc(f)}</span>`).join("")}</div>
+                        </div>
+                        ${o.diagnosticNote ? `<div class="text-[10px] text-slate-700"><b>Diagnostic Note:</b> ${esc(o.diagnosticNote)}</div>` : ""}
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                          <button type="button" data-af-approve="${esc(o.orderId)}" class="af-approve-btn px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-black">✅ Approve T+1 / Cooldown</button>
+                          <button type="button" data-af-rider-fraud="${esc(o.orderId)}" class="af-rider-fraud-btn px-2.5 py-1 rounded-lg bg-rose-700 text-white text-[10px] font-black">🚫 Mark Rider Fraud — ₹0 Payout</button>
+                          <button type="button" data-af-shop-charge="${esc(o.orderId)}" class="af-shop-charge-btn px-2.5 py-1 rounded-lg bg-[#0F172A] text-amber-300 text-[10px] font-black">💸 Charge Shopkeeper — ₹60 Trip Recovery</button>
+                        </div>
+                      </div>`;
+                  }).join("")}
+                </div>` : ""}
+            </div>`;
+        })()}
+        <!-- v10.25 Dedicated Soft Delay Reminder Panel (Admin Desk) -->
         ${(() => {
           const sdq = getSoftDelayQueueItems();
           const collapsed = Boolean(window._sdPanelCollapsed);
@@ -8697,7 +9546,7 @@
                 <div>
                   <div class="text-sm font-black text-[#0F172A] flex items-center gap-1.5">
                     <span>⏰ Soft Delay Reminder Panel</span>
-                    <span class="px-2 py-0.5 rounded-full bg-[#0F172A] text-[#22C55E] text-[10px] font-black">v10.24</span>
+                    <span class="px-2 py-0.5 rounded-full bg-[#0F172A] text-[#22C55E] text-[10px] font-black">${APP_VERSION}</span>
                   </div>
                   <div class="text-[11px] text-slate-500">Centralized active repair turnaround queue • Most overdue sorted first • Live threshold: <b>${sdq.thresholdMins} mins</b></div>
                 </div>
@@ -8955,26 +9804,45 @@
         <div class="bg-white rounded-3xl border p-4 space-y-2.5 shadow-sm">
           <div class="text-sm font-black">Pickup Partners (${appState.riders.length})</div>
           ${!appState.riders.length ? `<div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4 text-center text-xs text-slate-600 font-semibold">🛵 No delivery riders registered yet. Add your first live Nabha rider below.</div>` : ""}
-          ${appState.riders.map((r) => `
-            <div class="rounded-2xl border bg-slate-50 p-3 space-y-2 text-xs">
+          ${appState.riders.map((r) => {
+            const ridStr = String(r.id);
+            const rAcct = getRiderAccountStatus(r);
+            const isActiveR = rAcct === "ACTIVE";
+            const isSuspR = rAcct === "SUSPENDED";
+            const pinRevealed = window._revealedRiderPins && window._revealedRiderPins.has(ridStr);
+            const maskedPin = "••••••••";
+            const statusLockedLabel = isSuspR ? "Offline — Suspended" : "Offline — Locked until Approved";
+            return `
+            <div class="rounded-2xl border ${isSuspR ? "border-rose-300 bg-rose-50/40" : "bg-slate-50"} p-3 space-y-2 text-xs">
               <div class="flex flex-wrap justify-between items-center gap-2">
                 <div>
-                  <span>🛵 <b>${esc(r.name)}</b> • PIN: <b class="font-mono text-[#2563EB]">${esc(r.pin)}</b> • ${/^\d{10}$/.test(r.phone || "") ? `<span class="font-bold">📞 +91 ${esc(r.phone)}</span>` : `<span class="text-amber-700 font-bold">⚠️ Phone Not Set</span>`}</span>
-                  <div class="text-[11px] ${r.legalVerified ? "text-emerald-700 font-bold" : "text-amber-800 font-bold"}">${r.legalVerified ? "✅ Legal Agreement Verified (OTP e-Signed)" : `🟠 Pending Verification — 6-Digit Activation Code: <b class="font-mono text-[#2563EB] select-all">${esc(r.activationCode || r.pendingActivationCode || "")}</b>`}</div>${renderPartnerAuditProof(r)}
-                  ${getRiderCooldownRemainingMs(r) > 0 ? `<div class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-sky-100 border border-sky-300 text-sky-900 text-[10px] font-black">❄️ 5m Cooldown: <span class="font-mono" data-deadline-ms="${Number(r.cooldownUntil)}">${formatMmSs(getRiderCooldownRemainingMs(r))}</span> <button type="button" data-clear-cd="${esc(r.id)}" class="a-clear-cd underline text-[#2563EB] ml-1">Clear</button></div>` : ""}
+                  <span class="inline-flex flex-wrap items-center gap-1">🛵 <b>${esc(r.name)}</b> • PIN: <b class="font-mono text-[#2563EB]">${pinRevealed ? esc(r.pin) : maskedPin}</b> <button type="button" data-rpin-eye="${esc(ridStr)}" class="a-r-pin-eye px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold" title="${pinRevealed ? "Hide PIN" : "Show PIN"}">${pinRevealed ? "🙈" : "👁️"}</button> • ${/^\d{10}$/.test(r.phone || "") ? `<span class="font-bold">📞 +91 ${esc(r.phone)}</span>` : `<span class="text-amber-700 font-bold">⚠️ Phone Not Set</span>`}</span>
+                  <div class="mt-0.5 text-[11px] ${isSuspR ? "text-rose-800 font-black" : (isActiveR ? "text-emerald-700 font-bold" : "text-amber-800 font-bold")}">
+                    ${isSuspR
+                      ? `⛔ SUSPENDED — Login &amp; Dispatch Blocked${r.suspendReason ? ` <span class="font-semibold text-rose-700">(${esc(r.suspendReason)})</span>` : ""}`
+                      : (isActiveR
+                        ? "✅ ACTIVE — Legal Agreement Verified (OTP e-Signed)"
+                        : `🟠 PENDING_VERIFICATION — 6-Digit Activation Code: <b class="font-mono text-[#2563EB] select-all">${esc(r.activationCode || r.pendingActivationCode || "")}</b>`)}
+                  </div>${renderPartnerAuditProof(r)}
+                  ${getRiderCooldownRemainingMs(r) > 0 ? `<div class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-sky-100 border border-sky-300 text-sky-900 text-[10px] font-black">❄️ 5m Cooldown: <span class="font-mono" data-deadline-ms="${Number(r.cooldownUntil)}">${formatMmSs(getRiderCooldownRemainingMs(r))}</span> <button type="button" data-clear-cd="${esc(ridStr)}" class="a-clear-cd underline text-[#2563EB] ml-1">Clear</button></div>` : ""}
                 </div>
-                <div class="flex items-center gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
                   ${/^\d{10}$/.test(r.phone || "") ? `<a href="${waLink("91" + r.phone, `Hi ${r.name}, message from TOP IN TOWN FONEFIXER Admin.`)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-[#22C55E] text-[#0F172A] font-black" title="WhatsApp Rider">💬</a>` : ""}
-                  <select data-rst="${esc(r.id)}" class="a-r-st rounded-lg border bg-white px-2 py-1 font-bold"><option value="online" ${r.status === "online" ? "selected" : ""}>Online</option><option value="busy" ${r.status === "busy" ? "selected" : ""}>Busy</option><option value="offline" ${r.status === "offline" ? "selected" : ""}>Offline</option></select>
-                  <button type="button" data-rdel="${esc(r.id)}" class="a-r-del px-2 py-1 rounded bg-rose-50 text-rose-700 font-bold">🗑️</button>
+                  <select data-rst="${esc(ridStr)}" ${!isActiveR ? "disabled" : ""} class="a-r-st rounded-lg border px-2 py-1 font-bold ${!isActiveR ? "bg-slate-200 text-slate-500 cursor-not-allowed text-[10px]" : "bg-white"}">
+                    ${isActiveR ? `<option value="online" ${r.status === "online" ? "selected" : ""}>Online</option><option value="busy" ${r.status === "busy" ? "selected" : ""}>Busy</option><option value="offline" ${r.status === "offline" ? "selected" : ""}>Offline</option>` : `<option value="offline" selected>${statusLockedLabel}</option>`}
+                  </select>
+                  <button type="button" data-rdel="${esc(ridStr)}" class="a-r-del px-2 py-1 rounded bg-rose-50 text-rose-700 font-bold" title="Permanently Delete Rider">🗑️</button>
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t">
-                <input type="tel" maxlength="10" value="${esc(r.phone || "")}" placeholder="10-digit WhatsApp" data-rphone-inp="${esc(r.id)}" class="w-36 rounded-lg border bg-white px-2 py-1 font-mono" />
-                <button type="button" data-save-rphone="${esc(r.id)}" class="a-save-rphone px-2.5 py-1 rounded-lg bg-[#0F172A] text-white font-bold">Save Phone</button>
-                ${!r.legalVerified ? `<button type="button" data-send-code-role="rider" data-send-code-id="${esc(r.id)}" class="a-send-code-wa px-2.5 py-1 rounded-lg bg-[#22C55E] text-[#0F172A] font-black">📲 Send Code via WhatsApp</button><button type="button" data-approle="rider" data-appid="${esc(r.id)}" class="a-app-partner px-2.5 py-1 rounded-lg bg-[#2563EB] text-white font-black">✅ Approve &amp; Activate Now</button>` : ""}
+                <input type="tel" maxlength="10" value="${esc(r.phone || "")}" placeholder="10-digit WhatsApp" data-rphone-inp="${esc(ridStr)}" class="w-36 rounded-lg border bg-white px-2 py-1 font-mono" />
+                <button type="button" data-save-rphone="${esc(ridStr)}" class="a-save-rphone px-2.5 py-1 rounded-lg bg-[#0F172A] text-white font-bold">Save Phone</button>
+                ${isActiveR ? `<button type="button" data-rsuspend="${esc(ridStr)}" class="a-r-suspend px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 font-black">⛔ Suspend Account</button>` : ""}
+                ${isSuspR ? `<button type="button" data-rreactivate="${esc(ridStr)}" class="a-r-reactivate px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-black">♻️ Reactivate Rider</button>` : ""}
+                ${rAcct === "PENDING_VERIFICATION" ? `<button type="button" data-send-code-role="rider" data-send-code-id="${esc(ridStr)}" class="a-send-code-wa px-2.5 py-1 rounded-lg bg-[#22C55E] text-[#0F172A] font-black">📲 Send Code via WhatsApp</button><button type="button" data-approle="rider" data-appid="${esc(ridStr)}" class="a-app-partner px-2.5 py-1 rounded-lg bg-[#2563EB] text-white font-black">✅ Approve &amp; Activate Now</button>` : ""}
               </div>
-            </div>`).join("")}
+            </div>`;
+          }).join("")}
           <form id="addRiderForm" class="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-2 border-t text-xs">
             <input id="arName" type="text" placeholder="Rider Name" class="rounded-xl border px-3 py-2" required />
             <input id="arPhone" type="tel" maxlength="10" placeholder="Rider Mobile (10 digits) *" class="rounded-xl border px-3 py-2 font-mono" required />
@@ -9285,7 +10153,7 @@
         ];
         const csvContent = "OrderID,Customer,Phone,Device,Complaint,Shop,Total,AdminMargin,ShopNetPayable,PaymentStatus,Stage,EstimatedReturnTime,CustomerRating,CustomerReview,CustomerUTR,PayoutUTR,LegalConsentTimestamp,ConsentDeviceLog\n" + orderRows.join("\n") + "\n\nPartnerRole,PartnerID,PartnerName,Phone,Area,Status,Rating,LegalVerificationStatus,LegalConsentTimestamp,ConsentDeviceLog\n" + partnerRows.join("\n");
         const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csvContent], { type: "text/csv" }));
-        a.download = "fonefixer-v10.24-master-report.csv"; a.click();
+        a.download = `fonefixer-${APP_VERSION}-master-report.csv`; a.click();
       });
       document.getElementById("saveJsonBtn").addEventListener("click", () => {
         const d = new Date().toISOString().slice(0, 10);
@@ -9412,7 +10280,7 @@
         const rate = Number(appState.riderDeliveryRate != null ? appState.riderDeliveryRate : 40) || 40;
         const ts = nowIST();
         let total = 0, cnt = 0;
-        const entries = getRiderSettlementEntries(rid, dateKey).filter((e) => !e.settled);
+        const entries = getRiderSettlementEntries(rid, dateKey).filter((e) => !e.settled && !e.holdReason && !e.forfeited);
         entries.forEach((e) => {
           const o = e.order;
           if (e.legType === "PICKUP_ONLY") {
@@ -9606,6 +10474,7 @@
         const p = list.find((x) => x.id === pid);
         if (p) {
           p.legalVerified = true; p.tcChecked = true; p.pendingActivationCode = "";
+          if (role === "rider") { p.accountStatus = "ACTIVE"; p.isApproved = true; p.isSuspended = false; p.deleted = false; }
           p.agreementVersion = CURRENT_AGREEMENT_VERSION;
           p.verificationMethod = "Admin Approved"; p.proofFlags = ["Agreement Signed", "OTP Verified"];
           p.verifiedTimestamp = nowIST(); p.verifiedAt = p.verifiedTimestamp;
@@ -9777,6 +10646,10 @@
         const rid = b.getAttribute("data-save-rphone");
         const ph = normPhone10(c.querySelector(`input[data-rphone-inp="${rid}"]`)?.value || "");
         if (!/^\d{10}$/.test(ph)) return showToast("Enter a valid 10-digit Rider mobile number!");
+        const dupLive = (appState.riders || []).find((x) => String(x.id) !== String(rid) && _normRiderPhone10(x.phone) === ph);
+        if (dupLive) return showToast(`Duplicate mobile number: already assigned to ${dupLive.name}.`);
+        const tomb = findRiderTombstone(null, ph);
+        if (tomb && String(tomb.riderId) !== String(rid)) return showToast("This mobile number belongs to a permanently deleted rider.");
         const rd = appState.riders.find((x) => x.id === rid);
         if (rd) {
           rd.phone = ph; rd.updatedAt = Date.now();
@@ -9804,18 +10677,246 @@
         saveState(); renderAdminPortal(); showToast("✓ Shop added with 6-digit Activation Code!");
       });
 
-      c.querySelectorAll(".a-r-st").forEach((sel) => sel.addEventListener("change", () => { const r = appState.riders.find((x) => x.id === sel.getAttribute("data-rst")); if (r) { r.status = sel.value; r.availability = sel.value; r.isOnline = (sel.value === "online"); r.updatedAt = Date.now(); saveState(); showToast("Rider status updated!"); } }));
-      c.querySelectorAll(".a-r-del").forEach((b) => b.addEventListener("click", () => { appState.riders = appState.riders.filter((x) => x.id !== b.getAttribute("data-rdel")); saveState(); renderAdminPortal(); }));
+      c.querySelectorAll(".a-r-pin-eye").forEach((b) => b.addEventListener("click", () => {
+        const rid = String(b.getAttribute("data-rpin-eye") || "");
+        if (!window._revealedRiderPins) window._revealedRiderPins = new Set();
+        if (window._revealedRiderPins.has(rid)) window._revealedRiderPins.delete(rid);
+        else window._revealedRiderPins.add(rid);
+        renderAdminPortal();
+      }));
+
+      c.querySelectorAll(".a-r-st").forEach((sel) => sel.addEventListener("change", () => {
+        const r = appState.riders.find((x) => String(x.id) === String(sel.getAttribute("data-rst")));
+        if (!r) return;
+        if (!canRiderOperate(r)) {
+          r.status = "offline"; r.availability = "Offline"; r.isOnline = false;
+          sel.value = "offline";
+          showToast("Rider is locked Offline until Approved / Reactivated.");
+          return;
+        }
+        r.status = sel.value;
+        r.availability = sel.value === "online" ? "Online" : (sel.value === "busy" ? "Busy" : "Offline");
+        r.isOnline = (sel.value === "online");
+        r.updatedAt = Date.now();
+        saveState();
+        showToast("Rider status updated!");
+      }));
+
+      c.querySelectorAll(".a-r-suspend").forEach((b) => b.addEventListener("click", () => {
+        const rid = String(b.getAttribute("data-rsuspend") || "");
+        const r = appState.riders.find((x) => String(x.id) === rid);
+        if (!r) return;
+        openAdminRiderConfirmModal({
+          title: `Suspend ${r.name}?`,
+          bodyHtml: `<p>This will immediately force <b>${esc(r.name)}</b> <b>Offline</b>, revoke active sessions across all devices, block logins/actions, and safely reassign any unpicked orders.</p>`,
+          confirmLabel: "Suspend Account",
+          confirmClass: "bg-amber-600 text-white",
+          showReasonInput: true,
+          reasonPlaceholder: "Optional suspension reason",
+          onConfirm: async (reason) => {
+            if (window._riderActionBusy) return;
+            window._riderActionBusy = true; b.disabled = true;
+            try {
+              r.accountStatus = "SUSPENDED";
+              r.isSuspended = true;
+              r.isApproved = false;
+              r.status = "offline";
+              r.availability = "Offline";
+              r.isOnline = false;
+              r.suspendReason = reason || "";
+              r.suspendedAt = nowIST();
+              r.sessionVersion = Number(r.sessionVersion || 1) + 1;
+              r.updatedAt = Date.now();
+              const moved = unassignRiderFromActiveOrders(r.id, r.name, "Rider Suspended");
+              if (!Array.isArray(appState.riderAuditLog)) appState.riderAuditLog = [];
+              appState.riderAuditLog.unshift({ action: "SUSPEND", riderId: r.id, phone: r.phone, reason: r.suspendReason, at: nowIST(), ts: Date.now() });
+              await saveState();
+              renderAdminPortal();
+              showToast(`⛔ ${r.name} suspended & logged out${moved ? ` (${moved} order(s) released)` : ""}.`);
+            } finally { window._riderActionBusy = false; }
+          }
+        });
+      }));
+
+      c.querySelectorAll(".a-r-reactivate").forEach((b) => b.addEventListener("click", async () => {
+        if (window._riderActionBusy) return;
+        const rid = String(b.getAttribute("data-rreactivate") || "");
+        const r = appState.riders.find((x) => String(x.id) === rid);
+        if (!r || isRiderTombstonedIn(appState, r.id, r.phone)) return;
+        window._riderActionBusy = true; b.disabled = true;
+        try {
+          r.accountStatus = "ACTIVE";
+          r.isSuspended = false;
+          r.isApproved = true;
+          r.legalVerified = true;
+          r.suspendReason = "";
+          r.status = "offline";
+          r.availability = "Offline";
+          r.isOnline = false;
+          r.reactivatedAt = nowIST();
+          r.updatedAt = Date.now();
+          if (!Array.isArray(appState.riderAuditLog)) appState.riderAuditLog = [];
+          appState.riderAuditLog.unshift({ action: "REACTIVATE", riderId: r.id, phone: r.phone, at: nowIST(), ts: Date.now() });
+          await saveState();
+          renderAdminPortal();
+          showToast(`♻️ ${r.name} reactivated (currently Offline).`);
+        } finally { window._riderActionBusy = false; }
+      }));
+
+      c.querySelectorAll(".a-r-del").forEach((b) => b.addEventListener("click", () => {
+        const rid = String(b.getAttribute("data-rdel") || "");
+        const r = appState.riders.find((x) => String(x.id) === rid);
+        if (!r) return;
+        openAdminRiderConfirmModal({
+          title: `Permanently Delete ${r.name}?`,
+          bodyHtml: `<p class="font-bold text-rose-800">This rider will be permanently blocked and logged out across all devices.</p><p>Both Rider ID (<span class="font-mono">${esc(r.id)}</span>) and mobile (<span class="font-mono">+91 ${esc(r.phone)}</span>) will be added to the persistent tombstone blocklist so syncs, refreshes, or old PINs cannot restore this account.</p>`,
+          confirmLabel: "Permanently Delete",
+          confirmClass: "bg-rose-600 text-white",
+          showReasonInput: true,
+          reasonPlaceholder: "Optional deletion reason",
+          onConfirm: async (reason) => {
+            if (window._riderActionBusy) return;
+            window._riderActionBusy = true; b.disabled = true;
+            try {
+              const ph = _normRiderPhone10(r.phone);
+              const tomb = {
+                riderId: String(r.id),
+                phone: ph,
+                name: String(r.name || ""),
+                deletedAt: nowIST(),
+                deletedAtMs: Date.now(),
+                deletedBy: "ADMIN",
+                reason: reason || "Admin Permanent Delete"
+              };
+              if (!appState.deletedRiderTombstones || typeof appState.deletedRiderTombstones !== "object") {
+                appState.deletedRiderTombstones = {};
+              }
+              appState.deletedRiderTombstones["id:" + r.id] = tomb;
+              if (ph.length === 10) appState.deletedRiderTombstones["ph:" + ph] = tomb;
+              r.accountStatus = "DELETED";
+              r.isOnline = false; r.status = "offline"; r.availability = "Offline";
+              r.sessionVersion = Number(r.sessionVersion || 1) + 1;
+              if (String(roleAuth.riderId || "") === String(r.id)) clearRiderSessionState("Account suspended or deactivated. Contact Admin.");
+              const moved = unassignRiderFromActiveOrders(r.id, r.name, "Rider Deleted");
+              appState.riders = appState.riders.filter((x) => String(x.id) !== rid);
+              if (!Array.isArray(appState.riderAuditLog)) appState.riderAuditLog = [];
+              appState.riderAuditLog.unshift({ action: "PERMANENT_DELETE", riderId: tomb.riderId, phone: ph, reason: tomb.reason, at: tomb.deletedAt, ts: tomb.deletedAtMs });
+              await syncRiderTombstoneToCloud(tomb, r.id);
+              await saveState();
+              renderAdminPortal();
+              showToast(`🗑️ ${r.name} permanently deleted & blocked${moved ? ` (${moved} order(s) released)` : ""}.`);
+            } finally { window._riderActionBusy = false; }
+          }
+        });
+      }));
+
       document.getElementById("addRiderForm").addEventListener("submit", (e) => {
         e.preventDefault();
+        if (window._riderActionBusy) return;
+        const submitBtn = e.target.querySelector('button[type="submit"]');
         const name = document.getElementById("arName").value.trim(), ph = normPhone10(document.getElementById("arPhone").value), pin = document.getElementById("arPin").value.trim();
+        if (!name) return showToast("Enter Rider Name!");
         if (!/^\d{10}$/.test(ph)) return showToast("Enter a valid 10-digit Rider mobile number!");
         if (pin.length < MIN_PIN_LEN) return showToast("Rider PIN must be 6+ digits!");
-        const code = String(Math.floor(100000 + Math.random() * 900000));
-        appState.riders.push({ id: "r" + Date.now(), name, phone: ph, area: "Nabha", pin, status: "online", activationCode: code, pendingActivationCode: code });
-        saveState(); renderAdminPortal(); showToast("✓ Rider added with 6-digit Activation Code!");
+        const dupLive = (appState.riders || []).find((x) => _normRiderPhone10(x.phone) === ph);
+        if (dupLive) return showToast(`Duplicate mobile: ${dupLive.name} is already registered (${getRiderAccountStatus(dupLive)}).`);
+        const createFreshRider = async (reauthorizedFrom = null) => {
+          window._riderActionBusy = true;
+          if (submitBtn) submitBtn.disabled = true;
+          try {
+            const newId = "r" + Date.now() + "_" + Math.floor(Math.random() * 900 + 100);
+            const code = String(Math.floor(100000 + Math.random() * 900000));
+            const newRider = {
+              id: newId, name, phone: ph, area: "Nabha", pin,
+              accountStatus: "PENDING_VERIFICATION",
+              isApproved: false, isSuspended: false, deleted: false, legalVerified: false,
+              status: "offline", availability: "Offline", isOnline: false,
+              sessionVersion: 1, activationCode: code, pendingActivationCode: code,
+              createdAt: Date.now(), updatedAt: Date.now()
+            };
+            if (reauthorizedFrom) {
+              if (appState.deletedRiderTombstones && appState.deletedRiderTombstones["ph:" + ph]) {
+                delete appState.deletedRiderTombstones["ph:" + ph];
+                const base = getFirebaseBaseUrl();
+                if (base && navigator.onLine) {
+                  fetch(`${base}/deletedRiderTombstones/${encodeURIComponent("ph:" + ph)}.json`, { method: "DELETE" }).catch(() => {});
+                }
+              }
+              if (!Array.isArray(appState.riderAuditLog)) appState.riderAuditLog = [];
+              appState.riderAuditLog.unshift({ action: "ADMIN_REAUTHORIZED", newRiderId: newId, previousRiderId: reauthorizedFrom.riderId || "", phone: ph, previousDeletedAt: reauthorizedFrom.deletedAt || "", at: nowIST(), ts: Date.now() });
+            }
+            appState.riders.push(newRider);
+            await saveState();
+            renderAdminPortal();
+            showToast(reauthorizedFrom ? "✓ Rider re-authorized under Admin approval (Offline until verified)." : "✓ Rider added (Offline — Pending Verification) with 6-digit code!");
+          } finally {
+            window._riderActionBusy = false;
+            if (submitBtn) submitBtn.disabled = false;
+          }
+        };
+        const tomb = findRiderTombstone(null, ph);
+        if (tomb) {
+          openAdminRiderConfirmModal({
+            title: "Previously Deleted Rider Detected",
+            bodyHtml: `<p class="font-bold text-amber-900">Mobile <span class="font-mono">+91 ${esc(ph)}</span> was permanently deleted on <b>${esc(tomb.deletedAt || "an earlier date")}</b>.</p><p>Only proceed if you explicitly want to re-authorize this number as a brand-new <b>PENDING_VERIFICATION</b> rider (new Rider ID, fresh 6-digit activation code, locked Offline).</p>`,
+            confirmLabel: "Re-Authorize Rider",
+            confirmClass: "bg-[#2563EB] text-white",
+            onConfirm: () => createFreshRider(tomb)
+          });
+          return;
+        }
+        createFreshRider(null);
       });
 
+      // v10.26.1.1 Anti-Fraud Audit Action Handlers
+      c.querySelectorAll(".af-hold-shop-btn").forEach((b) => b.addEventListener("click", async () => {
+        const sid = b.getAttribute("data-af-hold-shop");
+        const sh = appState.shops.find((x) => String(x.id) === String(sid));
+        if (!sh) return;
+        sh.pickupsOnHold = !sh.pickupsOnHold;
+        appendFraudAuditLog({ action: sh.pickupsOnHold ? "Shop Pickups Paused (Decline Ratio)" : "Shop Pickups Resumed", shopId: sh.id, shopName: sh.shopName });
+        await saveState(); renderAdminPortal();
+        showToast(sh.pickupsOnHold ? `⏸️ Pickups paused for ${sh.shopName}` : `▶️ Pickups resumed for ${sh.shopName}`);
+      }));
+      c.querySelectorAll(".af-approve-btn").forEach((b) => b.addEventListener("click", async () => {
+        const oid = b.getAttribute("data-af-approve");
+        const ord = appState.orders.find((x) => x.orderId === oid);
+        if (!ord) return;
+        ord.adminAuditApproved = true;
+        ord.cooldownAdminApproved = true;
+        ord.antiFraudHoldStatus = "";
+        ord.updatedAt = Date.now();
+        appendFraudAuditLog({ action: "Approved T+1 / Cooldown Release", orderId: oid });
+        await saveState(); renderAdminPortal();
+        showToast(`✅ Approved ${oid} (T+1 / Cooldown released)`);
+      }));
+      c.querySelectorAll(".af-rider-fraud-btn").forEach((b) => b.addEventListener("click", async () => {
+        const oid = b.getAttribute("data-af-rider-fraud");
+        const ord = appState.orders.find((x) => x.orderId === oid);
+        if (!ord) return;
+        ord.riderFraudForfeited = true;
+        ord.antiFraudHoldStatus = "FORFEITED — Rider Fraud (₹0)";
+        ord.updatedAt = Date.now();
+        appendFraudAuditLog({ action: "Mark Rider Fraud — ₹0 Payout", orderId: oid, riderId: ord.riderId || "", riderName: ord.riderName || "", amountForfeited: 60 });
+        pushAlert(`🚫 ${ord.orderId}: Rider payout forfeited (₹0) by Admin Anti-Fraud Audit.`, { scope: "admin", orderId: oid });
+        await saveState(); renderAdminPortal();
+        showToast(`🚫 ${oid}: Rider payout set to ₹0 & logged.`);
+      }));
+      c.querySelectorAll(".af-shop-charge-btn").forEach((b) => b.addEventListener("click", async () => {
+        const oid = b.getAttribute("data-af-shop-charge");
+        const ord = appState.orders.find((x) => x.orderId === oid);
+        if (!ord) return;
+        if (ord.shopFraudCharged60) return showToast("₹60 trip recovery already charged for this order.");
+        const sh = appState.shops.find((x) => String(x.id) === String(ord.shopId || ord.assignedShopId));
+        if (sh) sh.pendingRecoveryDeductions = Number(sh.pendingRecoveryDeductions || 0) + 60;
+        ord.shopFraudCharged60 = true;
+        ord.antiFraudHoldStatus = "CHARGED — Shopkeeper ₹60 Recovery";
+        ord.updatedAt = Date.now();
+        appendFraudAuditLog({ action: "Charge Shopkeeper — ₹60 Trip Recovery", orderId: oid, shopId: sh ? sh.id : "", shopName: sh ? sh.shopName : "", recoveryAmount: 60 });
+        pushAlert(`💸 ${ord.orderId}: ₹60 round-trip recovery queued for ${sh ? sh.shopName : "Shop"}.`, { scope: "admin", orderId: oid });
+        await saveState(); renderAdminPortal();
+        showToast(`💸 ₹60 trip recovery queued on ${sh ? sh.shopName : "Shop"} next settlement.`);
+      }));
       c.querySelectorAll(".a-pay-btn").forEach((b) => b.addEventListener("click", async () => { const o = appState.orders.find((x) => x.orderId === b.getAttribute("data-apay")); if (o) { o.paymentStatus = "Paid by Customer"; await saveState(); renderAdminPortal(); } }));
       c.querySelectorAll(".a-settle-shop").forEach((b) => b.addEventListener("click", async () => {
         const sid = b.getAttribute("data-settle-shop");
@@ -9835,7 +10936,15 @@
             cnt++;
           }
         });
-        if (sh) sh.lastPayoutSettledAt = ts;
+        let deductedRecov = 0;
+        if (sh) {
+          deductedRecov = Math.min(total, Number(sh.pendingRecoveryDeductions || 0));
+          if (deductedRecov > 0) {
+            sh.pendingRecoveryDeductions = Math.max(0, Number(sh.pendingRecoveryDeductions || 0) - deductedRecov);
+            total = Math.max(0, total - deductedRecov);
+          }
+          sh.lastPayoutSettledAt = ts;
+        }
         if (!Array.isArray(appState.shopSettlements)) appState.shopSettlements = [];
         appState.shopSettlements.push({
           id: "ss-" + Date.now(),
@@ -9871,6 +10980,13 @@
       document.getElementById("saveGeotagBtn").textContent = isAcc ? "✅ Confirm Delivery & Update" : "Save Both Photos & Update";
       document.getElementById("frontPreviewImg").classList.add("hidden"); document.getElementById("backPreviewImg").classList.add("hidden");
       document.getElementById("accDeliveryPhotoPrev").classList.add("hidden"); document.getElementById("accDeliveryRemarks").value = "";
+      const sealWrap = document.getElementById("returnSealCheckWrap");
+      const sealChk = document.getElementById("returnSealConfirmChk");
+      if (sealWrap && sealChk) {
+        const needsSealConfirm = !isAcc && type !== "pickup";
+        sealWrap.classList.toggle("hidden", !needsSealConfirm);
+        sealChk.checked = false;
+      }
       document.getElementById("handoverOtpInput").value = ""; document.getElementById("geotagModalError").classList.add("hidden");
       document.getElementById("geotagModal").classList.remove("hidden");
     }
@@ -9900,6 +11016,11 @@
     document.getElementById("saveGeotagBtn").addEventListener("click", async () => {
       const err = document.getElementById("geotagModalError");
       if (!pendingGeo) return;
+      if (roleAuth.riderId) {
+        if (!enforceActiveRiderSessionLockout()) { closeGeotagModal(); return; }
+        const activeRd = appState.riders.find((r) => String(r.id) === String(roleAuth.riderId));
+        if (!canRiderOperate(activeRd)) { closeGeotagModal(); return showToast("Account suspended or deactivated. Contact Admin."); }
+      }
       const ord = appState.orders.find((o) => o.orderId === pendingGeo.orderId);
       if (pendingGeo.isAcc) {
         if (document.getElementById("handoverOtpInput").value.trim() !== pendingGeo.expectedCode) { err.textContent = "Wrong Customer Delivery Code."; err.classList.remove("hidden"); return; }
@@ -9922,6 +11043,10 @@
       if (!pendingGeo.front || !pendingGeo.back) { err.textContent = "Both Front & Back photos are required!"; err.classList.remove("hidden"); return; }
       const imeiL4 = document.getElementById("imeiLast4Input").value.replace(/\D/g, "");
       if (imeiL4.length !== 4 && !(ord && ord.securityTagId)) { err.textContent = "Enter the last 4 digits of the phone IMEI!"; err.classList.remove("hidden"); return; }
+      if (pendingGeo.type !== "pickup" && !pendingGeo.isAcc) {
+        const sc = document.getElementById("returnSealConfirmChk");
+        if (sc && !sc.checked) { err.textContent = "Confirm Seal ID & FF-XXX Tag visibility in both return photos first!"; err.classList.remove("hidden"); return; }
+      }
       if (document.getElementById("handoverOtpInput").value.trim() !== pendingGeo.expectedCode) { err.textContent = "Wrong handover code."; err.classList.remove("hidden"); return; }
       if (ord) {
         if (pendingGeo.type === "pickup") {
@@ -9952,7 +11077,7 @@
         const raw = localStorage.getItem(LS_KEY);
         if (raw) {
           const p = JSON.parse(raw);
-          if (p && p.shops) { appState = p; window._lastStateHash = raw; }
+          if (p && p.shops) { appState = normalizeStateArrays(p); window._lastStateHash = JSON.stringify(appState); }
         if (!Array.isArray(appState.riderSettlements)) appState.riderSettlements = [];
         if (appState.lastAssignedRiderIndex == null) appState.lastAssignedRiderIndex = -1;
         if (appState.riderDeliveryRate == null) appState.riderDeliveryRate = 40;
@@ -10029,7 +11154,7 @@
           safetyPoint1: "<b>1. Keep Your Phone Locked (No Password Needed):</b> Keep your normal PIN, pattern, or fingerprint active at pickup. Your phone stays locked for privacy—at delivery, you unlock and test everything yourself before sharing the <b>4-Digit Delivery Verification Code</b>.",
           safetyPoint2: "<b>2. Tamper-Evident Security Pouch (Seal ID) &amp; 4-Photo Geo-Tagged Proof:</b> Your phone is sealed in a numbered security pouch right in front of you with <b>4-Photo Geo-Tagged Proof</b> (2 Front &amp; Back at Pickup + 2 Front &amp; Back at Delivery/Return).",
           safetyPoint3: "<b>3. ₹0 Free Return &amp; Optional Old Part Return:</b> Decline any repair quote for a <b>₹0 free return</b> with 4-photo proof, and request your old replaced spare part back at booking.",
-          consentCheckboxLabel: "I agree to the Customer Terms & Privacy Policy (V10.12.08)",
+          consentCheckboxLabel: `I agree to the Customer Terms & Privacy Policy (${TERMS_VERSION})`,
           consentTimestampHint: "Tap above to read full Customer Terms & DPDP Privacy Policy (EN / हिं / ਪੰ).",
           brokenHelpText: "📱 Screen too broken to type?",
           brokenWaBtn: "💬 Book on WhatsApp",
@@ -10058,7 +11183,7 @@
           safetyPoint1: "<b>1. अपना फोन लॉक रखें (पासवर्ड की आवश्यकता नहीं):</b> पिकअप पर अपना सामान्य PIN/पैटर्न/फिंगरप्रिंट चालू रखें। आपकी प्राइवेसी के लिए फोन लॉक रहेगा—डिलीवरी पर <b>4-अंकीय डिलीवरी वेरिफिकेशन कोड</b> देने से पहले आप स्वयं सब कुछ टेस्ट करें।",
           safetyPoint2: "<b>2. टैंपर-प्रूफ सिक्योरिटी पाउच (Seal ID) एवं 4-फोटो जियोटैग प्रूफ:</b> आपके सामने नंबर वाले पाउच में सील और <b>4-फोटो जियोटैग प्रूफ</b> (पिकअप पर 2 फ्रंट व बैक + डिलीवरी/रिटर्न पर 2 फ्रंट व बैक)।",
           safetyPoint3: "<b>3. ₹0 मुफ्त वापसी और पुराना पार्ट वापस:</b> कोट अस्वीकार करने पर 4-फोटो प्रूफ के साथ <b>₹0 मुफ्त वापसी</b>, और बुकिंग के समय पुराना बदला हुआ पार्ट वापस मांगने का विकल्प।",
-          consentCheckboxLabel: "मैं कस्टमर नियम एवं गोपनीयता नीति (V10.12.08) से सहमत हूँ",
+          consentCheckboxLabel: `मैं कस्टमर नियम एवं गोपनीयता नीति (${TERMS_VERSION}) से सहमत हूँ`,
           consentTimestampHint: "पूरे नियम एवं DPDP गोपनीयता नीति (EN / हिं / ਪੰ) पढ़ने के लिए ऊपर टैप करें।",
           brokenHelpText: "📱 स्क्रीन ज़्यादा टूटी है? टाइप नहीं हो रहा?",
           brokenWaBtn: "💬 WhatsApp पर बुक करें",
@@ -10087,7 +11212,7 @@
           safetyPoint1: "<b>1. ਆਪਣਾ ਫ਼ੋਨ ਲੌਕ ਰੱਖੋ (ਪਾਸਵਰਡ ਦੀ ਲੋੜ ਨਹੀਂ):</b> ਪਿੱਕ-ਅੱਪ ਸਮੇਂ ਆਪਣਾ ਆਮ PIN/ਪੈਟਰਨ/ਫਿੰਗਰਪ੍ਰਿੰਟ ਚਾਲੂ ਰੱਖੋ। ਤੁਹਾਡੀ ਪ੍ਰਾਈਵੇਸੀ ਲਈ ਫ਼ੋਨ ਲੌਕ ਰਹੇਗਾ—ਡਿਲੀਵਰੀ 'ਤੇ <b>4-ਅੰਕਾਂ ਦਾ ਡਿਲੀਵਰੀ ਵੈਰੀਫਿਕੇਸ਼ਨ ਕੋਡ</b> ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਖ਼ੁਦ ਸਭ ਕੁਝ ਟੈਸਟ ਕਰੋ।",
           safetyPoint2: "<b>2. ਟੈਂਪਰ-ਪਰੂਫ਼ ਸੁਰੱਖਿਆ ਪਾਊਚ (Seal ID) ਅਤੇ 4-ਫ਼ੋਟੋ ਜੀਓ-ਟੈਗ ਸਬੂਤ:</b> ਤੁਹਾਡੇ ਸਾਹਮਣੇ ਨੰਬਰ ਵਾਲੇ ਪਾਊਚ ਵਿੱਚ ਸੀਲ ਅਤੇ <b>4-ਫ਼ੋਟੋ ਜੀਓ-ਟੈਗ ਸਬੂਤ</b> (ਪਿੱਕ-ਅੱਪ 'ਤੇ 2 ਫਰੰਟ ਤੇ ਬੈਕ + ਡਿਲੀਵਰੀ/ਰਿਟਰਨ 'ਤੇ 2 ਫਰੰਟ ਤੇ ਬੈਕ)।",
           safetyPoint3: "<b>3. ₹0 ਮੁਫ਼ਤ ਵਾਪਸੀ ਅਤੇ ਪੁਰਾਣਾ ਪਾਰਟ ਵਾਪਸ:</b> ਕੋਟੇਸ਼ਨ ਰੱਦ ਕਰਨ 'ਤੇ 4-ਫ਼ੋਟੋ ਸਬੂਤ ਨਾਲ <b>₹0 ਮੁਫ਼ਤ ਵਾਪਸੀ</b>, ਅਤੇ ਬੁਕਿੰਗ ਸਮੇਂ ਪੁਰਾਣਾ ਬਦਲਿਆ ਪਾਰਟ ਵਾਪਸ ਮੰਗਣ ਦੀ ਸਹੂਲਤ।",
-          consentCheckboxLabel: "ਮੈਂ ਗਾਹਕ ਨਿਯਮ ਅਤੇ ਗੋਪਨੀਯਤਾ ਨੀਤੀ (V10.12.08) ਨਾਲ ਸਹਿਮਤ ਹਾਂ",
+          consentCheckboxLabel: `ਮੈਂ ਗਾਹਕ ਨਿਯਮ ਅਤੇ ਗੋਪਨੀਯਤਾ ਨੀਤੀ (${TERMS_VERSION}) ਨਾਲ ਸਹਿਮਤ ਹਾਂ`,
           consentTimestampHint: "ਪੂਰੇ ਗਾਹਕ ਨਿਯਮ ਅਤੇ DPDP ਗੋਪਨੀਯਤਾ ਨੀਤੀ (EN / हिं / ਪੰ) ਪੜ੍ਹਨ ਲਈ ਉੱਪਰ ਟੈਪ ਕਰੋ।",
           brokenHelpText: "📱 ਸਕ੍ਰੀਨ ਜ਼ਿਆਦਾ ਟੁੱਟੀ ਹੈ? ਟਾਈਪ ਨਹੀਂ ਹੋ ਰਿਹਾ?",
           brokenWaBtn: "💬 WhatsApp 'ਤੇ ਬੁੱਕ ਕਰੋ",
@@ -10103,6 +11228,7 @@
         }
       };
       function applyAppLanguage(lang) {
+      syncBoundVersionLabels();
         const safeLang = I18N_DICT[lang] ? lang : "en";
         const dict = I18N_DICT[safeLang];
         document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -10120,8 +11246,10 @@
         if (lm && !lm.classList.contains("hidden")) openLegalModal(window._activeLegalTab || "customer", safeLang);
         if (typeof renderRiderPortal === "function") { try { renderRiderPortal(); } catch (e) {} }
         if (typeof renderShopkeeperPortal === "function") { try { renderShopkeeperPortal(); } catch (e) {} }
+        if (typeof renderCustomerFaqAccordion === "function") { try { renderCustomerFaqAccordion(safeLang); } catch (e) {} }
       }
       window._applyAppLanguage = applyAppLanguage;
+    syncBoundVersionLabels();
       const savedLang = (() => { try { return localStorage.getItem("fonefixer_lang") || "en"; } catch (e) { return "en"; } })();
       applyAppLanguage(savedLang);
       const langBtn = document.getElementById("langToggleBtn");
@@ -10186,6 +11314,55 @@
       }
       const dmInp = document.getElementById("deviceModel");
       if (dmInp) dmInp.addEventListener("input", updateWaDoubtNudgeHref);
+      // v10.25 Discovery Filter, Quick Search & Promo Strip Listeners (Non-Destructive)
+      const qInp = document.getElementById("v1025QuickSearchInput");
+      if (qInp) {
+        qInp.addEventListener("input", () => {
+          window._v1025ServiceQuery = qInp.value;
+          renderHomeServices();
+        });
+      }
+      document.querySelectorAll(".v1025-filter-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const cat = pill.getAttribute("data-v1025-cat") || "all";
+          if (cat === "accessories") {
+            switchBottomTab("book");
+            const accBtn = document.getElementById("bookModeAccBtn");
+            if (accBtn) accBtn.click();
+            return;
+          }
+          window._v1025ServiceFilter = cat;
+          document.querySelectorAll(".v1025-filter-pill").forEach((p) => {
+            const active = p === pill;
+            const isAcc = p.getAttribute("data-v1025-cat") === "accessories";
+            if (isAcc) return;
+            p.className = active
+              ? "v1025-filter-pill px-2.5 py-1 rounded-full text-[11px] font-black bg-[#0F172A] text-[#22C55E] border border-[#0F172A] transition"
+              : "v1025-filter-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:border-[#2563EB] transition";
+          });
+          renderHomeServices();
+        });
+      });
+      const pRefBtn = document.getElementById("v1025PromoReferBtn");
+      if (pRefBtn) pRefBtn.addEventListener("click", () => {
+        switchBottomTab("book");
+        setTimeout(() => { const rb = document.getElementById("bookingReferralBox"); if (rb) rb.scrollIntoView({ behavior: "smooth", block: "center" }); }, 150);
+      });
+      const pQuoteBtn = document.getElementById("v1025PromoQuoteBtn");
+      if (pQuoteBtn) pQuoteBtn.addEventListener("click", () => switchBottomTab("book"));
+      document.addEventListener("click", (e) => {
+        const pdfBtn = e.target.closest(".v1025-warranty-pdf-btn");
+        if (pdfBtn) {
+          const oid = pdfBtn.getAttribute("data-v1025-pdf");
+          const realBtn = document.querySelector(`.dl-warranty-pdf-btn[data-dl-warranty="${oid}"]`);
+          if (realBtn) realBtn.click();
+          else if (typeof downloadWarrantyCardPdf === "function") downloadWarrantyCardPdf(oid);
+        }
+        if (e.target.closest(".v1025-help-warranty-btn")) {
+          switchBottomTab("helpWarranty");
+        }
+      });
+
       const pqOpts = document.getElementById("partQualityOptions");
       if (pqOpts) pqOpts.addEventListener("change", () => trackFunnelEvent("tierSelected"));
       trackFunnelEvent("homeViews");
