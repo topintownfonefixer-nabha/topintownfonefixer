@@ -1,13 +1,15 @@
 // TOP IN TOWN FONEFIXER — Service Worker (v10.26.5)
-const CACHE_NAME = "fonefixer-v10.26.5";
+const CACHE_NAME = "fonefixer-v10.26.5-20261220";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
+  "./PartnerLogin.html",
+  "./p.html",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
   "./apple-touch-icon.png",
-  "./favicon.ico",
+  "./favicon.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-192.png",
@@ -17,7 +19,11 @@ const PRECACHE_URLS = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then((cache) =>
+        Promise.allSettled(
+          PRECACHE_URLS.map((u) => cache.add(u).catch(() => null))
+        )
+      )
       .then(() => self.skipWaiting())
   );
 });
@@ -41,23 +47,38 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  // Never cache Firebase RTDB or cross-origin API calls
-  if (url.hostname.includes("firebasedatabase.app") || url.hostname.includes("googleapis.com")) {
+  // Never cache sw.js itself so updates trigger immediately
+  if (url.origin === self.location.origin && url.pathname.endsWith("/sw.js")) {
     return;
   }
 
-  // Network-first for HTML navigations so fresh builds load immediately
+  // Never cache Firebase RTDB, Auth, live config, or cross-origin API calls
+  if (
+    url.hostname.includes("firebasedatabase.app") ||
+    url.hostname.includes("firebaseio.com") ||
+    url.hostname.includes("firebaseapp.com") ||
+    url.hostname.includes("googleapis.com") ||
+    url.hostname.includes("gstatic.com")
+  ) {
+    return;
+  }
+
+  // Network-first for HTML navigations (index.html, PartnerLogin.html, p.html)
   if (req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html")) {
+    const cleanKey = url.origin + url.pathname;
     event.respondWith(
       fetch(req)
         .then((res) => {
           if (res && res.status === 200 && url.origin === self.location.origin) {
             const clone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", clone));
+            caches.open(CACHE_NAME).then((cache) => cache.put(cleanKey, clone));
           }
           return res;
         })
-        .catch(() => caches.match("./index.html"))
+        .catch(() =>
+          caches.match(cleanKey, { ignoreSearch: true })
+            .then((cached) => cached || caches.match("./index.html"))
+        )
     );
     return;
   }
