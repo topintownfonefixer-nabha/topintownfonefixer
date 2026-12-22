@@ -1,23 +1,22 @@
-TOP IN TOWN FONEFIXER — Deployment Package (v10.12.13)
+TOP IN TOWN FONEFIXER — Deployment Package (v10.26.12)
 ======================================================
 Domain: https://topintownfonefixer.in/
 Location: Nabha, District Patiala, Punjab (147201)
 Helpline: +91-8847483009
+Firebase RTDB: https://fonefixer-332211-default-rtdb.asia-southeast1.firebasedatabase.app
 
-Included Files:
-- index.html               : Complete single-file PWA (v10.12.13) with updated logo & Admin Shopkeeper fixes
-- sw.js                    : Service Worker (cache key: fonefixer-v10.12.13; network-first HTML, Firebase bypass)
+Active Production Files:
+- index.html               : Main Marketplace PWA (v10.26.12) — Customer, Shopkeeper, Rider & Admin Portals
+- p.html                   : Unified Partner Onboarding & Admin KYC Vault (synced to same RTDB)
+- sw.js                    : Service Worker (cache key: fonefixer-v10.26.12; network-first HTML, Firebase bypass)
 - manifest.json            : Web App Manifest for Android/iOS standalone installation
 - robots.txt               : Search engine crawl rules + sitemap pointer
 - sitemap.xml              : Canonical XML sitemap for https://topintownfonefixer.in/
-- favicon.ico              : Multi-size browser favicon (16/32/48px)
-- apple-touch-icon.png     : 180x180 iOS Home Screen icon
-- icon-192.png             : 192x192 PWA & notification icon
-- icon-512.png             : 512x512 PWA splash & OpenGraph social icon
-- icons/                   : Standard & maskable PWA icon set (192px, 512px, apple-touch-icon)
+- CNAME                    : Custom domain pointer (topintownfonefixer.in)
+- favicon.ico / icons/     : Brand circular favicon, apple-touch-icon & maskable PWA icons
 
-How to Deploy:
-1. Extract all files from this ZIP keeping the folder structure intact (including icons/).
-2. Upload everything to your web root (GitHub Pages repo root, Netlify/Vercel publish dir, or cPanel public_html/).
-3. Verify https://topintownfonefixer.in/ loads over HTTPS (required for Service Worker & PWA install).
-4. Hard-refresh once (or tap the PWA update banner) to activate cache fonefixer-v10.12.13.
+Post-Deploy Checklist:
+1. Verify index.html and p.html both point to https://fonefixer-332211-default-rtdb.asia-southeast1.firebasedatabase.app (no trailing slash).
+2. Confirm GitHub Pages "Enforce HTTPS" is enabled for topintownfonefixer.in.
+3. Hard-refresh once (or tap the PWA update banner) to activate cache fonefixer-v10.26.12 and purge old caches.
+4. Remove legacy files (index2.html, index3.html, PartnerLogin.html, old README_DEPLOY_v10.12.*).
