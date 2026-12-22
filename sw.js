@@ -1,5 +1,5 @@
 // TOP IN TOWN FONEFIXER — Service Worker (v10.26.5)
-const CACHE_NAME = "fonefixer-v10.26.5-20261220";
+const CACHE_NAME = "fonefixer-v10.26.6-clean";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -10,6 +10,7 @@ const PRECACHE_URLS = [
   "./icon-512.png",
   "./apple-touch-icon.png",
   "./favicon.png",
+  "./favicon.ico",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-192.png",
