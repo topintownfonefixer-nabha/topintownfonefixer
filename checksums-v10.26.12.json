@@ -1,0 +1,22 @@
+{
+  "version": "v10.26.12",
+  "sha256": {
+    "README_DEPLOY_v10.26.12.txt": "c693c2301951a5c5bfd2d97a497a027d140cc39cf14877e835e2a622526b87fe",
+    "apple-touch-icon.png": "87cb3e4218b3aabee995898d69c9ce63446040be4cafc553d52960c1b99602ca",
+    "favicon.ico": "4a01b3b09dc55c410e67f27835b5dd3277b3b0d57e50f24838d05655088e4341",
+    "icon-192.png": "3ca40323e19a4980418b79c842800a0f577c2147867d09a3e40ee644fcba2df5",
+    "icon-512.png": "cc7b8fb11d4f3e4bcda0628cd431faaf63a6f3c057e86b38228ca794b2758971",
+    "index.html": "c9e8d6c0f3d277d2381a5041c99701b47b25cf5d744020a0d8a5fc6986f2b326",
+    "manifest.json": "3f4466a814287dc6c3773fe189bfd19f6832af5580956554b3f9593255c922ea",
+    "p.html": "52ff44a02fd388e3396f78564eaf62bc21b663fdb7cb7d5b719e2e343cf1ae52",
+    "robots.txt": "a83e823fda2d75adf23898785ee0e9b7e069c0ee600565b8e20c3415ab73ab85",
+    "sitemap.xml": "09a96641e2e9c0d3d1964910f7ca09bf5e58d462988ac08dff008a1fbe7c712c",
+    "sw.js": "a390ef2b8015def474473ec0d3dd87528f91c683aeef84c51986d4951ea14708",
+    "config/liveRules.json": "708df4193cbb3c7945155c72b489ffba8875700a20637c216d8a69c6a949fcbb",
+    "icons/apple-touch-icon.png": "87cb3e4218b3aabee995898d69c9ce63446040be4cafc553d52960c1b99602ca",
+    "icons/icon-192.png": "3ca40323e19a4980418b79c842800a0f577c2147867d09a3e40ee644fcba2df5",
+    "icons/icon-512.png": "cc7b8fb11d4f3e4bcda0628cd431faaf63a6f3c057e86b38228ca794b2758971",
+    "icons/icon-maskable-192.png": "626328b2360860f5bf6bdbcf685634a4ae5aab69159bd9d6d6f48da31b5e08ff",
+    "icons/icon-maskable-512.png": "938bebd776317a327709b84e15bfd9c74148e3c822759f0b16a2adfdbe3c47bd"
+  }
+}

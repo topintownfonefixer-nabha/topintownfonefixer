@@ -1,21 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://topintownfonefixer.in/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://topintownfonefixer.in/icon-512.png</image:loc>
-      <image:title>TOP IN TOWN FONEFIXER — Doorstep Mobile Repair in Nabha</image:title>
-      <image:caption>Doorstep Android &amp; iPhone repair, screen &amp; battery replacement, and accessories delivery in Nabha, Punjab (147201).</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://topintownfonefixer.in/PartnerLogin.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
   </url>
 </urlset>

@@ -1,0 +1,23 @@
+{
+  "version": "v10.26.12",
+  "firebaseRtdbUrl": "https://fonefixer-332211-default-rtdb.asia-southeast1.firebasedatabase.app/",
+  "marginThreshold": 5000,
+  "marginFixedLow": 150,
+  "marginPercentHigh": 10,
+  "accessoryDeliveryCharge": 50,
+  "softDelayThresholdMins": 120,
+  "riderAcceptTimeoutSec": 120,
+  "shopQuoteDefaultSlaSec": 1800,
+  "shopQuoteMaxSlaSec": 3600,
+  "nabhaRiderRateCard": {
+    "l1Pickup": 30,
+    "l2Drop": 30,
+    "twoWayCombined": 60,
+    "accessoryOnlyDrop": 30,
+    "manualRateLockDefault": true
+  },
+  "glassingRiskGateRequired": true,
+  "rev": 2,
+  "updatedAt": 1797932000000,
+  "zeroSafeAccessoryDelivery": true
+}
