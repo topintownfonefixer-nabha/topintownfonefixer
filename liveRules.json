@@ -1,5 +1,5 @@
 {
-  "version": "v10.26.12",
+  "version": "v10.26.13",
   "firebaseRtdbUrl": "https://fonefixer-332211-default-rtdb.asia-southeast1.firebasedatabase.app/",
   "marginThreshold": 5000,
   "marginFixedLow": 150,
