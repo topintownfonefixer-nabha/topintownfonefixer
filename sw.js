@@ -1,5 +1,5 @@
-// TOP IN TOWN FONEFIXER — Service Worker (v10.26.12)
-const CACHE_NAME = "fonefixer-v10.26.12";
+// TOP IN TOWN FONEFIXER — Service Worker (v10.26.13)
+const CACHE_NAME = "fonefixer-v10.26.13";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
