@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "TOP IN TOWN FONEFIXER — Doorstep Mobile Repair Nabha",
+  "name": "Top in Town Fonefixer — Doorstep Mobile Repair Nabha",
   "short_name": "FoneFixer",
   "description": "Trusted doorstep mobile repair, screen & battery replacement, and accessories delivery in Nabha, Punjab (147201). Zero password needed.",
   "start_url": "./?source=pwa",
@@ -85,5 +85,5 @@
       ]
     }
   ],
-  "version": "10.26.12"
+  "version": "10.26.13"
 }
