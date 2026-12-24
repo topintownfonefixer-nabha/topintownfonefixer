@@ -194,11 +194,69 @@
       #langToggleBtn, #headerInstallBtn { height: 30px; padding: 0 6px; font-size: 10.5px; }
     }
     [id$="Modal"]:not(.hidden) { z-index: 1100 !important; }
+    /* v10.26.14 PC / Desktop Responsive Polish (Strictly preserves mobile <= 1023px) */
+@media (min-width: 1024px) {
+  body.ff-desktop-ready,
+  #app,
+  .app-shell,
+  .main-container {
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+
+  /* Hide mobile-only bottom dock on wide desktop screens */
+  nav.bottom-nav,
+  .bottom-nav,
+  .mobile-bottom-nav,
+  [data-nav="bottom"] {
+    display: none !important;
+  }
+
+  /* Give main content breathing room without bottom-bar padding */
+  main,
+  .page-content,
+  .view-container {
+    padding: 24px 28px 48px;
+  }
+
+  /* 2-column grid for Nabha shopkeeper cards */
+  .shop-list,
+  .shops-grid,
+  .partner-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  /* 2-column split for Book Repair on desktop */
+  .book-repair-grid,
+  .repair-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.85fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .estimate-card-sticky,
+  .cost-range-card {
+    position: sticky;
+    top: 84px;
+  }
+
+  /* Balanced 2-column warranty cards */
+  .warranty-grid,
+  .part-quality-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#22C55E]/30 selection:text-[#0F172A]">
   <button id="pwaUpdateBanner" type="button" class="hidden w-full bg-[#22C55E] text-[#090D16] text-xs font-black py-2 px-3 text-center shadow-md sticky top-0 z-50">
-    🔄 New Version Ready (v10.26.10) — Tap to Update
+    🔄 New Version Ready (v10.26.14) — Tap to Update
   </button>
 
   <!-- Top Bar -->
