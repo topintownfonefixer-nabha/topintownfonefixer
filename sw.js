@@ -1,10 +1,9 @@
-// TOP IN TOWN FONEFIXER — Service Worker (v10.26.13)
-const CACHE_NAME = "fonefixer-v10.26.13";
+// TOP IN TOWN FONEFIXER — Service Worker (v10.26.14)
+const CACHE_NAME = "fonefixer-v10.26.14";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./PartnerLogin.html",
-  "./p.html",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
@@ -17,15 +16,14 @@ const PRECACHE_URLS = [
   "./icons/icon-maskable-512.png"
 ];
 
+// Install: safely precache assets (one missing optional file won't abort install)
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) =>
         Promise.allSettled(
-          PRECACHE_URLS.map((u) =>
-            fetch(u, { cache: "reload" })
-              .then((res) => (res && res.ok ? cache.put(u, res) : null))
-              .catch(() => null)
+          PRECACHE_URLS.map((url) =>
+            cache.add(new Request(url, { cache: "reload" }))
           )
         )
       )
@@ -33,96 +31,84 @@ self.addEventListener("install", (event) => {
   );
 });
 
+// Activate: purge all older caches and take control immediately
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) =>
         Promise.all(
           keys
-            .filter((k) => k !== CACHE_NAME)
-            .map((k) => caches.delete(k))
+            .filter((key) => key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
         )
       )
       .then(() => self.clients.claim())
-      .then(() => self.clients.matchAll({ type: "window", includeUncontrolled: true }))
-      .then((clients) => {
-        clients.forEach((client) => {
-          client.postMessage({ type: "SW_UPDATED", version: CACHE_NAME });
-        });
-      })
   );
 });
 
+// Manual update trigger from PWA update banner
 self.addEventListener("message", (event) => {
-  if (!event.data) return;
-  if (event.data.type === "SKIP_WAITING") {
+  if (event.data && event.data.type === "SKIP_WAITING") {
     self.skipWaiting();
-  } else if (event.data.type === "CLEAR_ALL_CACHES") {
-    event.waitUntil(
-      caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
-    );
   }
 });
 
+// Fetch strategy
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
-  if (url.protocol !== "http:" && url.protocol !== "https:") return;
 
-  // Never cache sw.js itself so updates trigger immediately
-  if (url.origin === self.location.origin && url.pathname.endsWith("/sw.js")) {
-    return;
-  }
-
-  // Never cache Firebase RTDB, Auth, Storage, live config, or cross-origin API calls
+  // Bypass Service Worker for Firebase RTDB & external APIs (always live network)
   if (
     url.hostname.includes("firebasedatabase.app") ||
     url.hostname.includes("firebaseio.com") ||
-    url.hostname.includes("firebaseapp.com") ||
-    url.hostname.includes("firebasestorage.googleapis.com") ||
     url.hostname.includes("googleapis.com") ||
-    url.hostname.includes("gstatic.com")
+    url.hostname.includes("gstatic.com") ||
+    url.origin !== self.location.origin
   ) {
     return;
   }
 
-  // Network-first for HTML navigations (index.html, PartnerLogin.html, p.html)
-  if (req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html")) {
-    const cleanKey = url.origin + url.pathname;
+  // Network-first for HTML pages so new releases (index.html, p.html, partnerloginv2.html) load immediately
+  const isHtml =
+    req.mode === "navigate" ||
+    (req.headers.get("accept") || "").includes("text/html") ||
+    url.pathname.endsWith(".html");
+
+  if (isHtml) {
     event.respondWith(
-      fetch(req)
+      fetch(new Request(req.url, { cache: "no-store" }))
         .then((res) => {
-          if (res && res.status === 200 && res.type === "basic" && url.origin === self.location.origin) {
+          if (res && res.status === 200) {
             const clone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(cleanKey, clone));
+            const cacheKey = url.pathname === "/" ? "./index.html" : req.url;
+            caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, clone));
           }
           return res;
         })
         .catch(() =>
-          caches.match(cleanKey, { ignoreSearch: true })
-            .then((cached) => cached || caches.match("./index.html"))
+          caches.match(req.url).then((hit) => hit || caches.match("./index.html"))
         )
     );
     return;
   }
 
   // Stale-while-revalidate for same-origin static assets & icons
-  if (url.origin === self.location.origin) {
-    event.respondWith(
-      caches.match(req).then((cached) => {
-        const net = fetch(req)
-          .then((res) => {
-            if (res && res.status === 200 && res.type === "basic") {
-              const clone = res.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
-            }
-            return res;
-          })
-          .catch(() => cached);
-        return cached || net;
-      })
-    );
-  }
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      const networkFetch = fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+          }
+          return res;
+        })
+        .catch(() => cached);
+
+      return cached || networkFetch;
+    })
+  );
 });
