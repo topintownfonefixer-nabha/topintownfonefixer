@@ -1,10 +1,13 @@
-// TOP IN TOWN FONEFIXER — Service Worker (v10.26.14)
-const CACHE_NAME = "fonefixer-v10.26.14";
+// TOP IN TOWN FONEFIXER — Service Worker (v10.26.14-r2)
+const CACHE_VERSION = "fonefixer-v10.26.14-r2";
+const CACHE_NAME = `fonefixer-${CACHE_VERSION}`;
+
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./PartnerLogin.html",
   "./manifest.json",
+  "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
   "./apple-touch-icon.png",
@@ -16,22 +19,41 @@ const PRECACHE_URLS = [
   "./icons/icon-maskable-512.png"
 ];
 
-// Install: safely precache assets (one missing optional file won't abort install)
+const BYPASS_HOSTS = [
+  "firebasedatabase.app",
+  "firebaseio.com",
+  "googleapis.com",
+  "gstatic.com"
+];
+
+function shouldBypass(url) {
+  if (url.origin !== self.location.origin) return true;
+  return BYPASS_HOSTS.some((host) => url.hostname.includes(host));
+}
+
+function isHtmlRequest(req, url) {
+  return (
+    req.mode === "navigate" ||
+    (req.headers.get("accept") || "").includes("text/html") ||
+    url.pathname.endsWith(".html")
+  );
+}
+
+// 1. Install: safely precache assets (one missing optional file won't abort install)
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) =>
-        Promise.allSettled(
-          PRECACHE_URLS.map((url) =>
-            cache.add(new Request(url, { cache: "reload" }))
-          )
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(
+        PRECACHE_URLS.map((url) =>
+          cache.add(new Request(url, { cache: "reload" }))
         )
       )
-      .then(() => self.skipWaiting())
+    )
   );
+  self.skipWaiting();
 });
 
-// Activate: purge all older caches and take control immediately
+// 2. Activate: purge all older caches and take control immediately
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
@@ -46,14 +68,14 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// Manual update trigger from PWA update banner
+// 3. Manual update trigger from PWA update banner
 self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "SKIP_WAITING") {
     self.skipWaiting();
   }
 });
 
-// Fetch strategy
+// 4. Fetch strategy
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -61,23 +83,10 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
 
   // Bypass Service Worker for Firebase RTDB & external APIs (always live network)
-  if (
-    url.hostname.includes("firebasedatabase.app") ||
-    url.hostname.includes("firebaseio.com") ||
-    url.hostname.includes("googleapis.com") ||
-    url.hostname.includes("gstatic.com") ||
-    url.origin !== self.location.origin
-  ) {
-    return;
-  }
+  if (shouldBypass(url)) return;
 
-  // Network-first for HTML pages so new releases (index.html, p.html, partnerloginv2.html) load immediately
-  const isHtml =
-    req.mode === "navigate" ||
-    (req.headers.get("accept") || "").includes("text/html") ||
-    url.pathname.endsWith(".html");
-
-  if (isHtml) {
+  // Network-first for HTML pages so new releases load immediately
+  if (isHtmlRequest(req, url)) {
     event.respondWith(
       fetch(new Request(req.url, { cache: "no-store" }))
         .then((res) => {
