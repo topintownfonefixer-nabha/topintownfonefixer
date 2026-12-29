@@ -1,10 +1,15 @@
 {
-  "version": "v10.26.14",
+  "version": "v10.26.14-r2",
+  "schemaVersion": "v10.26.14",
   "firebaseRtdbUrl": "https://fonefixer-332211-default-rtdb.asia-southeast1.firebasedatabase.app/",
+  "productionResetAt": 1798530281223,
+  "liveRulesRev": 5,
+  "liveRulesUpdatedAt": 1797940539754,
   "marginThreshold": 5000,
   "marginFixedLow": 150,
   "marginPercentHigh": 10,
-  "accessoryDeliveryCharge": 50,
+  "accessoryDeliveryCharge": 0,
+  "zeroSafeAccessoryDelivery": true,
   "softDelayThresholdMins": 120,
   "riderAcceptTimeoutSec": 120,
   "shopQuoteDefaultSlaSec": 1800,
@@ -17,7 +22,6 @@
     "manualRateLockDefault": true
   },
   "glassingRiskGateRequired": true,
-  "rev": 2,
-  "updatedAt": 1797932000000,
-  "zeroSafeAccessoryDelivery": true
+  "rev": 3,
+  "updatedAt": 1798530281223
 }
