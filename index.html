@@ -2152,7 +2152,7 @@
       openLegalModal(window._activeLegalTab || "customer", l);
     }));
 
-    document.addEventListener("click", (e) => {
+        document.addEventListener("click", (e) => {
       const openBtn = e.target.closest("[data-legal-open]");
       if (openBtn) {
         e.preventDefault();
