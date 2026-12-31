@@ -1,10 +1,10 @@
 {
-  "version": "v10.26.14-r2",
+  "version": "v10.26.14",
   "schemaVersion": "v10.26.14",
   "firebaseRtdbUrl": "https://fonefixer-332211-default-rtdb.asia-southeast1.firebasedatabase.app/",
-  "productionResetAt": 1798530281223,
+  "productionResetAt": 1798675200000,
   "liveRulesRev": 5,
-  "liveRulesUpdatedAt": 1797940539754,
+  "liveRulesUpdatedAt": 1798675200000,
   "marginThreshold": 5000,
   "marginFixedLow": 150,
   "marginPercentHigh": 10,
@@ -23,5 +23,5 @@
   },
   "glassingRiskGateRequired": true,
   "rev": 3,
-  "updatedAt": 1798530281223
+  "updatedAt": 1798675200000,
 }
