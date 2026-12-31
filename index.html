@@ -12730,7 +12730,7 @@
       });
       window.addEventListener("load", async () => {
         try {
-          const reg = await navigator.serviceWorker.register("./sw.js?v=10.26.14-r2");
+          const reg = await navigator.serviceWorker.register("./sw.js?v=10.26.14 ");
           reg.addEventListener("updatefound", () => {
             const nextWorker = reg.installing;
             if (!nextWorker) return;
