@@ -12767,6 +12767,13 @@
   })();
   </script>
   <script>
+    if ("serviceWorker" in navigator) {
+  let _swReloadedOnce = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (_swReloadedOnce) return;
+    _swReloadedOnce = true;
+  });
+}
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", async () => {
       const reg = await navigator.serviceWorker.register("./sw.js?v=10.26.14-r2");
