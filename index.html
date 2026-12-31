@@ -12766,5 +12766,21 @@
     syncV102611IssuePanels();
   })();
   </script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", async () => {
+      const reg = await navigator.serviceWorker.register("./sw.js?v=10.26.14-r2");
+      reg.addEventListener("updatefound", () => {
+        const nextWorker = reg.installing;
+        if (!nextWorker) return;
+        nextWorker.addEventListener("statechange", () => {
+          if (nextWorker.state === "installed" && navigator.serviceWorker.controller) {
+            nextWorker.postMessage({ type: "SKIP_WAITING" });
+          }
+        });
+      });
+    });
+  }
+</script>
 </body>
 </html>
