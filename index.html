@@ -12687,26 +12687,62 @@
     document.addEventListener("change", (ev) => {
       if (ev.target && ev.target.name === "displayGrade") setTimeout(syncV102611IssuePanels, 20);
     });
-    const curvedSel = document.getElementById("curvedModelSelect");
+        const curvedSel = document.getElementById("curvedModelSelect");
     const curvedGrid = document.getElementById("curvedTierGrid");
+    const deviceModelTarget =
+      typeof deviceModelInp !== "undefined" && deviceModelInp
+        ? deviceModelInp
+        : document.getElementById("deviceModel");
+    const summaryBadgeTarget =
+      typeof summaryBadge !== "undefined" && summaryBadge
+        ? summaryBadge
+        : document.getElementById("brandModelSummaryBadge");
+
     if (curvedSel && curvedGrid) {
       curvedSel.addEventListener("change", () => {
         const val = curvedSel.value;
-        if (!val) { curvedGrid.classList.add("hidden"); curvedGrid.innerHTML = ""; return; }
-        const [mName, oemR, compR, glassR] = val.split("|");
+        if (!val) {
+          curvedGrid.classList.add("hidden");
+          curvedGrid.innerHTML = "";
+          return;
+        }
+        const [mName, oemR = "", compR = "", glassR = ""] = val.split("|");
         curvedGrid.classList.remove("hidden");
         curvedGrid.innerHTML = `
           <div class="rounded-xl bg-white border border-emerald-300 p-2"><div class="text-[10px] font-bold text-slate-500">OEM / Service-Center</div><div class="font-black text-emerald-700">₹${oemR.replace("-", "–")}</div></div>
           <div class="rounded-xl bg-white border border-purple-300 p-2"><div class="text-[10px] font-bold text-slate-500">Compatible AMOLED</div><div class="font-black text-purple-800">₹${compR.replace("-", "–")}</div></div>
           <div class="rounded-xl bg-white border border-amber-300 p-2"><div class="text-[10px] font-bold text-slate-500">Curved Glassing Only</div><div class="font-black text-amber-800">₹${glassR.replace("-", "–")}</div></div>`;
-        if (deviceModelInp && !deviceModelInp.value.trim()) {
-          deviceModelInp.value = mName;
-          if (summaryBadge) summaryBadge.textContent = `✓ ${mName}`;
+        if (deviceModelTarget && !deviceModelTarget.value.trim()) {
+          deviceModelTarget.value = mName;
+          if (summaryBadgeTarget) summaryBadgeTarget.textContent = `✓ ${mName}`;
         }
       });
     }
     syncV102611IssuePanels();
   })();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      let _swReloadedOnce = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (_swReloadedOnce) return;
+        _swReloadedOnce = true;
+      });
+      window.addEventListener("load", async () => {
+        try {
+          const reg = await navigator.serviceWorker.register("./sw.js?v=10.26.14-r2");
+          reg.addEventListener("updatefound", () => {
+            const nextWorker = reg.installing;
+            if (!nextWorker) return;
+            nextWorker.addEventListener("statechange", () => {
+              if (nextWorker.state === "installed" && navigator.serviceWorker.controller) {
+                nextWorker.postMessage({ type: "SKIP_WAITING" });
+              }
+            });
+          });
+        } catch (e) {}
+      });
+    }
   </script>
 </body>
 </html>
