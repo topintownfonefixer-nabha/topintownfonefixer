@@ -5,18 +5,13 @@ const CACHE_NAME = `fonefixer-${CACHE_VERSION}`;
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./PartnerLogin.html",
+  "./plogin.html",
   "./manifest.json",
-  "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
   "./apple-touch-icon.png",
   "./favicon.png",
   "./favicon.ico",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/icon-maskable-192.png",
-  "./icons/icon-maskable-512.png"
 ];
 
 const BYPASS_HOSTS = [
