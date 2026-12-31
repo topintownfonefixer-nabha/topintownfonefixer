@@ -87,7 +87,7 @@
       "name": "Partner Portal",
       "short_name": "Partner",
       "description": "Rider & Shopkeeper onboarding login",
-      "url": "./PartnerLogin.html",
+      "url": "./plogin.html",
       "icons": [
         {
           "src": "./icon-192.png",
