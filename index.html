@@ -12513,43 +12513,6 @@
       if (pqOpts) pqOpts.addEventListener("change", () => trackFunnelEvent("tierSelected"));
       trackFunnelEvent("homeViews");
 
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("./sw.js").then((reg) => {
-          const showUpdateBanner = (worker) => {
-            const b = document.getElementById("pwaUpdateBanner");
-            if (!b) return;
-            b.classList.remove("hidden");
-            b.onclick = () => {
-              if (worker) worker.postMessage({ type: "SKIP_WAITING" });
-              window.location.reload();
-            };
-          };
-          const activateOrPrompt = (worker) => {
-            if (!worker) return;
-            if (!isUserEditing() && !document.hidden) {
-              worker.postMessage({ type: "SKIP_WAITING" });
-            } else {
-              showUpdateBanner(worker);
-            }
-          };
-          let swReloading = false;
-          navigator.serviceWorker.addEventListener("controllerchange", () => {
-            if (swReloading || isUserEditing()) return;
-            swReloading = true;
-            window.location.reload();
-          });
-          if (reg.waiting) activateOrPrompt(reg.waiting);
-          reg.addEventListener("updatefound", () => {
-            const nw = reg.installing;
-            if (!nw) return;
-            nw.addEventListener("statechange", () => {
-              if (nw.state === "installed" && navigator.serviceWorker.controller) {
-                activateOrPrompt(nw);
-              }
-            });
-          });
-          setInterval(() => reg.update().catch(() => {}), 60000);
-        }).catch(() => {});
       }
 
       runSelfHealingInvariants("boot");
