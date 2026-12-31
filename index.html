@@ -1943,12 +1943,6 @@
 
 
       // v10.12.08: Two-Layer Trilingual Partner Onboarding Renderers (Layer 1: 5 Simple Rules + Layer 2: Collapsible Full Legal Accordion)
-      function getActiveAppLang() {
-        try {
-          const l = localStorage.getItem("fonefixer_lang") || "en";
-          return (l === "hi" || l === "pa") ? l : "en";
-        } catch (e) { return "en"; }
-      }
 
       const PARTNER_LAYER1_RULES = {
         rider: {
@@ -12697,11 +12691,22 @@
         syncFromCloud(true).then((updated) => { if (updated) refreshActiveViews(); });
       }
     });
+        let _ffOnlineSyncTimer = null;
     window.addEventListener("online", () => {
-      if (typeof readOutbox === "function" && readOutbox().length) flushCloudSync();
-      if (typeof syncFromCloud === "function") syncFromCloud(true).then((updated) => { if (updated) refreshActiveViews(); });
-      if (typeof updateQuoteSlaCountdowns === "function") updateQuoteSlaCountdowns();
+      clearTimeout(_ffOnlineSyncTimer);
+      _ffOnlineSyncTimer = setTimeout(() => {
+        try {
+          if (typeof readOutbox === "function" && readOutbox().length) flushCloudSync();
+          if (typeof syncFromCloud === "function") {
+            syncFromCloud(true).then((updated) => {
+              if (updated && typeof refreshActiveViews === "function") refreshActiveViews();
+            });
+          }
+          if (typeof updateQuoteSlaCountdowns === "function") updateQuoteSlaCountdowns();
+        } catch (e) {}
+      }, 1500);
     });
+
     window.addEventListener("storage", (ev) => {
       if (ev.key === LS_KEY && ev.newValue && typeof syncFromCloud === "function") {
         syncFromCloud(false);
