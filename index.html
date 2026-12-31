@@ -12500,29 +12500,55 @@
         }).catch(() => {});
       }
 
-      runSelfHealingInvariants("boot");
-      syncLiveRulesFromCloud(true);
-      renderFooterSocials();
-      syncFromCloud(false).then((updated) => {
-        if (updated) { runSelfHealingInvariants("cloud_boot"); checkRiderNewPickups(); refreshActiveViews(); }
-      });
-      setInterval(() => { if (!document.hidden && !isUserEditing()) syncLiveRulesFromCloud(false); }, 60000);
-      setInterval(async () => {
-        if (document.hidden || document.visibilityState !== "visible" || isUserEditing()) return;
-        const updated = await syncFromCloud(false);
-        if (updated) { checkRiderNewPickups(); refreshActiveViews(); }
-      }, 6000);
-      document.addEventListener("visibilitychange", async () => {
-        if (!document.hidden && document.visibilityState === "visible") {
-          const updated = await syncFromCloud(false);
-          if (updated) { checkRiderNewPickups(); refreshActiveViews(); }
-        }
-      });
-      window.addEventListener("focus", async () => {
-        const updated = await syncFromCloud(false);
-        if (updated) { checkRiderNewPickups(); refreshActiveViews(); }
-      });
-    })();
+          runSelfHealingInvariants("boot");
+    if (typeof syncLiveRulesFromCloud === "function") syncLiveRulesFromCloud(true);
+    if (typeof renderFooterSocials === "function") renderFooterSocials();
+
+    let _ffBootSyncInFlight = false;
+    function runBootCloudSync(forceRefresh = false) {
+      if (typeof syncFromCloud !== "function" || _ffBootSyncInFlight) return;
+      _ffBootSyncInFlight = true;
+      Promise.resolve()
+        .then(() => syncFromCloud(forceRefresh))
+        .then((updated) => {
+          if (updated) {
+            runSelfHealingInvariants("cloud_boot");
+            if (typeof checkRiderNewPickups === "function") checkRiderNewPickups();
+            if (typeof refreshActiveViews === "function") refreshActiveViews();
+          }
+        })
+        .catch(() => {})
+        .finally(() => {
+          _ffBootSyncInFlight = false;
+        });
+    }
+
+    runBootCloudSync(false);
+
+    setInterval(() => {
+      if (!document.hidden && document.visibilityState === "visible" && !isUserEditing() && typeof syncLiveRulesFromCloud === "function") {
+        syncLiveRulesFromCloud(false);
+      }
+    }, 60000);
+
+    setInterval(() => {
+      if (!document.hidden && document.visibilityState === "visible" && !isUserEditing()) {
+        runBootCloudSync(false);
+      }
+    }, 30000);
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && document.visibilityState === "visible") {
+        runBootCloudSync(false);
+      }
+    });
+
+    window.addEventListener("focus", () => {
+      if (!document.hidden && document.visibilityState === "visible") {
+        runBootCloudSync(false);
+      }
+    });
+
   </script>
   <script>
   (function initV102610Upgrades() {
@@ -12632,45 +12658,80 @@
         window.logV102610Audit("UNHANDLED_REJECTION", String(ev.reason || "Promise rejection").slice(0, 180));
       }
     });
+        let _ffTailSyncInFlight = false;
+    function runTailCloudSync(forceRefresh = false) {
+      if (typeof syncFromCloud !== "function" || _ffTailSyncInFlight) return;
+      _ffTailSyncInFlight = true;
+      Promise.resolve()
+        .then(() => syncFromCloud(forceRefresh))
+        .then((updated) => {
+          if (updated && typeof refreshActiveViews === "function") refreshActiveViews();
+        })
+        .catch(() => {})
+        .finally(() => {
+          _ffTailSyncInFlight = false;
+        });
+    }
+
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && typeof syncFromCloud === "function") {
+      if (document.hidden) return;
+      try {
         if (typeof updateQuoteSlaCountdowns === "function") updateQuoteSlaCountdowns();
-        if (typeof readOutbox === "function" && readOutbox().length) flushCloudSync();
-        syncFromCloud(true).then((updated) => { if (updated) refreshActiveViews(); });
-      }
+        if (typeof readOutbox === "function" && typeof flushCloudSync === "function") {
+          const q = readOutbox();
+          if (Array.isArray(q) && q.length) flushCloudSync();
+        }
+        runTailCloudSync(true);
+      } catch (e) {}
     });
+
+    let _ffOnlineSyncTimer = null;
     window.addEventListener("online", () => {
-      if (typeof readOutbox === "function" && readOutbox().length) flushCloudSync();
-      if (typeof syncFromCloud === "function") syncFromCloud(true).then((updated) => { if (updated) refreshActiveViews(); });
-      if (typeof updateQuoteSlaCountdowns === "function") updateQuoteSlaCountdowns();
+      clearTimeout(_ffOnlineSyncTimer);
+      _ffOnlineSyncTimer = setTimeout(() => {
+        try {
+          if (typeof readOutbox === "function" && typeof flushCloudSync === "function") {
+            const q = readOutbox();
+            if (Array.isArray(q) && q.length) flushCloudSync();
+          }
+          if (typeof updateQuoteSlaCountdowns === "function") updateQuoteSlaCountdowns();
+          runTailCloudSync(true);
+        } catch (e) {}
+      }, 1500);
     });
+
     window.addEventListener("storage", (ev) => {
-      if (ev.key === LS_KEY && ev.newValue && typeof syncFromCloud === "function") {
-        syncFromCloud(false);
+      if (ev && ev.key === LS_KEY && ev.newValue) {
+        runTailCloudSync(false);
       }
     });
 
     // v10.26.14: Searchable Model Filter + Curved Catalog + Glassing Risk Gate
     const modelSearchInp = document.getElementById("modelSearchInput");
-    if (modelSearchInp && modelGrid) {
+    const modelGridEl = typeof modelGrid !== "undefined" && modelGrid ? modelGrid : document.getElementById("modelChipsGrid");
+    const brandGridEl = typeof brandGrid !== "undefined" && brandGrid ? brandGrid : document.getElementById("brandChipsGrid");
+
+    if (modelSearchInp && modelGridEl) {
       modelSearchInp.addEventListener("input", () => {
         const q = modelSearchInp.value.trim().toLowerCase();
-        modelGrid.querySelectorAll(".ff-model-chip").forEach((chip) => {
+        modelGridEl.querySelectorAll(".ff-model-chip").forEach((chip) => {
           const nm = (chip.getAttribute("data-ff-model") || "").toLowerCase();
           chip.classList.toggle("hidden", Boolean(q) && nm !== "other / unlisted" && !nm.includes(q));
         });
       });
     }
-    const origBrandBtns = brandGrid ? brandGrid.querySelectorAll(".ff-brand-chip") : [];
-    origBrandBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const b = btn.getAttribute("data-ff-brand");
-        if (modelSearchInp) {
-          modelSearchInp.value = "";
-          modelSearchInp.classList.toggle("hidden", !b || b === "Manual / Other");
-        }
+
+    if (brandGridEl) {
+      brandGridEl.querySelectorAll(".ff-brand-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const b = btn.getAttribute("data-ff-brand");
+          if (modelSearchInp) {
+            modelSearchInp.value = "";
+            modelSearchInp.classList.toggle("hidden", !b || b === "Manual / Other");
+          }
+        });
       });
-    });
+    }
 
     function syncV102611IssuePanels() {
       const comp = document.querySelector('input[name="complaintRadio"]:checked')?.value || "";
@@ -12679,34 +12740,69 @@
       const riskWrap = document.getElementById("glassingRiskGateWrap");
       const dg = document.querySelector('input[name="displayGrade"]:checked')?.value || "";
       if (curvedSec) curvedSec.classList.toggle("hidden", accOnly || comp !== "Curved Display & Glassing");
-      const showRisk = !accOnly && (comp === "Glassing Only (Display OK)" || (comp === "Curved Display & Glassing" && (!dg || /glassing/i.test(dg))));
+      const showRisk = !accOnly && (
+        comp === "Glassing Only (Display OK)" ||
+        (comp === "Curved Display & Glassing" && (!dg || /glassing/i.test(dg)))
+      );
       if (riskWrap) riskWrap.classList.toggle("hidden", !showRisk);
     }
-    document.querySelectorAll('input[name="complaintRadio"]').forEach((r) => r.addEventListener("change", () => setTimeout(syncV102611IssuePanels, 20)));
-    document.getElementById("accOnlyModeChk")?.addEventListener("change", () => setTimeout(syncV102611IssuePanels, 20));
+
+    document.querySelectorAll('input[name="complaintRadio"]').forEach((r) =>
+      r.addEventListener("change", () => setTimeout(syncV102611IssuePanels, 20))
+    );
+    document.getElementById("accOnlyModeChk")?.addEventListener("change", () =>
+      setTimeout(syncV102611IssuePanels, 20)
+    );
     document.addEventListener("change", (ev) => {
       if (ev.target && ev.target.name === "displayGrade") setTimeout(syncV102611IssuePanels, 20);
     });
+
     const curvedSel = document.getElementById("curvedModelSelect");
     const curvedGrid = document.getElementById("curvedTierGrid");
+    const deviceModelTarget = typeof deviceModelInp !== "undefined" && deviceModelInp ? deviceModelInp : document.getElementById("deviceModel");
+    const summaryBadgeTarget = typeof summaryBadge !== "undefined" && summaryBadge ? summaryBadge : document.getElementById("brandModelSummaryBadge");
+
     if (curvedSel && curvedGrid) {
       curvedSel.addEventListener("change", () => {
         const val = curvedSel.value;
         if (!val) { curvedGrid.classList.add("hidden"); curvedGrid.innerHTML = ""; return; }
-        const [mName, oemR, compR, glassR] = val.split("|");
+        const [mName, oemR = "", compR = "", glassR = ""] = val.split("|");
         curvedGrid.classList.remove("hidden");
         curvedGrid.innerHTML = `
           <div class="rounded-xl bg-white border border-emerald-300 p-2"><div class="text-[10px] font-bold text-slate-500">OEM / Service-Center</div><div class="font-black text-emerald-700">₹${oemR.replace("-", "–")}</div></div>
           <div class="rounded-xl bg-white border border-purple-300 p-2"><div class="text-[10px] font-bold text-slate-500">Compatible AMOLED</div><div class="font-black text-purple-800">₹${compR.replace("-", "–")}</div></div>
           <div class="rounded-xl bg-white border border-amber-300 p-2"><div class="text-[10px] font-bold text-slate-500">Curved Glassing Only</div><div class="font-black text-amber-800">₹${glassR.replace("-", "–")}</div></div>`;
-        if (deviceModelInp && !deviceModelInp.value.trim()) {
-          deviceModelInp.value = mName;
-          if (summaryBadge) summaryBadge.textContent = `✓ ${mName}`;
+        if (deviceModelTarget && !deviceModelTarget.value.trim()) {
+          deviceModelTarget.value = mName;
+          if (summaryBadgeTarget) summaryBadgeTarget.textContent = `✓ ${mName}`;
         }
       });
     }
     syncV102611IssuePanels();
   })();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      let _swReloadedOnce = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (_swReloadedOnce) return;
+        _swReloadedOnce = true;
+      });
+      window.addEventListener("load", async () => {
+        try {
+          const reg = await navigator.serviceWorker.register("./sw.js?v=10.26.14-r2");
+          reg.addEventListener("updatefound", () => {
+            const nextWorker = reg.installing;
+            if (!nextWorker) return;
+            nextWorker.addEventListener("statechange", () => {
+              if (nextWorker.state === "installed" && navigator.serviceWorker.controller) {
+                nextWorker.postMessage({ type: "SKIP_WAITING" });
+              }
+            });
+          });
+        } catch (e) {}
+      });
+    }
   </script>
 </body>
 </html>
